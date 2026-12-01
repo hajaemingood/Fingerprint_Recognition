@@ -68,7 +68,9 @@ enum Id
     SummaryCharts,
     SaveReport,
     PreviousStep,
-    NextStep
+    NextStep,
+    DistributionZoom,
+    DistributionBins
 };
 enum Font
 {
@@ -95,6 +97,8 @@ struct AppState
     std::chrono::steady_clock::time_point runStarted;
     double elapsedMilliseconds = 0;
     int filter = 0, chart = 0, page = 0, summaryTab = 0;
+    bool distributionZoom = true;
+    int distributionBins = 20;
     int sortColumn = 1;
     bool sortAscending = true;
     bool dirty = false, running = false, ready = false;
@@ -274,6 +278,8 @@ void updatePageVisibility(AppState &s)
         if (s.page == 2)
             visible = visible || id == ChartDistribution || id == ChartErrors || id == ChartRoc ||
                       id == Threshold;
+        if (s.page == 2 && s.chart == 0 && (id == DistributionZoom || id == DistributionBins))
+            visible = true;
         for (auto entry : {std::pair<int, int>{RegistrationIndex, Registration},
                            {GenuineIndex, Genuine},
                            {ImpostorIndex, Impostor}})
@@ -376,6 +382,8 @@ void layout(AppState &s)
     place(s, ChartErrors, 300, 344, 240, 36);
     place(s, ChartRoc, 552, 344, 260, 36);
     place(s, Threshold, 880, 438, 352, 36);
+    place(s, DistributionZoom, 48, 738, 174, 28);
+    place(s, DistributionBins, 234, 738, 154, 160);
     updateEnabled(s);
     for (int id : {NavSettings, NavResults, NavRecognition, NavPerformance, NavSummary,
                    ChartDistribution, ChartErrors, ChartRoc})
@@ -721,18 +729,15 @@ void drawResultsPage(AppState &s, HDC dc)
           650, 760, 582, 22, Small, s.dirty ? kDanger : kMuted,
           DT_RIGHT | DT_VCENTER | DT_SINGLELINE);
 }
-double detAxis(double rate)
-{
-    return (std::log10((std::max)(1e-4, rate)) + 4) / 4;
-}
+double detAxis(double rate) { return (std::log10((std::max)(1e-4, rate)) + 4) / 4; }
 
-void drawErrorMarkers(const AppState &s, HDC dc, const Statistics &stats, int chart,
-                      int left, int top, int right, int bottom)
+void drawErrorMarkers(const AppState &s, HDC dc, const Statistics &stats, int chart, int left,
+                      int top, int right, int bottom)
 {
     if (chart == 1 && std::isfinite(stats.eerPoint.threshold))
     {
-        const int x = left + static_cast<int>((right - left) *
-                                             (std::min)(1., stats.eerPoint.threshold));
+        const int x =
+            left + static_cast<int>((right - left) * (std::min)(1., stats.eerPoint.threshold));
         line(s, dc, x, top, x, bottom, kMuted);
         for (double rate : {stats.eerPoint.fmr, stats.eerPoint.fnmr})
             dot(s, dc, x - 4, bottom - static_cast<int>((bottom - top) * rate) - 4, 8, kAccent);
@@ -758,58 +763,99 @@ void drawErrorMarkers(const AppState &s, HDC dc, const Statistics &stats, int ch
 void drawRecognitionPage(AppState &s, HDC dc)
 {
     const auto &stats = s.statistics;
+    auto spread = [](const std::vector<double> &scores, double mean)
+    {
+        if (scores.empty())
+            return std::numeric_limits<double>::quiet_NaN();
+        double sum = 0;
+        for (double value : scores)
+            sum += (value - mean) * (value - mean);
+        return std::sqrt(sum / scores.size());
+    };
     drawMetric(s, dc, 0, L"같은 손가락 평균 점수", number(stats.genuineMean),
-               std::to_wstring(stats.genuineOk) + L"쌍 · 성공한 비교 기준", kGenuine);
+               std::to_wstring(stats.genuineOk) + L"쌍 · 표준편차 " +
+                   number(spread(stats.genuineScores, stats.genuineMean)),
+               kGenuine);
     drawMetric(s, dc, 1, L"다른 손가락 평균 점수", number(stats.impostorMean),
-               std::to_wstring(stats.impostorOk) + L"쌍 · 성공한 비교 기준", kImpostor);
+               std::to_wstring(stats.impostorOk) + L"쌍 · 표준편차 " +
+                   number(spread(stats.impostorScores, stats.impostorMean)),
+               kImpostor);
     const auto eerBasis = std::abs(stats.eerPoint.fmr - stats.eerPoint.fnmr) < 1e-12
-                              ? L"EER 임계값 " : L"EER 추정 임계값 ";
+                              ? L"EER 임계값 "
+                              : L"EER 추정 임계값 ";
     drawMetric(s, dc, 2, stats.provisional ? L"잠정 등오류율 · EER" : L"등오류율 · EER",
-               percent(stats.eer), eerBasis + number(stats.eerPoint.threshold, 6), kAccent);
+               std::isfinite(stats.eer) ? number(stats.eer * 100., 2) + L"%" : L"—",
+               eerBasis + number(stats.eerPoint.threshold, 3) + L" · 낮을수록 좋음", kAccent);
     drawMetric(s, dc, 3, L"개별 비교 판정 기준", number(s.threshold),
                L"점수가 기준 이상이면 같은 지문으로 판정");
     drawCard(s, dc, 24, 326, 812, 462);
     drawCard(s, dc, 856, 326, 400, 462);
-    if (s.chart != 2)
+    if (s.chart == 0)
     {
         dot(s, dc, 48, 402, 7, kGenuine);
-        dot(s, dc, 440, 402, 7, kImpostor);
-        write(s, dc, s.chart == 0 ? L"같은 손가락" : L"동일 지문 미인식", 65, 389, 340, 28, Small,
-              kMuted);
-        write(s, dc, s.chart == 0 ? L"다른 손가락" : L"다른 지문 오인식", 457, 389, 350, 28, Small,
-              kMuted);
+        write(s, dc, L"같은 손가락", 65, 389, 210, 28, Small, kMuted);
+        dot(s, dc, 310, 402, 7, kImpostor);
+        write(s, dc, L"다른 손가락", 327, 389, 210, 28, Small, kMuted);
+        dot(s, dc, 572, 402, 7, kAccent);
+        write(s, dc, L"두 분포의 겹침", 589, 389, 210, 28, Small, kMuted);
+    }
+    else if (s.chart == 1)
+    {
+        dot(s, dc, 48, 402, 7, kImpostor);
+        write(s, dc, L"다른 지문 오인식 · FMR", 65, 389, 340, 28, Small, kMuted);
+        dot(s, dc, 440, 402, 7, kGenuine);
+        write(s, dc, L"동일 지문 미인식 · FNMR", 457, 389, 350, 28, Small, kMuted);
     }
     else
-        write(s, dc, L"가로: 다른 지문 오인식 비율 / 세로: 동일 지문 인식 비율", 48, 389, 764, 28,
-              Small, kMuted);
+        write(s, dc, L"가로: 다른 지문 오인식 비율 / 세로: 동일 지문 미인식 비율 (로그축)", 48, 389,
+              764, 28, Small, kMuted);
     const int left = 82, top = 434, right = 800, bottom = 694;
     const int width = right - left, height = bottom - top;
-    std::array<size_t, 20> genuine{}, impostor{};
-    double ymax = .2;
+    const int bins = s.distributionBins;
+    std::array<size_t, 60> genuine{}, impostor{};
+    double xmin = 0, xmax = 1;
+    if (s.chart == 0 && s.distributionZoom &&
+        (!stats.genuineScores.empty() || !stats.impostorScores.empty()))
+    {
+        double lo = 1, hi = 0;
+        for (const auto *scores : {&stats.genuineScores, &stats.impostorScores})
+            if (!scores->empty())
+            {
+                lo = (std::min)(lo, scores->front());
+                hi = (std::max)(hi, scores->back());
+            }
+        double pad = (std::max)(.025, (hi - lo) * .08);
+        xmin = (std::max)(0., std::floor((lo - pad) * 20) / 20);
+        xmax = (std::min)(1., std::ceil((hi + pad) * 20) / 20);
+    }
+    const double span = xmax - xmin;
+    auto binFor = [&](double score)
+    { return (std::clamp)(static_cast<int>((score - xmin) / span * bins), 0, bins - 1); };
+    double ymax = .05;
     for (double score : stats.genuineScores)
-        ++genuine[(std::min)(19, static_cast<int>(score * 20))];
+        ++genuine[binFor(score)];
     for (double score : stats.impostorScores)
-        ++impostor[(std::min)(19, static_cast<int>(score * 20))];
+        ++impostor[binFor(score)];
     if (s.chart == 0)
-        for (int i = 0; i < 20; ++i)
+        for (int i = 0; i < bins; ++i)
         {
             if (stats.genuineOk)
                 ymax = (std::max)(ymax, genuine[i] / static_cast<double>(stats.genuineOk));
             if (stats.impostorOk)
                 ymax = (std::max)(ymax, impostor[i] / static_cast<double>(stats.impostorOk));
         }
-    ymax = s.chart != 0 ? 1. : (std::min)(1., std::ceil(ymax * 5) / 5);
+    ymax = s.chart != 0 ? 1. : (std::min)(1., std::ceil(ymax * 20) / 20);
     for (int i = 0; i <= 4; ++i)
     {
         int y = bottom - height * i / 4;
         line(s, dc, left, y, right, y, kBorder);
         const auto yLabel = s.chart == 2 ? number(std::pow(10., i - 2), i < 2 ? 2 : 0)
-                                          : number(ymax * 100 * i / 4, 0);
+                                         : number(ymax * 100 * i / 4, 0);
         write(s, dc, yLabel + L"%", 32, y - 10, 42, 20, Small, kMuted,
               DT_RIGHT | DT_VCENTER | DT_SINGLELINE);
-        write(s, dc, s.chart == 2 ? yLabel + L"%" : number(i / 4., 2),
-              left + width * i / 4 - 20, bottom + 8, 44, 22, Small,
-              kMuted, DT_CENTER | DT_VCENTER | DT_SINGLELINE);
+        write(s, dc, s.chart == 2 ? yLabel + L"%" : number(xmin + span * i / 4., 2),
+              left + width * i / 4 - 20, bottom + 8, 44, 22, Small, kMuted,
+              DT_CENTER | DT_VCENTER | DT_SINGLELINE);
     }
     bool enough = s.chart == 2 ? std::isfinite(stats.fmr) && std::isfinite(stats.fnmr)
                                : !stats.genuineScores.empty() || !stats.impostorScores.empty();
@@ -822,14 +868,27 @@ void drawRecognitionPage(AppState &s, HDC dc)
     }
     else if (s.chart == 0)
     {
-        for (int i = 0; i < 20; ++i)
+        for (int i = 0; i < bins; ++i)
         {
-            int x = left + width * i / 20;
+            int x = left + width * i / bins;
+            int barWidth = (std::max)(1, width * (i + 1) / bins - width * i / bins - 1);
             double g = stats.genuineOk ? genuine[i] / static_cast<double>(stats.genuineOk) : 0;
             double n = stats.impostorOk ? impostor[i] / static_cast<double>(stats.impostorOk) : 0;
             int gh = static_cast<int>(height * g / ymax), nh = static_cast<int>(height * n / ymax);
-            fill(dc, box(s, x, bottom - gh, width / 40 - 2, gh), kGenuine);
-            fill(dc, box(s, x + width / 40, bottom - nh, width / 40 - 2, nh), kImpostor);
+            fill(dc, box(s, x, bottom - gh, barWidth, gh), RGB(112, 190, 168));
+            fill(dc, box(s, x, bottom - nh, barWidth, nh), RGB(233, 182, 105));
+            int overlap = (std::min)(gh, nh);
+            fill(dc, box(s, x, bottom - overlap, barWidth, overlap), RGB(139, 124, 211));
+        }
+        if (std::isfinite(stats.eerPoint.threshold) && stats.eerPoint.threshold >= xmin &&
+            stats.eerPoint.threshold <= xmax)
+        {
+            int x = left + static_cast<int>(width * (stats.eerPoint.threshold - xmin) / span);
+            for (int y = top; y < bottom; y += 10)
+                line(s, dc, x, y, x, (std::min)(y + 5, bottom), kAccent);
+            write(s, dc,
+                  (stats.provisional ? L"잠정 EER " : L"EER ") + number(stats.eerPoint.threshold),
+                  (std::clamp)(x + 7, left, right - 140), top + 4, 140, 24, Small, kAccent);
         }
     }
     else
@@ -865,15 +924,20 @@ void drawRecognitionPage(AppState &s, HDC dc)
             DeleteObject(pen);
         }
     }
-    if (s.chart != 2)
-        line(s, dc, left + static_cast<int>(width * s.threshold), top,
-             left + static_cast<int>(width * s.threshold), bottom, kAccent);
+    if (s.chart != 2 && s.threshold >= xmin && s.threshold <= xmax)
+        line(s, dc, left + static_cast<int>(width * (s.threshold - xmin) / span), top,
+             left + static_cast<int>(width * (s.threshold - xmin) / span), bottom, kMuted);
     drawErrorMarkers(s, dc, stats, s.chart, left, top, right, bottom);
-    write(s, dc,
-          s.chart == 0   ? L"정합 점수"
-          : s.chart == 1 ? L"판정 기준"
-                         : L"다른 지문 오인식 비율",
-          48, 738, 764, 24, Small, kMuted, DT_RIGHT | DT_VCENTER | DT_SINGLELINE);
+    if (s.chart == 0)
+    {
+        write(s, dc, L"정합 점수 · 높을수록 유사", 408, 738, 392, 24, Small, kMuted,
+              DT_RIGHT | DT_VCENTER | DT_SINGLELINE);
+        write(s, dc, L"집단별 합계 100% · 보라 점선: EER 기준 · 회색선: 현재 기준", 48, 766, 764,
+              18, Small, kMuted);
+    }
+    else
+        write(s, dc, s.chart == 1 ? L"판정 기준" : L"다른 지문 오인식 비율 · FMR", 48, 738, 764, 24,
+              Small, kMuted, DT_RIGHT | DT_VCENTER | DT_SINGLELINE);
     write(s, dc, L"개별 비교 판정 기준 조절", 880, 348, 352, 30, Medium);
     write(s, dc, number(s.threshold), 880, 390, 352, 38, Number, kAccent);
     write(s, dc, L"기준 이상: 같은 지문 / 기준 미만: 다른 지문", 880, 480, 352, 24, Small, kMuted);
@@ -984,9 +1048,7 @@ void drawThresholdSummary(const AppState &s, HDC dc, const Statistics &stats)
         {L"ZeroFMR", stats.zeroFmrPoint, stats.zeroFmr},
     }};
     auto thresholdOrder = [](const MetricPoint &metric)
-    {
-        return std::isfinite(metric.point.threshold) ? metric.point.threshold : 2.;
-    };
+    { return std::isfinite(metric.point.threshold) ? metric.point.threshold : 2.; };
     std::stable_sort(metrics.begin(), metrics.end(), [&](const auto &a, const auto &b)
                      { return thresholdOrder(a) < thresholdOrder(b); });
 
@@ -1017,7 +1079,8 @@ void drawThresholdSummary(const AppState &s, HDC dc, const Statistics &stats)
     auto xAt = [&](double threshold)
     {
         return left + static_cast<int>(std::lround((right - left) *
-                   ((std::min)(1., threshold) * 10 - firstTick) / (lastTick - firstTick)));
+                                                   ((std::min)(1., threshold) * 10 - firstTick) /
+                                                   (lastTick - firstTick)));
     };
     auto yAt = [&](double rate)
     { return bottom - static_cast<int>(std::lround((bottom - top) * rate / ceiling)); };
@@ -1025,7 +1088,8 @@ void drawThresholdSummary(const AppState &s, HDC dc, const Statistics &stats)
     {
         // The sweep uses nextafter(score) to test strict rejection at a tied score.
         const double previous = std::nextafter(threshold, -1.);
-        const bool strict = threshold > 1. ||
+        const bool strict =
+            threshold > 1. ||
             std::binary_search(stats.genuineScores.begin(), stats.genuineScores.end(), previous) ||
             std::binary_search(stats.impostorScores.begin(), stats.impostorScores.end(), previous);
         const double score = strict ? previous : threshold;
@@ -1043,8 +1107,8 @@ void drawThresholdSummary(const AppState &s, HDC dc, const Statistics &stats)
         const int y = yAt(rate);
         line(s, dc, left, y, right, y, kBorder);
         const double label = rate * 100;
-        write(s, dc, number(label, std::abs(label - std::round(label)) < 1e-9 ? 0 : 1) + L"%",
-              27, y - 9, 46, 18, Small, kMuted, DT_RIGHT | DT_VCENTER | DT_SINGLELINE);
+        write(s, dc, number(label, std::abs(label - std::round(label)) < 1e-9 ? 0 : 1) + L"%", 27,
+              y - 9, 46, 18, Small, kMuted, DT_RIGHT | DT_VCENTER | DT_SINGLELINE);
     }
     for (int tick = firstTick; tick <= lastTick; ++tick)
     {
@@ -1116,14 +1180,14 @@ void drawThresholdSummary(const AppState &s, HDC dc, const Statistics &stats)
         rounded(dc, box(s, labelX, 344, labelWidth, 50), kBackground, kBorder, 8);
         write(s, dc, metric.label, labelX + 9, 348, 118, 19, Body, available ? kInk : kMuted);
         write(s, dc,
-              available ? number(metric.value * 100, 2) + L"% · " +
-                              thresholdLabel(metric.point.threshold)
-                        : L"—",
+              available
+                  ? number(metric.value * 100, 2) + L"% · " + thresholdLabel(metric.point.threshold)
+                  : L"—",
               labelX + 9, 368, 118, 19, Small, kMuted);
     }
     if (!std::isfinite(stats.fmr) || !std::isfinite(stats.fnmr))
-        write(s, dc, L"본인·타인 비교 결과가 모두 필요합니다.", left, 484, right - left, 28,
-              Body, kMuted, DT_CENTER | DT_VCENTER | DT_SINGLELINE);
+        write(s, dc, L"본인·타인 비교 결과가 모두 필요합니다.", left, 484, right - left, 28, Body,
+              kMuted, DT_CENTER | DT_VCENTER | DT_SINGLELINE);
     dot(s, dc, 273, 669, 8, fmrColor);
     write(s, dc, L"FMR", 286, 663, 52, 20, Small, kMuted);
     dot(s, dc, 349, 669, 8, fnmrColor);
@@ -1188,9 +1252,8 @@ void drawSummaryPage(AppState &s, HDC dc)
               L"EER과 오류율은 낮을수록 좋습니다. 처리 실패·시간·메모리는 ‘상세 지표’에서 "
               L"확인하세요.",
               24, 690, 1232, 28, Body, kMuted);
-        write(s, dc,
-              L"오른쪽 위 ‘보고서 저장’에서 항목과 문서 형식을 선택할 수 있습니다.", 24,
-              732, 1232, 28, Body, kAccent);
+        write(s, dc, L"오른쪽 위 ‘보고서 저장’에서 항목과 문서 형식을 선택할 수 있습니다.", 24, 732,
+              1232, 28, Body, kAccent);
     }
     else if (s.summaryTab == 1)
     {
@@ -1229,10 +1292,9 @@ void drawSummaryPage(AppState &s, HDC dc)
             const int top = y + 59, bottom = y + cardHeight - 32;
             const int w = right - left, h = bottom - top;
             drawCard(s, dc, x, y, 440, cardHeight);
-            write(s, dc, det ? L"DET · FMR / FNMR (로그축)" : L"점수 분포 · 본인 / 타인",
-                  x + 20, y + 10, 400, 24, Body);
-            write(s, dc, det ? L"가로: FMR · 세로: FNMR"
-                             : L"초록: 같은 손가락 · 주황: 다른 손가락",
+            write(s, dc, det ? L"DET · FMR / FNMR (로그축)" : L"점수 분포 · 본인 / 타인", x + 20,
+                  y + 10, 400, 24, Body);
+            write(s, dc, det ? L"가로: FMR · 세로: FNMR" : L"초록: 같은 손가락 · 주황: 다른 손가락",
                   x + 20, y + 35, 400, 19, Small, kMuted);
             for (int grid = 0; grid < 3; ++grid)
                 line(s, dc, left, top + h * grid / 2, right, top + h * grid / 2, kBorder);
@@ -1289,18 +1351,18 @@ void drawSummaryPage(AppState &s, HDC dc)
                 drawErrorMarkers(s, dc, stats, 2, left, top, right, bottom);
             }
             if (!stats.completed)
-                write(s, dc, L"실행 후 그래프가 표시됩니다", left, top + h / 2 - 14, w, 28,
-                      Body, kMuted, DT_CENTER | DT_VCENTER | DT_SINGLELINE);
+                write(s, dc, L"실행 후 그래프가 표시됩니다", left, top + h / 2 - 14, w, 28, Body,
+                      kMuted, DT_CENTER | DT_VCENTER | DT_SINGLELINE);
             write(s, dc, det ? L"0.01%" : L"0", left, bottom + 6, 60, 20, Small, kMuted);
-            write(s, dc, det ? L"FMR (0은 최소 눈금에 표시)" : L"정합 점수",
-                  left + 65, bottom + 6, w - 130, 20, Small, kMuted,
-                  DT_CENTER | DT_VCENTER | DT_SINGLELINE);
+            write(s, dc, det ? L"FMR (0은 최소 눈금에 표시)" : L"정합 점수", left + 65, bottom + 6,
+                  w - 130, 20, Small, kMuted, DT_CENTER | DT_VCENTER | DT_SINGLELINE);
             write(s, dc, det ? L"100%" : L"1", right - 55, bottom + 6, 55, 20, Small, kMuted,
                   DT_RIGHT | DT_VCENTER | DT_SINGLELINE);
         }
 
         write(s, dc,
-              L"축은 평가 지점에 맞춰 표시합니다. EER 추정 지점은 해당 임계값의 FMR과 FNMR을 평균한 값입니다.",
+              L"축은 평가 지점에 맞춰 표시합니다. EER 추정 지점은 해당 임계값의 FMR과 FNMR을 "
+              L"평균한 값입니다.",
               24, 714, 1232, 26, Small, kMuted);
     }
     write(s, dc,
@@ -1361,7 +1423,8 @@ void drawButton(AppState &s, const DRAWITEMSTRUCT &item)
         (id >= ChartDistribution && id <= ChartErrors && id - ChartDistribution == s.chart) ||
         (id == ChartRoc && s.chart == 2) ||
         (id >= NavSettings && id <= NavSummary && id - NavSettings == s.page) ||
-        (id >= SummaryOverview && id <= SummaryCharts && id - SummaryOverview == s.summaryTab);
+        (id >= SummaryOverview && id <= SummaryCharts && id - SummaryOverview == s.summaryTab) ||
+        (id == DistributionZoom && s.distributionZoom);
     COLORREF bg = primary  ? (id == RunStop && s.running ? kDanger : kAccent)
                   : active ? kAccentLight
                            : RGB(248, 249, 253);
@@ -1584,40 +1647,42 @@ INT_PTR CALLBACK reportDialogProc(HWND dialog, UINT message, WPARAM wParam, LPAR
     constexpr int firstItem = 100, eer = 110, format = 111;
     const std::array<bool ReportOptions::*, 7> items{
         &ReportOptions::experiment, &ReportOptions::recognition, &ReportOptions::failures,
-        &ReportOptions::processing, &ReportOptions::resources, &ReportOptions::charts,
+        &ReportOptions::processing, &ReportOptions::resources,   &ReportOptions::charts,
         &ReportOptions::comparisons};
     if (message == WM_INITDIALOG)
     {
         SetWindowLongPtrW(dialog, DWLP_USER, lParam);
         SetWindowTextW(dialog, L"성능 보고서 내보내기");
-        auto add = [&](const wchar_t *type, const wchar_t *label, DWORD style, int id,
-                       int x, int y, int width, int height)
+        auto add = [&](const wchar_t *type, const wchar_t *label, DWORD style, int id, int x, int y,
+                       int width, int height)
         {
             RECT rect{x, y, x + width, y + height};
             MapDialogRect(dialog, &rect);
-            HWND control = CreateWindowExW(0, type, label, WS_CHILD | WS_VISIBLE | style,
-                rect.left, rect.top, rect.right - rect.left, rect.bottom - rect.top, dialog,
-                reinterpret_cast<HMENU>(static_cast<INT_PTR>(id)),
-                GetModuleHandleW(nullptr), nullptr);
+            HWND control =
+                CreateWindowExW(0, type, label, WS_CHILD | WS_VISIBLE | style, rect.left, rect.top,
+                                rect.right - rect.left, rect.bottom - rect.top, dialog,
+                                reinterpret_cast<HMENU>(static_cast<INT_PTR>(id)),
+                                GetModuleHandleW(nullptr), nullptr);
             SendMessageW(control, WM_SETFONT,
                          reinterpret_cast<WPARAM>(GetStockObject(DEFAULT_GUI_FONT)), TRUE);
             return control;
         };
         add(L"STATIC", L"보고서에 포함할 항목", 0, -1, 10, 8, 210, 12);
-        const wchar_t *labels[]{L"실험 정보", L"인식 성능", L"처리 실패", L"처리 시간",
-                               L"템플릿 · 메모리", L"그래프 및 별도 SVG", L"비교별 결과"};
+        const wchar_t *labels[]{L"실험 정보",  L"인식 성능",       L"처리 실패",
+                                L"처리 시간",  L"템플릿 · 메모리", L"그래프 및 별도 SVG",
+                                L"비교별 결과"};
         for (size_t i = 0; i < items.size(); ++i)
         {
             auto checkbox = add(L"BUTTON", labels[i], WS_TABSTOP | BS_AUTOCHECKBOX,
-                firstItem + static_cast<int>(i), 10 + 114 * (i % 2), 24 + 16 * (i / 2), 110, 13);
+                                firstItem + static_cast<int>(i), 10 + 114 * (i % 2),
+                                24 + 16 * (i / 2), 110, 13);
             SendMessageW(checkbox, BM_SETCHECK, BST_CHECKED, 0);
         }
-        auto combo = [&](const wchar_t *label, int id, int y,
-                         std::initializer_list<const wchar_t *> choices)
+        auto combo =
+            [&](const wchar_t *label, int id, int y, std::initializer_list<const wchar_t *> choices)
         {
             add(L"STATIC", label, 0, -1, 10, y + 2, 65, 12);
-            auto control = add(L"COMBOBOX", L"", WS_TABSTOP | CBS_DROPDOWNLIST, id,
-                               77, y, 157, 90);
+            auto control = add(L"COMBOBOX", L"", WS_TABSTOP | CBS_DROPDOWNLIST, id, 77, y, 157, 90);
             for (const auto *choice : choices)
                 SendMessageW(control, CB_ADDSTRING, 0, reinterpret_cast<LPARAM>(choice));
             SendMessageW(control, CB_SETCURSEL, 0, 0);
@@ -1642,19 +1707,19 @@ INT_PTR CALLBACK reportDialogProc(HWND dialog, UINT message, WPARAM wParam, LPAR
         bool any = false;
         for (size_t i = 0; i < items.size(); ++i)
         {
-            const bool checked = IsDlgButtonChecked(dialog, firstItem + static_cast<int>(i)) ==
-                                 BST_CHECKED;
+            const bool checked =
+                IsDlgButtonChecked(dialog, firstItem + static_cast<int>(i)) == BST_CHECKED;
             config.options.*items[i] = checked;
             any |= checked;
         }
         if (!any)
         {
-            MessageBoxW(dialog, L"보고서에 포함할 항목을 하나 이상 선택하세요.",
-                        L"성능 보고서", MB_OK | MB_ICONINFORMATION);
+            MessageBoxW(dialog, L"보고서에 포함할 항목을 하나 이상 선택하세요.", L"성능 보고서",
+                        MB_OK | MB_ICONINFORMATION);
             return TRUE;
         }
-        config.options.eer = static_cast<ReportEer>(
-            SendDlgItemMessageW(dialog, eer, CB_GETCURSEL, 0, 0));
+        config.options.eer =
+            static_cast<ReportEer>(SendDlgItemMessageW(dialog, eer, CB_GETCURSEL, 0, 0));
         config.word = SendDlgItemMessageW(dialog, format, CB_GETCURSEL, 0, 0) == 1;
         EndDialog(dialog, IDOK);
         return TRUE;
@@ -1677,8 +1742,9 @@ bool chooseReportOptions(HWND owner, ReportDialog &config)
     definition.dialog.style = WS_POPUP | WS_CAPTION | WS_SYSMENU | DS_MODALFRAME | DS_CENTER;
     definition.dialog.cx = 244;
     definition.dialog.cy = 165;
-    const auto result = DialogBoxIndirectParamW(GetModuleHandleW(nullptr), &definition.dialog,
-        owner, reportDialogProc, reinterpret_cast<LPARAM>(&config));
+    const auto result =
+        DialogBoxIndirectParamW(GetModuleHandleW(nullptr), &definition.dialog, owner,
+                                reportDialogProc, reinterpret_cast<LPARAM>(&config));
     if (result == -1)
         throw std::runtime_error("보고서 설정 창을 열지 못했습니다.");
     return result == IDOK;
@@ -1688,6 +1754,15 @@ void command(AppState &s, int id, int code)
 {
     if (!s.ready)
         return;
+    if (code == CBN_SELCHANGE && id == DistributionBins)
+    {
+        const int choices[]{20, 40, 60};
+        int choice = selected(s, DistributionBins);
+        if (choice >= 0 && choice < 3)
+            s.distributionBins = choices[choice];
+        invalidate(s);
+        return;
+    }
     if (code == CBN_SELCHANGE && (id == Registration || id == Genuine || id == Impostor))
     {
         markDirty(s);
@@ -1786,7 +1861,8 @@ void command(AppState &s, int id, int code)
         saveEvaluationReport(s.plan, s.results, s.timing, s.threshold, s.elapsedMilliseconds,
                              s.cancel, path.data(), config.options);
         s.status = (config.options.charts ? L"보고서와 별도 SVG 그래프를 저장했습니다. "
-                                         : L"보고서를 저장했습니다. ") + std::wstring(path.data());
+                                          : L"보고서를 저장했습니다. ") +
+                   std::wstring(path.data());
         invalidate(s);
         return;
     }
@@ -1796,11 +1872,21 @@ void command(AppState &s, int id, int code)
         layout(s);
         return;
     }
+    if (id == DistributionZoom)
+    {
+        s.distributionZoom = !s.distributionZoom;
+        SetWindowTextW(s.controls.at(DistributionZoom),
+                       s.distributionZoom ? L"분포 확대 보기" : L"전체 0~1 보기");
+        InvalidateRect(s.controls.at(DistributionZoom), nullptr, TRUE);
+        invalidate(s);
+        return;
+    }
     if (id == ChartDistribution || id == ChartErrors || id == ChartRoc)
     {
         s.chart = id == ChartRoc ? 2 : id - ChartDistribution;
         for (int button : {ChartDistribution, ChartErrors, ChartRoc})
             InvalidateRect(s.controls.at(button), nullptr, TRUE);
+        updatePageVisibility(s);
         invalidate(s);
         return;
     }
@@ -1941,6 +2027,8 @@ void createControls(AppState &s)
     addButton(s, FilterGenuine, L"본인");
     addButton(s, FilterImpostor, L"타인");
     addButton(s, FilterErrors, L"잘못된 판정");
+    addButton(s, DistributionZoom, L"분포 확대 보기");
+    addCombo(s, DistributionBins, {L"20개 구간", L"40개 구간", L"60개 구간"});
     addButton(s, ChartDistribution, L"점수 분포");
     addButton(s, ChartErrors, L"오류율");
     addButton(s, ChartRoc, L"DET 곡선");
