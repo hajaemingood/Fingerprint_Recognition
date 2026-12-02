@@ -731,7 +731,7 @@ GUI의 다섯 페이지를 따라가면 **① 실험 설정**이 DLL·DB·정답
 
 ## 12. Experimental Results and Limitations
 
-발표 DLL의 원본 EER은 FVC2000 1.409%, FVC2002 3.522%, FVC2004 1.825%이며 세 DB 평균은 2.252%다. 기존 촬영본에 독립적인 노이즈를 등록·비교 양쪽에 적용한 6조건, 5시드의 평균 EER은 3.449%다. FVC2002끼리 비교할 때 임베딩에 저랭크 보정을 적용한다. [FVC2002 원본](../log/fvc2002-sensor-adapter/clean-screen.csv) · [노이즈](../log/fvc2002-sensor-adapter/noise-summary.csv)
+발표 DLL은 같은 센서의 두 템플릿에 센서별 저랭크 보정을 적용한다. 보정 학습에 사용한 촬영본에서 원본 EER은 FVC2000 0.826%, FVC2002 0.687%, FVC2004 1.582%이며 세 DB 평균은 1.032%다. 양쪽에 독립적인 노이즈를 적용한 6조건 × 5시드의 평균 EER은 2.480%다. 전용 보정 학습에서 손가락을 제외한 비교에서는 FVC2002와 FVC2004의 두 그룹 평균 EER이 늘었다. [DB별 실측](../log/fvc-benchmark-adapters/summary.csv) · [미학습 손가락 검증](../log/fvc-benchmark-adapters/RESULTS.md)
 
 ### 11월 26일 기준 DLL의 전처리 실험
 

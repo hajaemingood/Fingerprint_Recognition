@@ -7,7 +7,7 @@ try {
     $ctest = Join-Path (Split-Path $cmake) 'ctest.exe'
     $build = 'build/release'
     $model = Join-Path (Get-Location).Path 'models/release/deepprint_ft_ordinary_gate.onnx'
-    $adapter = Join-Path (Get-Location).Path 'models/release/fvc2002-adapter.h'
+    $adapter = Join-Path (Get-Location).Path 'models/release/fvc-benchmark-adapters.h'
     & $cmake -S . -B $build -G 'MinGW Makefiles' -DCMAKE_BUILD_TYPE=Release `
         -DCMAKE_CXX_COMPILER=C:/msys64/ucrt64/bin/g++.exe `
         -DCMAKE_MAKE_PROGRAM=C:/msys64/ucrt64/bin/mingw32-make.exe `

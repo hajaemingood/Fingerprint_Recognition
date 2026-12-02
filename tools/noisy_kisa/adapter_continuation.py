@@ -32,6 +32,8 @@ def main(train=False):
     REPORT.mkdir(parents=True, exist_ok=True)
     baseline = WORK / "baseline/IndustryAlgorithm.dll"
     if not baseline.exists():
+        baseline = dll("fvc2002-adapter-mixed")
+    if not baseline.exists():
         baseline = Path("dist/IndustryAlgorithm.dll")
     if sha(baseline) != BASE_HASH:
         raise ValueError("Expected the 20-step release binary")

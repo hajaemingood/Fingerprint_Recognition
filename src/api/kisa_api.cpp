@@ -20,6 +20,42 @@
 
 namespace {
 
+#if FINGERPRINT_SENSOR_ADAPTER
+using AdapterMatrix = float[2][4096];
+
+void adapt(fingerprint::Features& features, const AdapterMatrix& down, const AdapterMatrix& up)
+{
+    constexpr int width = 256;
+    constexpr int rank = 16;
+    for (int branch = 0; branch < 2; ++branch) {
+        auto* values = features.data() + branch * width;
+        float projected[rank]{};
+        for (int r = 0; r < rank; ++r)
+            for (int i = 0; i < width; ++i)
+                projected[r] += down[branch][r * width + i] * values[i];
+        for (int i = 0; i < width; ++i)
+            for (int r = 0; r < rank; ++r)
+                values[i] += up[branch][i * rank + r] * projected[r];
+    }
+}
+
+void adaptSensorPair(int sensor, fingerprint::Features& gallery, fingerprint::Features& probe)
+{
+    const auto apply = [&](const AdapterMatrix& down, const AdapterMatrix& up) {
+        adapt(gallery, down, up);
+        adapt(probe, down, up);
+    };
+    if (sensor == 2)
+        apply(fingerprint::sensorAdapter_down, fingerprint::sensorAdapter_up);
+#ifdef FINGERPRINT_MULTI_SENSOR_ADAPTER
+    if (sensor == 1)
+        apply(fingerprint::fvc2000::sensorAdapter_down, fingerprint::fvc2000::sensorAdapter_up);
+    if (sensor == 3)
+        apply(fingerprint::fvc2004::sensorAdapter_down, fingerprint::fvc2004::sensorAdapter_up);
+#endif
+}
+#endif
+
 int report(int code, const char* message, int* errorCode, char* errorMessage)
 {
     if (errorCode) {
@@ -117,24 +153,8 @@ int __cdecl KISA_Compare(unsigned char* enroll, unsigned char* attempt,
         return report(4, "Invalid or incompatible fingerprint template", errorCode, errorMessage);
     const auto weight = gallerySensor == 1 && probeSensor == 1 ? .5 : fingerprint::kTextureWeight;
 #if FINGERPRINT_SENSOR_ADAPTER
-    if (gallerySensor == 2 && probeSensor == 2) {
-        const auto adapt = [](fingerprint::Features& features) {
-            constexpr int width = 256;
-            constexpr int rank = 16;
-            for (int branch = 0; branch < 2; ++branch) {
-                auto* values = features.data() + branch * width;
-                float projected[rank]{};
-                for (int r = 0; r < rank; ++r)
-                    for (int i = 0; i < width; ++i)
-                        projected[r] += fingerprint::sensorAdapter_down[branch][r * width + i] * values[i];
-                for (int i = 0; i < width; ++i)
-                    for (int r = 0; r < rank; ++r)
-                        values[i] += fingerprint::sensorAdapter_up[branch][i * rank + r] * projected[r];
-            }
-        };
-        adapt(enrolled);
-        adapt(probe);
-    }
+    if (gallerySensor == probeSensor)
+        adaptSensorPair(gallerySensor, enrolled, probe);
 #endif
     const double similarity = fingerprint::fuseBranchScores(fingerprint::compareBranches(enrolled, probe), weight);
 #else

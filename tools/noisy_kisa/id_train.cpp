@@ -466,25 +466,31 @@ void tuneCleanFvc2002(const fs::path& model, const fs::path& banks, const fs::pa
 }
 
 void trainSensorAdapter(const fs::path& model, const fs::path& banks, const fs::path& output,
-                        bool continuation = false) {
+                        bool continuation = false, int heldFold = -1, int heldTrialSteps = 0) {
     THSTorch_set_num_threads(2);
     const Weights weights(model);
     const auto clean = project(banks / "0-clean.f32", weights);
     const auto strong = project(banks / "13513-g40.f32", weights);
     const auto mixed = project(banks / "13513-mixed.f32", weights);
     const auto reference = vectors(clean);
+    auto trainingImages = allIndices(80);
+    if (heldFold >= 0) {
+        trainingImages.erase(std::remove_if(trainingImages.begin(), trainingImages.end(),
+            [heldFold](I i) { return (i / 8) % 2 == heldFold; }), trainingImages.end());
+    }
     std::array<std::vector<I>, 80> positives, negatives;
-    for (I i = 0; i < 80; ++i) {
-        for (I j = 0; j < 80; ++j) {
+    for (I i : trainingImages) {
+        for (I j : trainingImages) {
             if (i != j) (i / 8 == j / 8 ? positives : negatives)[i].push_back(j);
         }
         const auto score = [&](I j) { return fingerprint::compareFeatures(reference[i], reference[j]); };
         std::stable_sort(positives[i].begin(), positives[i].end(), [&](I a, I b) { return score(a) < score(b); });
         std::stable_sort(negatives[i].begin(), negatives[i].end(), [&](I a, I b) { return score(a) > score(b); });
     }
-    const std::vector<std::string> arms = continuation
+    auto arms = continuation
         ? std::vector<std::string>{"continued", "held-control", "reverse-control"}
         : std::vector<std::string>{"clean", "mixed"};
+    if (heldFold >= 0) arms = {"continued"};
     for (const auto& arm : arms) {
         Config config;
         config.arm = "residual-both";
@@ -492,9 +498,10 @@ void trainSensorAdapter(const fs::path& model, const fs::path& banks, const fs::
         std::mt19937 initial(104), rng(5123);
         Tail tail(weights, config, initial);
         AdamW optimizer(tail.parameters(), .001);
-        auto anchors = allIndices(80);
+        auto anchors = trainingImages;
         std::shuffle(anchors.begin(), anchors.end(), rng);
-        for (int step = 0; step < (continuation ? 60 : 20); ++step) {
+        const int steps = heldFold >= 0 ? heldTrialSteps : (continuation ? 60 : 20);
+        for (int step = 0; step < steps; ++step) {
             if (step == 20 && continuation && arm != "continued") {
                 const auto dev = study::development(study::databases[1]);
                 anchors.erase(std::remove_if(anchors.begin(), anchors.end(),
@@ -630,6 +637,13 @@ void compareTextureWidths(const fs::path& checkpoint, const fs::path& bank, cons
 int main(int argc, char **argv) {
     try {
         const auto directory = study::root / "refinement";
+        if (argc == 7 && std::string(argv[1]) == "holdout-sensor-adapter") {
+            const int fold = std::stoi(argv[5]), steps = std::stoi(argv[6]);
+            if ((fold != 0 && fold != 1) || (steps != 20 && steps != 60))
+                throw std::runtime_error("Expected held fold 0 or 1 and 20 or 60 training steps");
+            trainSensorAdapter(argv[2], argv[3], argv[4], true, fold, steps);
+            return 0;
+        }
         if (argc == 5 && std::string(argv[1]) == "texture-width") {
             compareTextureWidths(argv[2],argv[3],argv[4]);
             return 0;

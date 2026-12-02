@@ -1,0 +1,5 @@
+held_fold,database,condition,seed,genuine,impostor,baseline_pct,candidate_pct,baseline_fn,candidate_fn,baseline_fp,candidate_fp,failed,asymmetric
+0,FVC2000_DB3_B,clean,0,140,640,0.0,0.0,0,0,0,0,0,0
+0,FVC2004_DB1_B,clean,0,140,640,2.6339285714286,4.4084821428571,3,8,20,13,0,0
+1,FVC2000_DB3_B,clean,0,140,640,2.0089285714286,1.5736607142857,3,3,12,11,0,0
+1,FVC2004_DB1_B,clean,0,140,640,3.7388392857143002,3.6607142857143,5,3,25,30,0,0

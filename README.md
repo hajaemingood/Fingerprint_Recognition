@@ -14,26 +14,27 @@ VS Code에서 **Ctrl+Shift+B**를 누르면 Release 빌드와 CTest 통과 후 `
 powershell -NoProfile -ExecutionPolicy Bypass -File tools/build-release.ps1
 ```
 
-빌드는 사전학습 ONNX에 저장소의 두 분기 투영층 파라미터와 전경 보정용 입력을 적용하고, 복원한 모델이 실측 모델의 SHA-256(`5d7e0b6832a60d76d5a230d74030e82400c009fa11fcadece7f3ee1a450e342d`)과 일치하는지 확인합니다. DLL 교체 전 등록한 템플릿은 새 DLL로 다시 생성합니다. [최초 빌드 준비](#deepprint-최초-빌드-준비) · [모델 복원 스크립트](tools/deepprint/prepare-release-model.ps1)
+빌드는 사전학습 ONNX에 저장소의 두 분기 투영층 파라미터와 전경 보정용 입력을 적용하고, 복원한 모델이 실측 모델의 SHA-256(`5d7e0b6832a60d76d5a230d74030e82400c009fa11fcadece7f3ee1a450e342d`)과 일치하는지 확인합니다. 직전 20스텝 배포 DLL에서 등록한 v3 템플릿에도 비교 시점에 새 센서 보정이 적용됩니다. 추출 모델이 다른 구버전의 템플릿은 새 DLL로 다시 생성합니다. [최초 빌드 준비](#deepprint-최초-빌드-준비) · [모델 복원 스크립트](tools/deepprint/prepare-release-model.ps1)
 
 ### 모델에서 평가까지
 
 1. C++ 변환기로 사전학습 DeepPrint 체크포인트를 ONNX로 내보내고, 독립 기준 벡터와 KISA 점수로 추론 결과를 검증합니다.
 2. FVC2000은 전체 영상을 사용합니다. FVC2002에는 3×3 중값 필터와 융선 방향 일관성을 이용한 전경 보정을 적용합니다. FVC2004에서는 각 방향에 여백 20%를 둔 전경 ROI를 패딩해 299×299로 맞춘 뒤, 전경 중심과 영상 중앙 사이 거리의 절반만큼 평행 이동합니다. CNN은 질감과 특징점을 각각 256차원으로 추출합니다. [전처리와 모델 구조](src/README.md#4-deepprint-model-architecture)
-3. GUI가 `KISA_Enroll`과 `KISA_Attempt`로 두 템플릿을 얻으면 `KISA_Compare`가 분기별 코사인 점수를 각각 0~1로 변환하고 FVC2000 템플릿끼리는 질감·특징점 비율 **50:50**, 나머지는 **22:78**로 합산합니다. GUI는 DLL이 소수점 셋째 자리로 반환한 점수에 판정 기준을 적용하고 오류율, 시간, 실패를 기록합니다. [정합 점수 계산](src/README.md#7-fingerprint-matching)
+3. `KISA_Compare`는 등록·인증 템플릿의 센서가 같으면 해당 센서의 보정기를 두 임베딩에 적용합니다. 분기별 코사인 점수를 0~1로 변환한 뒤 FVC2000끼리는 질감·특징점 비율 **50:50**, 나머지는 **22:78**로 합산합니다. GUI는 DLL이 소수점 셋째 자리로 반환한 점수에 판정 기준을 적용합니다. [정합 구현](src/api/kisa_api.cpp)
 
 ### 최종 DLL 검증 결과
 
-DB마다 원본 80장의 서로 다른 촬영본으로 본인 280쌍과 타인 2,880쌍을 비교했습니다. 노이즈 열은 학습에 사용한 촬영본에 새 시드 5개로 양쪽에 독립적인 노이즈를 생성한 6가지 조건의 평균입니다. 각 DB와 조건의 비중은 같습니다. [발표 DLL 원본 재검증](log/gate-finetune/presentation-verification.csv) · [원본·노이즈 실측](log/gate-finetune/summary.csv) · [평가 프로토콜](log/gate-finetune/protocol.md)
+세 DB 평균 EER은 원본에서 **2.252% → 1.032%**, 양쪽에 노이즈를 적용했을 때 **3.449% → 2.480%**로 낮아졌습니다. 아래 표는 FVC2002에만 20스텝 보정을 적용한 직전 배포본과 현재 DLL을 같은 쌍으로 비교한 결과입니다. [원본·노이즈 실측](log/fvc-benchmark-adapters/summary.csv)
 
-| DB | 이전 발표 ID-B 원본 EER | 현재 발표 DLL 원본 EER | 현재 발표 DLL 양쪽 노이즈 EER |
-| --- | ---: | ---: | ---: |
-| FVC2000 | 1.969% | 1.409% | 1.602% |
-| FVC2002 | 5.826% | 3.522% | 5.298% |
-| FVC2004 | 3.470% | 1.825% | 3.446% |
-| 세 DB 평균 | 3.755% | **2.252%** | **3.449%** |
+| DB | 원본 EER · 이전 → 현재 | 양쪽 노이즈 평균 EER · 이전 → 현재 |
+| --- | ---: | ---: |
+| FVC2000 | 1.409% → **0.826%** | 1.602% → **1.312%** |
+| FVC2002 | 3.522% → **0.687%** | 5.298% → **3.333%** |
+| FVC2004 | 1.825% → **1.582%** | 3.446% → **2.796%** |
 
-현재 DLL은 FVC2002 템플릿끼리 비교할 때만 임베딩을 보정합니다. 기존 발표 DLL과 비교해 FVC2000·FVC2004의 원본 점수 6,320쌍이 모두 일치했고, FVC2002 원본 및 노이즈 6조건의 EER이 모두 낮아졌습니다. 보정 학습에는 평가와 동일한 손가락 및 촬영본을 사용했고 노이즈 시드는 분리했습니다. [원본 확인](log/fvc2002-sensor-adapter/clean-screen.csv) · [노이즈 결과](log/fvc2002-sensor-adapter/noise-summary.csv) · [배포 판정](log/fvc2002-sensor-adapter/decision.csv)
+DB마다 보정 학습에 사용한 원본 80장으로 본인 280쌍과 타인 2,880쌍을 비교했습니다. 노이즈 EER은 같은 촬영본 양쪽에 독립적인 노이즈를 적용한 6조건 × 5시드의 평균이며, 세 DB 평균은 DB마다 같은 비중을 줬습니다. 발표 DLL과 실험 DLL은 원본 9,480쌍에서 모두 같은 점수를 반환했습니다. [발표 빌드 쌍별 대조](log/fvc-benchmark-adapters/release-parity.csv)
+
+이 발표본은 현재 세 FVC B 데이터셋을 대상으로 합니다. FVC2000·2004에는 각 20스텝 보정을, FVC2002에는 기존 60스텝 후보의 계수를 사용했습니다. 전용 보정 학습에서 손가락을 제외한 별도 평가에서는 원본 EER이 FVC2000에서 1.004% → 0.787%, FVC2002에서 2.695% → 3.878%, FVC2004에서 3.186% → 4.035%였습니다. [학습 범위와 교차 평가](log/fvc-benchmark-adapters/RESULTS.md)
 
 발표 모델은 동일한 원본 3개 DB에서 확인된 평균 EER을 기준으로 선택했습니다. 비교한 `sensor-hard-gate`는 2.504%, 가우시안 타인 쌍 재배정 후보는 2.445%였습니다. 양측 노이즈 결과는 `sensor-hard-gate`의 3.771%와 동일한 5개 시드에서 비교한 값입니다. [추가 학습](log/gate-finetune/RESULTS.md) · [타인 쌍 재배정](log/gaussian-mining/RESULTS.md)
 
@@ -493,6 +494,6 @@ FVC2004에 전체 프레임을 사용하려면 별도 빌드 디렉터리에서 
 
 ## 평가 보고서
 
-평가 앱의 **보고서 저장**은 실행한 DB, 비교 규칙, 완료 쌍 수와 지표를 함께 기록합니다. 11월 26일 구버전의 FVC2002 EER은 100쌍에서 6.19%, 전체 원본 3,160쌍에서 6.48%였습니다. 현재 발표 DLL의 FVC2002 원본 EER은 전체 3,160쌍에서 3.522%입니다. [이전 GUI 보고서](reports/fingerprint-report-20261126-153655.html) · [현재 DLL 실측](log/fvc2002-sensor-adapter/clean-screen.csv)
+평가 앱의 **보고서 저장**은 실행한 DB, 비교 규칙, 완료 쌍 수와 지표를 함께 기록합니다. 11월 26일 구버전의 FVC2002 EER은 100쌍에서 6.19%, 전체 원본 3,160쌍에서 6.48%였습니다. 현재 발표 DLL의 FVC2002 원본 EER은 전체 3,160쌍에서 0.687%입니다. [이전 GUI 보고서](reports/fingerprint-report-20261126-153655.html) · [현재 DLL 실측](log/fvc-benchmark-adapters/RESULTS.md)
 
 `reports/fingerprint_evaluation.html`에는 DB별 전처리를 갱신하기 전 결과가 보관돼 있습니다. [이전 평가 보고서](reports/fingerprint_evaluation.html)

@@ -1,0 +1,3 @@
+seed,mode,split,arm,genuine,impostor,eer,threshold,fixed_fn,fixed_fp,failed,asymmetric
+0,clean,0,0,140,640,0.032254464285714,0.737,4,23,0,0
+0,clean,0,1,140,640,0.04921875,0.735,7,26,0,0

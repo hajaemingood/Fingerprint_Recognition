@@ -162,7 +162,7 @@ void heldMedian(const fs::path& model, int seed, const std::string& mode, double
 }
 void nativeHeldMedian(const fs::path& baseline, const fs::path& candidate, int seed,
                       const std::string& mode, const fs::path& output, bool full = false,
-                      int tuningFold = -1, const std::string& database = databases[1]) {
+                      int tuningFold = -1, const std::string& database = databases[1], bool multiSensor = false) {
     const auto folder = seed ? root / "images" / (mode + "-" + std::to_string(seed)) : fs::path("data/fvc");
     std::ofstream out(output);
     out << "seed,mode,split,arm,genuine,impostor,eer,threshold,fixed_fn,fixed_fp,failed,asymmetric\n"
@@ -180,7 +180,7 @@ void nativeHeldMedian(const fs::path& baseline, const fs::path& candidate, int s
             for (const auto& sample : fvc::scanDataset("data/fvc")) {
                 if (sample.database != database) continue;
                 if (tuningFold >= 0) {
-                    if (database == databases[1] && tuningFold < 2 &&
+                    if ((multiSensor || database == databases[1]) && tuningFold < 2 &&
                         (sample.finger - 101) % 2 != static_cast<unsigned>(tuningFold))
                         continue;
                 } else if (!full && sample.finger <= 104) continue;
@@ -224,7 +224,7 @@ void nativeHeldMedian(const fs::path& baseline, const fs::path& candidate, int s
                 for (size_t j = i + 1; j < bank.size(); ++j) {
                     if (!included(bank[i].finger) || !included(bank[j].finger)) continue;
                     const int forward = compare(bank[i], bank[j]);
-                    if (tuningFold == 2 && database != databases[1]) {
+                    if (!multiSensor && tuningFold == 2 && database != databases[1]) {
                         if (arm == 0) controlScores.push_back(forward);
                         else if (forward != controlScores.at(i * (2 * bank.size() - i - 1) / 2 + j - i - 1))
                             throw std::runtime_error("Unaffected database score changed");
@@ -233,7 +233,7 @@ void nativeHeldMedian(const fs::path& baseline, const fs::path& candidate, int s
                     h.add(bank[i].finger == bank[j].finger, forward);
                 }
             const auto expected = tuningFold >= 0
-                ? (database == databases[1] && tuningFold < 2 ? std::pair{140, 640} : std::pair{280, 2880})
+                ? ((multiSensor || database == databases[1]) && tuningFold < 2 ? std::pair{140, 640} : std::pair{280, 2880})
                 : (split == 2 ? std::pair{280, 2880} : std::pair{84, 192});
             if (h.genuine != expected.first || h.impostor != expected.second || h.fail || asymmetric)
                 throw std::runtime_error("Held DLL comparisons failed validation");
@@ -315,10 +315,11 @@ int main(int argc,char** argv) {
             nativeHeldMedian(argv[2], argv[3], std::stoi(argv[4]), argv[5], argv[6], true);
         else if (argc == 7 && std::string(argv[1]) == "held-median-dll")
             nativeHeldMedian(argv[2], argv[3], std::stoi(argv[4]), argv[5], argv[6]);
-        else if (argc == 9 && std::string(argv[1]) == "clean-tuning-dll") {
+        else if (argc == 9 && (std::string(argv[1]) == "clean-tuning-dll" || std::string(argv[1]) == "sensor-adapters-dll")) {
             const int fold = std::stoi(argv[7]);
             if (fold < 0 || fold > 2) throw std::runtime_error("Expected tuning fold 0, 1 or all (2)");
-            nativeHeldMedian(argv[2], argv[3], std::stoi(argv[4]), argv[5], argv[6], true, fold, argv[8]);
+            nativeHeldMedian(argv[2], argv[3], std::stoi(argv[4]), argv[5], argv[6], true, fold, argv[8],
+                            std::string(argv[1]) == "sensor-adapters-dll");
         }
         else if (argc==5 && std::string(argv[1])=="gate-area")
             gateArea(std::stoi(argv[2]), argv[3], argv[4]);

@@ -6,6 +6,9 @@
 #include "kisa_api.h"
 #include "tiff_image.h"
 #include "matching/fingerprint_matcher.h"
+#if FINGERPRINT_SENSOR_ADAPTER
+#include "fvc2002_adapter_weights.h"
+#endif
 
 #include <algorithm>
 #include <array>
@@ -39,6 +42,27 @@ double maximumError(const float* current, const std::vector<float>& expected)
     return error;
 }
 
+#if FINGERPRINT_SENSOR_ADAPTER
+// The synthetic minutiae inputs are basis vectors e0 and e1. Their transformed
+// values are columns 0 and 1 of I + up * down; the texture inputs are identical.
+double adaptedBasisScore(const float (&down)[2][4096], const float (&up)[2][4096], double textureWeight)
+{
+    double dot = 0, leftNorm = 0, rightNorm = 0;
+    for (int row = 0; row < 256; ++row) {
+        double left = row == 0, right = row == 1;
+        for (int k = 0; k < 16; ++k) {
+            left += double(up[1][16 * row + k]) * down[1][256 * k];
+            right += double(up[1][16 * row + k]) * down[1][256 * k + 1];
+        }
+        dot += left * right;
+        leftNorm += left * left;
+        rightNorm += right * right;
+    }
+    const double minutiae = (1 + dot / std::sqrt(leftNorm * rightNorm)) / 2;
+    return std::round(1000 * (textureWeight + (1 - textureWeight) * minutiae)) / 1000;
+}
+#endif
+
 void verifyWeightedComparison()
 {
     fingerprint::Features registered{};
@@ -61,12 +85,25 @@ void verifyWeightedComparison()
         throw std::runtime_error("KISA_Compare did not apply the configured branch weights");
     }
 #if FINGERPRINT_SENSOR_FUSION
-    fingerprint::encodeSensorTemplate(registered, 1, enrolled.data());
-    fingerprint::encodeSensorTemplate(probe, 1, attempted.data());
-    if (KISA_Compare(enrolled.data(), attempted.data(), &actual, &error, message) != 1
-        || std::abs(actual - 0.750) > 1e-12) {
-        throw std::runtime_error("KISA_Compare did not apply the FVC2000 branch weights");
-    }
+    const auto check = [&](int gallery, int attempt, double reference) {
+        fingerprint::encodeSensorTemplate(registered, gallery, enrolled.data());
+        fingerprint::encodeSensorTemplate(probe, attempt, attempted.data());
+        if (KISA_Compare(enrolled.data(), attempted.data(), &actual, &error, message) != 1 ||
+            std::abs(actual - reference) > 1e-12)
+            throw std::runtime_error("Unexpected sensor-pair comparison score");
+    };
+    check(1, 3, expected);
+    check(2, 1, expected);
+#if FINGERPRINT_SENSOR_ADAPTER
+    check(2, 2, adaptedBasisScore(fingerprint::sensorAdapter_down, fingerprint::sensorAdapter_up, fingerprint::kTextureWeight));
+#endif
+#ifdef FINGERPRINT_MULTI_SENSOR_ADAPTER
+    check(1, 1, adaptedBasisScore(fingerprint::fvc2000::sensorAdapter_down, fingerprint::fvc2000::sensorAdapter_up, .5));
+    check(3, 3, adaptedBasisScore(fingerprint::fvc2004::sensorAdapter_down, fingerprint::fvc2004::sensorAdapter_up, fingerprint::kTextureWeight));
+#else
+    check(1, 1, .750);
+    check(3, 3, expected);
+#endif
 #endif
 }
 
