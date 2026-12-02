@@ -12,6 +12,8 @@ struct Config
     std::string arm = "A", mode = "original", loss = "triplet", negatives = "hard";
     int rank = 0, steps = 12;
     double rate = .0001, strength = 1., weight = .22;
+    // Optional counters for independently augmented anchors, positives and negatives.
+    std::array<size_t, 3>* augmentedRoles = nullptr;
 };
 inline constexpr char textureInput[] = "/texture/texture.4/Flatten_output_0";
 inline constexpr char minutiaInput[] = "/minutia_embedding/_2_flatten/Flatten_output_0";
@@ -48,6 +50,7 @@ class Tail
     Tail(const Weights &w, Config c, std::mt19937 &rng);
     Tensor predict(const Inputs &input, double strength) const;
     std::map<std::string, Tensor> merged(double strength) const;
+    const std::map<std::string, Tensor>& updates() const { return learned; }
     std::vector<Tensor> parameters() const;
     Tail frozen() const;
 };

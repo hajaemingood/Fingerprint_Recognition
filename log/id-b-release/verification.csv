@@ -1,0 +1,4 @@
+db,genuine,impostor,failed_pairs,previous_eer_pct,native_eer_pct,gui_eer_pct,gain_pp,eer_threshold,identical_role_templates,rebuilt_pair_score_differences,gui_pair_score_differences,reversed_pair_score_differences,score_sha256
+FVC2000_DB3_B,280,2880,0,2.638889,1.969246,1.97,0.669643,0.838,160,0,0,0,dc0aced0af91856af64d811750685727cb0de5002ffb8bc1eab7349e26d7d07a
+FVC2002_DB2_B,280,2880,0,6.478175,5.825893,5.83,0.652282,0.778,160,0,0,0,f77a84eba51d1bd519ce6e6174ecd36358dd655e9af48e821c280c8032b329bd
+FVC2004_DB1_B,280,2880,0,4.781746,3.469742,3.47,1.312004,0.852,160,0,0,0,1026d632fe5628f3c0dbd6d8c9cda7bdaf5f694ff6c738c2a7e4024c913d949f

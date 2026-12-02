@@ -1,0 +1,18 @@
+{
+  "arm": "ordinary",
+  "primary_pct": 3.7192046957671976,
+  "clean_pct": 2.4098875661375665,
+  "clean_mean_delta_pp": -0.09424603174603327,
+  "clean_max_delta_pp": 0.0917658730159001,
+  "eligible": true,
+  "fvc2002_g40_pct": 10.326140873016,
+  "model_sha256": "5d7e0b6832a60d76d5a230d74030e82400c009fa11fcadece7f3ee1a450e342d",
+  "batch_sha256": "b6c747d4194a73d5401573e21502d0b4cd932e87a55d729ac7edb0914b33165b",
+  "final_seeds": [
+    10501,
+    10513,
+    10529,
+    10531,
+    10559
+  ]
+}

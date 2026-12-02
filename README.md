@@ -2,7 +2,7 @@
 
 고급 객체지향 프로그래밍(SME3007) 팀 프로젝트입니다. Windows용 C++17 DLL은 지문 템플릿을 만들고 정합 점수를 반환합니다. 평가 GUI는 FVC 영상으로 DLL을 실행해 인식 성능과 처리 성능을 측정하고 보고서를 생성합니다.
 
-체크포인트 변환, 전처리·미세조정, KISA DLL, 평가 GUI와 보고서 생성은 **C++17**로 구현했습니다. 발표용 DLL은 사전학습 DeepPrint를 ONNX Runtime CPU로 실행하고, 연구용 학습기는 네이티브 LibTorch CPU로 가중치를 갱신합니다. 함수 호출도, ONNX 레이어 형상, 정합식과 학습 손실은 [알고리즘 기술 문서](src/README.md)에 있습니다.
+체크포인트 변환, 전처리·미세조정, KISA DLL, 평가 GUI와 보고서 생성은 **C++17**로 구현했습니다. 발표 DLL은 기존 FVC 촬영본의 독립 노이즈에 맞춰 미세조정한 DeepPrint TexMinu(`ft-ordinary-gate`)를 ONNX Runtime CPU에서 실행합니다. [알고리즘 기술 문서](src/README.md) · [추가 학습과 실측 결과](log/gate-finetune/RESULTS.md)
 
 ## 최종 시연 구성
 
@@ -14,27 +14,36 @@ VS Code에서 **Ctrl+Shift+B**를 누르면 Release 빌드와 CTest 통과 후 `
 powershell -NoProfile -ExecutionPolicy Bypass -File tools/build-release.ps1
 ```
 
-2026-11-26 발표 DLL에 내장된 `models/release/deepprint_texminu_512.onnx`의 SHA-256은 `a2b34f4d8c588288fb4b6579ca35db18b988cea88b26372d7e60bef11f817ffb`입니다. 질감 가중치는 0.22, FVC2004 ROI는 ON입니다. 새 PC에서는 [DeepPrint 최초 빌드 준비](#deepprint-최초-빌드-준비)를 먼저 진행합니다.
+빌드는 사전학습 ONNX에 저장소의 두 분기 투영층 파라미터와 전경 보정용 입력을 적용하고, 복원한 모델이 실측 모델의 SHA-256(`5d7e0b6832a60d76d5a230d74030e82400c009fa11fcadece7f3ee1a450e342d`)과 일치하는지 확인합니다. DLL 교체 전 등록한 템플릿은 새 DLL로 다시 생성합니다. [최초 빌드 준비](#deepprint-최초-빌드-준비) · [모델 복원 스크립트](tools/deepprint/prepare-release-model.ps1)
 
 ### 모델에서 평가까지
 
 1. C++ 변환기로 사전학습 DeepPrint 체크포인트를 ONNX로 내보내고, 독립 기준 벡터와 KISA 점수로 추론 결과를 검증합니다.
-2. DLL은 FVC2000의 전체 영상, FVC2002의 `3×3` 양방향 필터 적용 영상(밝기 차이 σ=12), FVC2004의 전경 ROI(각 방향 여백 20%)를 흰색으로 패딩해 299×299로 맞춥니다. 공통 CNN에서 질감·특징점 분기로 나뉘고, 각각의 256차원 벡터가 512차원 템플릿이 됩니다. [전처리와 모델 구조](src/README.md#4-deepprint-model-architecture)
-3. GUI가 `KISA_Enroll`과 `KISA_Attempt`로 두 템플릿을 얻으면 `KISA_Compare`가 분기별 코사인 점수를 각각 0~1로 변환하고 질감·특징점 비율 **22:78**로 합산합니다. GUI는 DLL이 소수점 셋째 자리로 반환한 점수에 판정 기준을 적용하고 오류율, 시간, 실패를 기록합니다. [정합 점수 계산](src/README.md#7-fingerprint-matching)
+2. FVC2000은 전체 영상을 사용합니다. FVC2002에는 3×3 중값 필터와 융선 방향 일관성을 이용한 전경 보정을 적용합니다. FVC2004에서는 각 방향에 여백 20%를 둔 전경 ROI를 패딩해 299×299로 맞춘 뒤, 전경 중심과 영상 중앙 사이 거리의 절반만큼 평행 이동합니다. CNN은 질감과 특징점을 각각 256차원으로 추출합니다. [전처리와 모델 구조](src/README.md#4-deepprint-model-architecture)
+3. GUI가 `KISA_Enroll`과 `KISA_Attempt`로 두 템플릿을 얻으면 `KISA_Compare`가 분기별 코사인 점수를 각각 0~1로 변환하고 FVC2000 템플릿끼리는 질감·특징점 비율 **50:50**, 나머지는 **22:78**로 합산합니다. GUI는 DLL이 소수점 셋째 자리로 반환한 점수에 판정 기준을 적용하고 오류율, 시간, 실패를 기록합니다. [정합 점수 계산](src/README.md#7-fingerprint-matching)
 
 ### 최종 DLL 검증 결과
 
-FVC 원본 240장으로 DB마다 **본인 280쌍과 타인 2,880쌍**을 비교했습니다. 전체 **9,480쌍에서 처리 실패는 0건**이었고, C++로 내보낸 ONNX와 기준 DLL의 반올림 점수가 모든 쌍에서 일치했습니다. 표의 FMR·FNMR은 각 DB의 **EER 추정 임계값**에서 측정했습니다. [이전 전처리 결과](log/fvc2004-roi-deployment-20261125/original_metrics.csv) · [최종 KISA 대조 CSV](log/cpp-port-verification/native-parity.csv)
+DB마다 원본 80장의 서로 다른 촬영본으로 본인 280쌍과 타인 2,880쌍을 비교했습니다. 노이즈 열은 학습에 사용한 촬영본에 새 시드 5개로 양쪽에 독립적인 노이즈를 생성한 6가지 조건의 평균입니다. 각 DB와 조건의 비중은 같습니다. [발표 DLL 원본 재검증](log/gate-finetune/presentation-verification.csv) · [원본·노이즈 실측](log/gate-finetune/summary.csv) · [평가 프로토콜](log/gate-finetune/protocol.md)
 
-| DB | 전처리 변경 전 EER | 시연 DLL EER | EER 임계값 | 해당 지점 FMR / FNMR |
-| --- | ---: | ---: | ---: | ---: |
-| FVC2000 | 2.64% | **2.64%** | 0.868 | 2.78% / 2.50% |
-| FVC2002 | 8.03% | **6.48%** | 0.788 | 6.53% / 6.43% |
-| FVC2004 | 5.69% | **4.78%** | 0.846 | 5.28% / 4.29% |
+| DB | 이전 발표 ID-B 원본 EER | 현재 발표 DLL 원본 EER | 현재 발표 DLL 양쪽 노이즈 EER |
+| --- | ---: | ---: | ---: |
+| FVC2000 | 1.969% | 1.409% | 1.602% |
+| FVC2002 | 5.826% | 3.522% | 5.298% |
+| FVC2004 | 3.470% | 1.825% | 3.446% |
+| 세 DB 평균 | 3.755% | **2.252%** | **3.449%** |
 
-GUI 기본 규칙은 DB당 **160쌍(본인 70·타인 90)**입니다. 위 표는 `deepprint_research verify`에 DB당 3,160쌍의 고정 목록을 전달해 재현할 수 있습니다. GUI의 **불러오기**는 GUI에서 저장한 `enroll,attempt,relation` 형식의 목록을 읽습니다. [CLI용 고정 비교 쌍](log/fvc2004-roi-deployment-20261125/app-run/logs/run-1795556427179-31364-1/pairs.csv) · [C++ 평가 명령](#c-연구-도구)
+현재 DLL은 FVC2002 템플릿끼리 비교할 때만 임베딩을 보정합니다. 기존 발표 DLL과 비교해 FVC2000·FVC2004의 원본 점수 6,320쌍이 모두 일치했고, FVC2002 원본 및 노이즈 6조건의 EER이 모두 낮아졌습니다. 보정 학습에는 평가와 동일한 손가락 및 촬영본을 사용했고 노이즈 시드는 분리했습니다. [원본 확인](log/fvc2002-sensor-adapter/clean-screen.csv) · [노이즈 결과](log/fvc2002-sensor-adapter/noise-summary.csv) · [배포 판정](log/fvc2002-sensor-adapter/decision.csv)
 
-### 미세조정 후보와 시연 모델의 차이
+발표 모델은 동일한 원본 3개 DB에서 확인된 평균 EER을 기준으로 선택했습니다. 비교한 `sensor-hard-gate`는 2.504%, 가우시안 타인 쌍 재배정 후보는 2.445%였습니다. 양측 노이즈 결과는 `sensor-hard-gate`의 3.771%와 동일한 5개 시드에서 비교한 값입니다. [추가 학습](log/gate-finetune/RESULTS.md) · [타인 쌍 재배정](log/gaussian-mining/RESULTS.md)
+
+후속 실험에서는 새로운 노이즈 시드 5개로 이전 발표본 ID-B와 혼동하기 쉬운 타인 쌍을 학습한 후보를 다시 비교했습니다. 이 시드에서 세 DB 평균 EER은 4.74% → 3.97%였고, FVC2000에서는 2.18% → 2.43%였습니다. 실험 DLL은 `experiments/noisy-kisa/dll/refined-hard/`에 있습니다. [후속 실험의 DB별 결과](log/id-b-refinement/RESULTS.md)
+
+다음 실험에서는 FVC2000의 질감 비중을 50%로 높이고 FVC2002의 전경을 융선 방향으로 보정했습니다. 새 시드 5개에서 직전 실험 DLL과 같은 쌍으로 비교한 결과, 양쪽 노이즈 평균 EER은 4.07% → 3.82%였습니다. 후보 DLL은 `experiments/noisy-kisa/dll/sensor-hard-gate/`에 있습니다. [센서별 변경과 최종 DLL 검증](log/sensor-positive/RESULTS.md)
+
+GUI 기본 규칙은 DB당 160쌍(본인 70·타인 90)입니다. 원본 EER을 재현하려면 해당 DB의 3,160쌍 CSV를 **불러오기**로 연 뒤 발표 DLL을 선택하고 비교를 실행합니다. [목록 생성과 배포 검증](log/id-b-release/README.md)
+
+### 11월 26일 기준 모델과 당시 미세조정 실험
 
 C++에서 A(두 투영층), B(질감 마지막 Inception C와 투영층), C(특징점 마지막 Conv와 투영층)를 각각 12스텝 학습했습니다. DB마다 손가락 ID를 **학습 4개·검증 3개·최종 확인 3개**로 나눴습니다. 검증에서 선택된 조합은 **A의 4스텝 체크포인트, 질감·특징점 0:100**입니다. 아래 수치는 모두 같은 세 DB에서 측정한 EER입니다. [분할 목록](log/fvc-branch-tuning-20261126/split.csv) · [후보 선택](log/cpp-port-verification/branch-selection.csv) · [후보 KISA 결과](log/cpp-port-verification/branch-kisa-parity.csv)
 
@@ -56,7 +65,7 @@ C++에서 A(두 투영층), B(질감 마지막 Inception C와 투영층), C(특�
 **필요한 것:** Visual Studio 2022 이상의 **C++를 사용한 데스크톱 개발** 워크로드(Windows용 C++ CMake 도구 포함), CMake 3.20 이상, Ninja
 
 1. **모델과 ONNX Runtime 준비** — x64 Developer PowerShell에서 저장소 루트로 이동해 [DeepPrint 최초 빌드 준비](#deepprint-최초-빌드-준비)의 명령을 그대로 실행합니다.
-   완료되면 `models/release/deepprint_texminu_512.onnx`, `build/dependencies/onnxruntime/`가 생깁니다.
+   완료되면 사전학습 ONNX와 `build/dependencies/onnxruntime/`가 생깁니다. 다음 단계의 CMake 구성이 `models/release/deepprint_ft_ordinary_gate.onnx`를 복원합니다.
 2. **DLL과 UI 빌드** — Visual Studio에서 **로컬 폴더 열기**로 저장소 루트를 열고, 상단 구성에서 `deepprint-release`를 선택한 뒤
    **빌드 → 모두 빌드**를 실행합니다. 명령줄에서는 아래처럼 x64 개발자 셸에서 실행합니다.
 
@@ -365,7 +374,7 @@ cmake --build experiments/tools-build --target export_deepprint deepprint_resear
 .\experiments\tools-build\export_deepprint.exe experiments/dependencies/best_model.pyt tools/deepprint/architecture models/release/deepprint_texminu_512.onnx
 ```
 
-기존 모델을 보관한 PC에서는 변환기의 마지막 인수에 새 파일명을 지정하세요. DLL을 구성할 때 `FINGERPRINT_DEEPPRINT_MODEL`로 사용할 파일을 지정할 수 있습니다. MSYS2에서는 위의 Ninja 대신 DLL 빌드 예시의 MinGW 생성기·컴파일러를 사용합니다.
+기존 사전학습 ONNX가 있으면 SHA-256이 `a2b34f4d8c588288fb4b6579ca35db18b988cea88b26372d7e60bef11f817ffb`인지 확인해 재사용할 수 있습니다. 발표 프리셋은 이 파일과 Git에 포함된 2.50 MiB의 투영층 파라미터로 `ft-ordinary-gate`를 복원합니다. MSYS2에서는 위의 Ninja 대신 DLL 빌드 예시의 MinGW 생성기·컴파일러를 사용합니다.
 
 모델과 런타임이 준비되면 [새 PC에서 처음부터 실행](#새-pc에서-처음부터-실행-visual-studio-20222026-공통)의 프리셋으로 빌드·테스트하고 `dist/`에 설치합니다.
 
@@ -383,7 +392,7 @@ cmake --build experiments/tools-build --target deepprint_train deepprint_researc
 $research = '.\experiments\tools-build\deepprint_research.exe'
 $train = '.\experiments\tools-build\deepprint_train.exe'
 $model = 'models/release/deepprint_texminu_512.onnx'
-$dll = 'dist/IndustryAlgorithm.dll'
+$dll = 'experiments/noisy-kisa/dll/baseline/IndustryAlgorithm.dll'
 $pairs = 'log/fvc2004-roi-deployment-20261125/app-run/logs/run-1795556427179-31364-1/pairs.csv'
 $idSplit = 'log/finetune-noise40-20261124-175440/split.csv'
 $captureSplit = 'log/finetune-last-id-sigma30-mean-20261125-053138/split.csv'
@@ -473,18 +482,17 @@ $cache = 'experiments/cache'
 
 ## FVC2002와 FVC2004 전처리
 
-기본 설정으로 빌드한 `IndustryAlgorithm.dll`은 FVC2002(`iType=2`)에 3×3 양방향 필터를 적용합니다.
-공간 σ는 1픽셀, 밝기 차이 σ는 12입니다. FVC2004(`iType=3`)는 지문 전경에 각 방향 20% 여백을 둔 영역을 사용합니다.
+기본 설정으로 빌드한 `IndustryAlgorithm.dll`은 FVC2002(`iType=2`)에 3×3 중값 필터를 적용합니다.
+FVC2004(`iType=3`)는 지문 전경에 각 방향 20% 여백을 둔 영역을 사용하고, 299×299 입력을 축별 최대 18픽셀까지 중심 보정합니다.
 전경이 충분히 검출되지 않으면 전체 프레임을 사용합니다. 평가 앱의 **알고리즘 DLL 선택**에서 빌드한 DLL을 지정하고,
 이전 빌드에서 저장한 등록·비교 템플릿은 업데이트한 DLL로 다시 생성합니다.
 
 FVC2004에 전체 프레임을 사용하려면 별도 빌드 디렉터리에서 `-DFINGERPRINT_FVC2004_ROI=OFF`를 지정합니다.
-이 빌드는 같은 사전학습 ONNX와 22:78 정합 가중치를 사용합니다. 독립 테스트 자료에는
-`tests/fixtures/deepprint/2.bilateral12.*.f32`와 `3.roi20.*.f32` 기준 벡터가 포함되어 있습니다.
+발표 설정의 회귀 테스트는 DB별 첫 TIFF에 대해 등록·비교 템플릿과 발표 모델의 임베딩 기준 벡터를 검사합니다. [기준 벡터](tests/fixtures/deepprint/ft-ordinary-gate/)
 [전처리 후보 비교](log/fvc-preprocessing-screen-20261126/conclusion.txt)
 
 ## 평가 보고서
 
-평가 앱의 **보고서 저장**은 실행한 DB, 비교 규칙, 완료 쌍 수와 지표를 함께 기록합니다. 예를 들어 FVC2002의 GUI 보고서에서 100쌍으로 측정한 EER은 **6.19%**(추정 임계값 0.807)이고, 발표 표에서 전체 원본 3,160쌍으로 측정한 EER은 **6.48%**(0.788)입니다. [GUI 보고서 예시](reports/fingerprint-report-20261126-153655.html) · [최종 전체 원본 결과](log/cpp-port-verification/native-parity.csv)
+평가 앱의 **보고서 저장**은 실행한 DB, 비교 규칙, 완료 쌍 수와 지표를 함께 기록합니다. 11월 26일 구버전의 FVC2002 EER은 100쌍에서 6.19%, 전체 원본 3,160쌍에서 6.48%였습니다. 현재 발표 DLL의 FVC2002 원본 EER은 전체 3,160쌍에서 3.522%입니다. [이전 GUI 보고서](reports/fingerprint-report-20261126-153655.html) · [현재 DLL 실측](log/fvc2002-sensor-adapter/clean-screen.csv)
 
 `reports/fingerprint_evaluation.html`에는 DB별 전처리를 갱신하기 전 결과가 보관돼 있습니다. [이전 평가 보고서](reports/fingerprint_evaluation.html)

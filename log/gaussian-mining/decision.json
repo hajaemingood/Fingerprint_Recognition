@@ -1,0 +1,15 @@
+{
+  "candidate": "gaussian-mined-gate",
+  "passes": false,
+  "clean_guard": true,
+  "wins": 4,
+  "db": "macro",
+  "condition": "primary",
+  "baseline_pct": 3.6184413580244446,
+  "candidate_pct": 3.544587742504489,
+  "gain_pp": 0.07385361551995562,
+  "pairs_per_arm": 284400,
+  "base_fail": 0,
+  "candidate_fail": 0,
+  "asymmetric": 0
+}

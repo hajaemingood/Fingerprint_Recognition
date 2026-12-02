@@ -1,0 +1,41 @@
+{
+  "cutoff": 21.09145,
+  "development_weak_max": 15.7385333333,
+  "development_strong_min": 26.4443666667,
+  "development_ids": [
+    101,
+    102,
+    103,
+    104
+  ],
+  "held_id_splits": [
+    [
+      105,
+      106,
+      107
+    ],
+    [
+      108,
+      109,
+      110
+    ]
+  ],
+  "development_seeds": [
+    13217,
+    13219,
+    13229,
+    13241,
+    13249
+  ],
+  "held_seeds": [
+    13411,
+    13417
+  ],
+  "checkpoint_sha256": "a2b34f4d8c588288fb4b6579ca35db18b988cea88b26372d7e60bef11f817ffb",
+  "conditions": [
+    "clean",
+    "g5",
+    "g20",
+    "g40"
+  ]
+}

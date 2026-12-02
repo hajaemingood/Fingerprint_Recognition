@@ -1,0 +1,4 @@
+﻿"db","condition","seed","enroll_condition","attempt_condition","split","scorer","genuine","impostor","fail","eer","threshold","asymmetry","match_us","enroll_ms","attempt_ms","mean_bytes"
+"FVC2004_DB1_B","clean","0","clean","clean","all","DLL","280","2880","0","0.0463045634921","0.851","0","1.40547468354","297.70423125","282.61348","2056"
+"FVC2004_DB1_B","clean","0","clean","clean","development","DLL","140","640","0","0.05","0.845","0","1.39641025641","297.70423125","282.61348","2056"
+"FVC2004_DB1_B","clean","0","clean","clean","confirmation","DLL","140","640","0","0.0412946428571","0.861","0","1.4158974359","297.70423125","282.61348","2056"

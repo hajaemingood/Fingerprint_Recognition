@@ -1,0 +1,20 @@
+{
+  "arm": "hard",
+  "steps": 80,
+  "primary_pct": 4.183063271604925,
+  "clean_pct": 2.8232473544973335,
+  "clean_mean_delta_pp": -0.931712962963,
+  "clean_max_delta_pp": 0.1612103174602999,
+  "eligible": true,
+  "fvc2002_g40_pct": 12.315228174603,
+  "model": "experiments/noisy-kisa/refinement/selected-hard-80.onnx",
+  "model_sha256": "4bc9ca58c1d8e541ca84641bf320d62a8880891454fb31a15517c53d1fb4a29c",
+  "filter": "median",
+  "final_seeds": [
+    8303,
+    8311,
+    8329,
+    8353,
+    8363
+  ]
+}

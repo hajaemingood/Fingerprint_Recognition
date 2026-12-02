@@ -1,0 +1,17 @@
+{
+  "assets": [
+    {
+      "arm": "ft-ordinary-gate",
+      "dll_sha256": "ac390432f1b4b20b89ab6a6bc997e5439f45458db11bfdd1344bc4413667a9f6",
+      "model_sha256": "5d7e0b6832a60d76d5a230d74030e82400c009fa11fcadece7f3ee1a450e342d",
+      "runtime_sha256": "4cb41e89b8bf30578e1dd95e9c40292d61974a4bfcd666409302c4f0c5aa8ce0"
+    },
+    {
+      "arm": "coherence-018-exposure-20-gate",
+      "dll_sha256": "50bb23a6b4a420908cee1a2649b52e30b3408aed97dfdd4075653cdbcea2aa7a",
+      "model_sha256": "f459d97b7d5efd2e5d5d24f868239a2ddd6e8b4eb6e8ae309a591381658d9061",
+      "runtime_sha256": "4cb41e89b8bf30578e1dd95e9c40292d61974a4bfcd666409302c4f0c5aa8ce0"
+    }
+  ],
+  "threshold": "0.18"
+}

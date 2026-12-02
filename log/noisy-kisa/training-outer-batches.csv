@@ -1,0 +1,17 @@
+fold,arm,steps,triplets_per_db_batch,aug_anchor,aug_positive,aug_negative
+0,frozen,0,8,0,0,0
+0,original,48,8,0,0,0
+0,old,48,8,0,850,850
+0,independent,48,8,854,856,845
+1,frozen,0,8,0,0,0
+1,original,48,8,0,0,0
+1,old,48,8,0,850,850
+1,independent,48,8,854,856,845
+2,frozen,0,8,0,0,0
+2,original,48,8,0,0,0
+2,old,48,8,0,850,850
+2,independent,48,8,854,856,845
+3,frozen,0,8,0,0,0
+3,original,48,8,0,0,0
+3,old,48,8,0,850,850
+3,independent,48,8,854,856,845

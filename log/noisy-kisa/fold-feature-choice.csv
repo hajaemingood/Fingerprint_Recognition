@@ -1,0 +1,13 @@
+fold,db,tag,texture_weight
+0,FVC2000_DB3_B,baseline,0.22
+0,FVC2002_DB2_B,baseline,0.22
+0,FVC2004_DB1_B,baseline,0.22
+1,FVC2000_DB3_B,baseline,0.5
+1,FVC2002_DB2_B,median,0.5
+1,FVC2004_DB1_B,baseline,0.5
+2,FVC2000_DB3_B,baseline,0.22
+2,FVC2002_DB2_B,median,0.22
+2,FVC2004_DB1_B,baseline,0.22
+3,FVC2000_DB3_B,baseline,1
+3,FVC2002_DB2_B,median,1
+3,FVC2004_DB1_B,center,1

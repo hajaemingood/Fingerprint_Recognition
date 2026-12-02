@@ -1,0 +1,4 @@
+path,sha256
+experiments/noisy-kisa/manifest.csv,ef33d6d8343942b38a369302ed24d391c084b57b7d5bc536fe53473742df5fc8
+experiments/noisy-kisa/manifest-4409.csv,82afc65c6e396b0ed30edf8b2400a088e70a62fcbd36dd24fc7b01fa9f782ff2
+experiments/noisy-kisa/legacy/manifest.csv,f66b5c5030a40c51368480ee198db4a118d392eb20d4c4b693443f8edf3488f9

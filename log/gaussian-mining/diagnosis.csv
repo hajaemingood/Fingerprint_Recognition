@@ -1,0 +1,2 @@
+impostors,seed1,seed2,first_false_accepts,second_false_accepts,first_threshold,second_threshold,both_false_accept,both_false_accept_and_above_clean,clean_threshold,rejected_on_clean_among_repeated
+2880,6121,6127,304,285,772,772,162,140,771,111

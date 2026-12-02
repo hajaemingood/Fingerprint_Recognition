@@ -1,0 +1,21 @@
+{
+  "tag": "sensor-hard-gate",
+  "method": "hard",
+  "sensor": 1,
+  "orientation": 1,
+  "primary": 3.823922508818339,
+  "clean": 2.5041335978836,
+  "fvc2002_g40": 10.1128472222221,
+  "fn_g40": 56,
+  "fp_g40": 589,
+  "eligible": true,
+  "model": "experiments/noisy-kisa/sensor-positive/4bc9ca58c1d8e541ca84641bf320d62a8880891454fb31a15517c53d1fb4a29c-gate.onnx",
+  "model_sha256": "9807d2313338f9814c1454f1f9fc2c852d2553d1c4dbe07584cec9057d593335",
+  "seeds": [
+    9403,
+    9413,
+    9431,
+    9461,
+    9473
+  ]
+}

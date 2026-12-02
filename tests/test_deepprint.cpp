@@ -1,5 +1,8 @@
 #include "feature/deepprint_preprocessing.h"
 #include "feature/template_manager.h"
+#if FINGERPRINT_SENSOR_FUSION
+#include "feature/sensor_template.h"
+#endif
 #include "kisa_api.h"
 #include "tiff_image.h"
 #include "matching/fingerprint_matcher.h"
@@ -57,6 +60,14 @@ void verifyWeightedComparison()
         || std::abs(actual - expected) > 1e-12) {
         throw std::runtime_error("KISA_Compare did not apply the configured branch weights");
     }
+#if FINGERPRINT_SENSOR_FUSION
+    fingerprint::encodeSensorTemplate(registered, 1, enrolled.data());
+    fingerprint::encodeSensorTemplate(probe, 1, attempted.data());
+    if (KISA_Compare(enrolled.data(), attempted.data(), &actual, &error, message) != 1
+        || std::abs(actual - 0.750) > 1e-12) {
+        throw std::runtime_error("KISA_Compare did not apply the FVC2000 branch weights");
+    }
+#endif
 }
 
 void verifyEmptyForegroundFallback()
@@ -98,8 +109,10 @@ int wmain(int argc, wchar_t** argv)
                 referenceStem += ".roi20";
             }
             const auto expectedInput = readValues<float>(references / (referenceStem + ".input.f32"), input.size());
-            const auto expected = readValues<float>(references / (referenceStem + ".embedding.f32"),
-                                                    fingerprint::kFeatureCount);
+            const auto embeddingFile = FINGERPRINT_RELEASE_REFERENCE
+                ? references / "ft-ordinary-gate" / (stem + ".embedding.f32")
+                : references / (referenceStem + ".embedding.f32");
+            const auto expected = readValues<float>(embeddingFile, fingerprint::kFeatureCount);
 
             std::vector<unsigned char> enrolled(1000000);
             std::vector<unsigned char> probe(1000000);
@@ -112,10 +125,19 @@ int wmain(int argc, wchar_t** argv)
             if (KISA_Enroll(type, pixels.data(), enrolled.data(), &enrollSize, &errorCode, message) != 1
                 || KISA_Attempt(type, pixels.data(), probe.data(), &attemptSize, &errorCode, message) != 1
                 || enrollSize != 2056 || attemptSize != enrollSize
-                || !fingerprint::decodeTemplate(enrolled.data(), embedding)
+                || !std::equal(enrolled.begin(), enrolled.begin() + enrollSize, probe.begin())
                 || KISA_Compare(enrolled.data(), probe.data(), &score, &errorCode, message) != 1
                 || score != 1.0) {
                 throw std::runtime_error("DeepPrint KISA round trip failed: " + std::string(message));
+            }
+
+#if FINGERPRINT_SENSOR_FUSION
+            int sensor = 0;
+            if (!fingerprint::decodeSensorTemplate(enrolled.data(), embedding, sensor) || sensor != type) {
+#else
+            if (!fingerprint::decodeTemplate(enrolled.data(), embedding)) {
+#endif
+                throw std::runtime_error("Unexpected DeepPrint template format");
             }
 
             const double resizeError = maximumError(input.data(), expectedInput);

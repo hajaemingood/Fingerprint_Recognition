@@ -1,0 +1,10 @@
+tag,split,eer_pct,cutoff_all,lowfar_genuine_all,lowfar_impostor_all
+adapter60-baseline,all,3.52182539683,0.823,250,2
+adapter60-baseline,development,2.08705357143,0.823,250,2
+adapter60-baseline,confirmation,1.06026785714,0.823,250,2
+adapter60-continued,all,0.687003968254,0.804,268,2
+adapter60-continued,development,0.390625,0.804,268,2
+adapter60-continued,confirmation,0.078125,0.804,268,2
+adapter60-held-control,all,2.81746031746,0.849,244,2
+adapter60-held-control,development,0.0,0.849,244,2
+adapter60-held-control,confirmation,1.13839285714,0.849,244,2

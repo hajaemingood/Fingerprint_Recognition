@@ -1,0 +1,4 @@
+db,template_max_bytes,observed_min,observed_max,v1_v2_pairs,deep_fallback_mismatches,old_dll_rejects_v2,bad_templates_rejected,zero_support_fallback,unknown_type,end_type,branch_type
+FVC2000_DB3_B,2928,2928,2928,9480,0,1,6,1,2726,3,151
+FVC2002_DB2_B,2928,2928,2928,9480,0,1,6,1,2651,13,216
+FVC2004_DB1_B,2928,2928,2928,9480,0,1,6,1,2763,3,114

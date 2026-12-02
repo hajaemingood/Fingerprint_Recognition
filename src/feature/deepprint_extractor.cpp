@@ -1,6 +1,20 @@
 #include "feature_extractor.h"
+#if FINGERPRINT_RIDGE_GATE
+#include "ridge_coherence.h"
+#endif
+#include "median3.h"
+#if FINGERPRINT_DIRECTIONAL_DENOISING
+#include "directional_denoising.h"
+#endif
+#if FINGERPRINT_MASK_BACKGROUND
+#include "bright_background.h"
+#endif
 #include "deepprint_preprocessing.h"
+#include "deepprint_alignment.h"
 #include "deepprint_resource.h"
+#if FINGERPRINT_EXPERIMENT_GEOMETRY
+#include "matching/minutiae_geometry.h"
+#endif
 
 #ifndef NOMINMAX
 #define NOMINMAX
@@ -94,13 +108,41 @@ public:
         session_ = Ort::Session(environment_, data, size, options);
     }
 
-    void extract(std::vector<float>& image, Features& embedding)
+    void extract(std::vector<float>& image, Features& embedding, [[maybe_unused]] geometry::Map* coordinates,
+                 [[maybe_unused]] int sensor)
     {
         auto input = Ort::Value::CreateTensor<float>(memory_, image.data(), image.size(),
                                                       kInputShape.data(), kInputShape.size());
-        const char* inputName = "image";
-        const char* outputName = "embedding";
-        auto output = session_.Run(Ort::RunOptions{nullptr}, &inputName, &input, 1, &outputName, 1);
+        const char* inputNames[] = {"image"
+#if FINGERPRINT_RIDGE_GATE
+            ,"study_mask"
+#endif
+        };
+        const char* outputNames[] = {"embedding"
+#if FINGERPRINT_EXPERIMENT_GEOMETRY
+            ,"study_map_3","/binarize/Pad_1_output_0","/binarize/Cast_3_output_0"
+#endif
+        };
+#if FINGERPRINT_RIDGE_GATE
+        auto gate = sensor == 2 ? ridgeCoherenceGate(image, FINGERPRINT_RIDGE_COHERENCE_THRESHOLD) : std::vector<float>(image.size(),1.f);
+        Ort::Value inputs[] = {std::move(input), Ort::Value::CreateTensor<float>(memory_, gate.data(), gate.size(),
+                                                                                kInputShape.data(), kInputShape.size())};
+        auto output = session_.Run(Ort::RunOptions{nullptr}, inputNames, inputs, std::size(inputs), outputNames, std::size(outputNames));
+#else
+        auto output = session_.Run(Ort::RunOptions{nullptr}, inputNames, &input, 1, outputNames, std::size(outputNames));
+#endif
+#if FINGERPRINT_EXPERIMENT_GEOMETRY
+        const std::array<size_t,3> expected{6*129*129,299*299,299*299};
+        for(size_t i=0;i<expected.size();++i){
+            const auto spatial=output[i+1].GetTensorTypeAndShapeInfo();
+            if(spatial.GetElementType()!=ONNX_TENSOR_ELEMENT_DATA_TYPE_FLOAT || spatial.GetElementCount()!=expected[i])
+                throw std::runtime_error("Unexpected minutia/foreground map shape");
+        }
+        if (coordinates) {
+            *coordinates=geometry::peaks(output[1].GetTensorData<float>(),output[2].GetTensorData<float>());
+            for(auto& p:coordinates->points)p.type=geometry::ridgeType(p,output[3].GetTensorData<float>());
+        }
+#endif
         const auto info = output.front().GetTensorTypeAndShapeInfo();
         const auto shape = info.GetShape();
         if (info.GetElementType() != ONNX_TENSOR_ELEMENT_DATA_TYPE_FLOAT
@@ -143,14 +185,50 @@ DeepPrintRuntime& runtime()
 
 } // namespace
 
-bool extractFeatures(int iType, const unsigned char* image, Features& features)
+bool extractFeatures(int iType, const unsigned char* image, Features& features, geometry::Map* coordinates)
 {
     const auto format = imageFormat(iType);
     if (format.width == 0) {
         return false;
     }
-    auto input = preprocessDeepPrint(image, format, deepPrintPreprocessingForType(iType, FINGERPRINT_FVC2004_ROI));
-    runtime().extract(input, features);
+    auto mode = deepPrintPreprocessingForType(iType, FINGERPRINT_FVC2004_ROI);
+#if FINGERPRINT_NO_BILATERAL || FINGERPRINT_MEDIAN
+    if (iType == 2) mode = DeepPrintPreprocessing::Standard;
+#endif
+#if FINGERPRINT_MEDIAN
+    std::vector<unsigned char> filtered;
+    if (iType == 2) {
+        filtered = median3(image, format.width, format.height);
+#if FINGERPRINT_ADAPTIVE_MEDIAN
+        if (medianResidual(image, filtered) >= FINGERPRINT_ADAPTIVE_MEDIAN_CUTOFF) {
+#if FINGERPRINT_DIRECTIONAL_DENOISING
+            filtered = denoiseAlongRidges(image, filtered, format.width, format.height,
+                                          FINGERPRINT_ADAPTIVE_MEDIAN_CUTOFF);
+#else
+            auto second = median3(filtered.data(), format.width, format.height);
+#if FINGERPRINT_MEDIAN_RIDGE_GUARD
+            if (preservesRidgeCoherence(preprocessDeepPrint(filtered.data(), format, mode),
+                                        preprocessDeepPrint(second.data(), format, mode),
+                                        FINGERPRINT_RIDGE_COHERENCE_THRESHOLD))
+#endif
+                filtered.swap(second);
+#endif
+        }
+#endif
+#if FINGERPRINT_MASK_BACKGROUND
+        whitenBrightBackground(filtered, format.width, format.height);
+#endif
+        image = filtered.data();
+    }
+#endif
+    auto input = preprocessDeepPrint(image, format, mode);
+#if FINGERPRINT_TRIAL_ALIGNMENT
+    if (iType == 2) input = alignInput(input, FINGERPRINT_TRIAL_ALIGNMENT_MODE);
+#endif
+#if FINGERPRINT_EXPERIMENT_CENTER
+    if (iType == 3) input = alignInput(input, "half-center");
+#endif
+    runtime().extract(input, features,coordinates,iType);
     return true;
 }
 

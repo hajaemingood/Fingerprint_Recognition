@@ -1,0 +1,3 @@
+candidate,database,seed,condition,baseline_eer_pct,candidate_eer_pct,baseline_fixed_fn,baseline_fixed_fp,baseline_failed,baseline_asymmetric,candidate_fixed_fn,candidate_fixed_fp,candidate_failed,candidate_asymmetric
+mixed,FVC2000_DB3_B,0,clean,1.4087301587302001,1.4087301587302001,4,40,0,0,4,40,0,0
+mixed,FVC2004_DB1_B,0,clean,1.8253968253967998,1.8253968253967998,4,64,0,0,4,64,0,0

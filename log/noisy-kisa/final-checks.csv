@@ -1,0 +1,109 @@
+check,observed,expected
+dist/IndustryAlgorithm.dll,dc28157c92dda32d418feec442f20944a7a929c573dd03e38f69041e40f3c872,dc28157c92dda32d418feec442f20944a7a929c573dd03e38f69041e40f3c872
+dist/onnxruntime.dll,4cb41e89b8bf30578e1dd95e9c40292d61974a4bfcd666409302c4f0c5aa8ce0,4cb41e89b8bf30578e1dd95e9c40292d61974a4bfcd666409302c4f0c5aa8ce0
+models/release/deepprint_texminu_512.onnx,a2b34f4d8c588288fb4b6579ca35db18b988cea88b26372d7e60bef11f817ffb,a2b34f4d8c588288fb4b6579ca35db18b988cea88b26372d7e60bef11f817ffb
+invalid native 80-image pair counts,0,0
+native held and cached EER differences above 1e-8 pp,0,0
+final training unique original captures,240,240
+fresh noise result cells,54,54
+invalid fresh noise pair counts,0,0
+baseline FVC2000_DB3_B same-shot direction=0,9600,9600
+baseline FVC2000_DB3_B same-shot direction=1,9600,9600
+baseline FVC2000_DB3_B distinct-shot direction=0,808960,808960
+baseline FVC2000_DB3_B distinct-shot direction=1,808960,808960
+baseline FVC2000_DB3_B including-derived direction=0,818560,818560
+baseline FVC2000_DB3_B raw CSV shards,40,40
+baseline FVC2000_DB3_B bidirectional CSV rows,818560,818560
+baseline FVC2000_DB3_B including-derived direction=1,818560,818560
+baseline FVC2002_DB2_B same-shot direction=0,9600,9600
+baseline FVC2002_DB2_B same-shot direction=1,9600,9600
+baseline FVC2002_DB2_B distinct-shot direction=0,808960,808960
+baseline FVC2002_DB2_B distinct-shot direction=1,808960,808960
+baseline FVC2002_DB2_B including-derived direction=0,818560,818560
+baseline FVC2002_DB2_B raw CSV shards,40,40
+baseline FVC2002_DB2_B bidirectional CSV rows,818560,818560
+baseline FVC2002_DB2_B including-derived direction=1,818560,818560
+baseline FVC2004_DB1_B same-shot direction=0,9600,9600
+baseline FVC2004_DB1_B same-shot direction=1,9600,9600
+baseline FVC2004_DB1_B distinct-shot direction=0,808960,808960
+baseline FVC2004_DB1_B distinct-shot direction=1,808960,808960
+baseline FVC2004_DB1_B including-derived direction=0,818560,818560
+baseline FVC2004_DB1_B raw CSV shards,40,40
+baseline FVC2004_DB1_B bidirectional CSV rows,818560,818560
+baseline FVC2004_DB1_B including-derived direction=1,818560,818560
+fixed FVC2000_DB3_B same-shot direction=0,9600,9600
+fixed FVC2000_DB3_B same-shot direction=1,9600,9600
+fixed FVC2000_DB3_B distinct-shot direction=0,808960,808960
+fixed FVC2000_DB3_B distinct-shot direction=1,808960,808960
+fixed FVC2000_DB3_B including-derived direction=0,818560,818560
+fixed FVC2000_DB3_B raw CSV shards,40,40
+fixed FVC2000_DB3_B bidirectional CSV rows,818560,818560
+fixed FVC2000_DB3_B including-derived direction=1,818560,818560
+fixed FVC2002_DB2_B same-shot direction=0,9600,9600
+fixed FVC2002_DB2_B same-shot direction=1,9600,9600
+fixed FVC2002_DB2_B distinct-shot direction=0,808960,808960
+fixed FVC2002_DB2_B distinct-shot direction=1,808960,808960
+fixed FVC2002_DB2_B including-derived direction=0,818560,818560
+fixed FVC2002_DB2_B raw CSV shards,40,40
+fixed FVC2002_DB2_B bidirectional CSV rows,818560,818560
+fixed FVC2002_DB2_B including-derived direction=1,818560,818560
+fixed FVC2004_DB1_B same-shot direction=0,9600,9600
+fixed FVC2004_DB1_B same-shot direction=1,9600,9600
+fixed FVC2004_DB1_B distinct-shot direction=0,808960,808960
+fixed FVC2004_DB1_B distinct-shot direction=1,808960,808960
+fixed FVC2004_DB1_B including-derived direction=0,818560,818560
+fixed FVC2004_DB1_B raw CSV shards,40,40
+fixed FVC2004_DB1_B bidirectional CSV rows,818560,818560
+fixed FVC2004_DB1_B including-derived direction=1,818560,818560
+trained FVC2000_DB3_B same-shot direction=0,9600,9600
+trained FVC2000_DB3_B same-shot direction=1,9600,9600
+trained FVC2000_DB3_B distinct-shot direction=0,808960,808960
+trained FVC2000_DB3_B distinct-shot direction=1,808960,808960
+trained FVC2000_DB3_B including-derived direction=0,818560,818560
+trained FVC2000_DB3_B raw CSV shards,40,40
+trained FVC2000_DB3_B bidirectional CSV rows,818560,818560
+trained FVC2000_DB3_B including-derived direction=1,818560,818560
+trained FVC2002_DB2_B same-shot direction=0,9600,9600
+trained FVC2002_DB2_B same-shot direction=1,9600,9600
+trained FVC2002_DB2_B distinct-shot direction=0,808960,808960
+trained FVC2002_DB2_B distinct-shot direction=1,808960,808960
+trained FVC2002_DB2_B including-derived direction=0,818560,818560
+trained FVC2002_DB2_B raw CSV shards,40,40
+trained FVC2002_DB2_B bidirectional CSV rows,818560,818560
+trained FVC2002_DB2_B including-derived direction=1,818560,818560
+trained FVC2004_DB1_B same-shot direction=0,9600,9600
+trained FVC2004_DB1_B same-shot direction=1,9600,9600
+trained FVC2004_DB1_B distinct-shot direction=0,808960,808960
+trained FVC2004_DB1_B distinct-shot direction=1,808960,808960
+trained FVC2004_DB1_B including-derived direction=0,818560,818560
+trained FVC2004_DB1_B raw CSV shards,40,40
+trained FVC2004_DB1_B bidirectional CSV rows,818560,818560
+trained FVC2004_DB1_B including-derived direction=1,818560,818560
+validation result cells,672,672
+validation invalid held comparison counts,0,0
+outer result cells,1344,1344
+outer invalid held comparison counts,0,0
+FVC2000_DB3_B fold=0 roles,"{'outer': 20, 'validation': 10, 'train': 50}","{'train': 50, 'validation': 10, 'outer': 20}"
+FVC2000_DB3_B fold=0 inner gallery count,10,10
+FVC2002_DB2_B fold=0 roles,"{'outer': 20, 'validation': 10, 'train': 50}","{'train': 50, 'validation': 10, 'outer': 20}"
+FVC2002_DB2_B fold=0 inner gallery count,10,10
+FVC2004_DB1_B fold=0 roles,"{'outer': 20, 'validation': 10, 'train': 50}","{'train': 50, 'validation': 10, 'outer': 20}"
+FVC2004_DB1_B fold=0 inner gallery count,10,10
+FVC2000_DB3_B fold=1 roles,"{'train': 50, 'outer': 20, 'validation': 10}","{'train': 50, 'validation': 10, 'outer': 20}"
+FVC2000_DB3_B fold=1 inner gallery count,10,10
+FVC2002_DB2_B fold=1 roles,"{'train': 50, 'outer': 20, 'validation': 10}","{'train': 50, 'validation': 10, 'outer': 20}"
+FVC2002_DB2_B fold=1 inner gallery count,10,10
+FVC2004_DB1_B fold=1 roles,"{'train': 50, 'outer': 20, 'validation': 10}","{'train': 50, 'validation': 10, 'outer': 20}"
+FVC2004_DB1_B fold=1 inner gallery count,10,10
+FVC2000_DB3_B fold=2 roles,"{'train': 50, 'outer': 20, 'validation': 10}","{'train': 50, 'validation': 10, 'outer': 20}"
+FVC2000_DB3_B fold=2 inner gallery count,10,10
+FVC2002_DB2_B fold=2 roles,"{'train': 50, 'outer': 20, 'validation': 10}","{'train': 50, 'validation': 10, 'outer': 20}"
+FVC2002_DB2_B fold=2 inner gallery count,10,10
+FVC2004_DB1_B fold=2 roles,"{'train': 50, 'outer': 20, 'validation': 10}","{'train': 50, 'validation': 10, 'outer': 20}"
+FVC2004_DB1_B fold=2 inner gallery count,10,10
+FVC2000_DB3_B fold=3 roles,"{'validation': 10, 'train': 50, 'outer': 20}","{'train': 50, 'validation': 10, 'outer': 20}"
+FVC2000_DB3_B fold=3 inner gallery count,10,10
+FVC2002_DB2_B fold=3 roles,"{'validation': 10, 'train': 50, 'outer': 20}","{'train': 50, 'validation': 10, 'outer': 20}"
+FVC2002_DB2_B fold=3 inner gallery count,10,10
+FVC2004_DB1_B fold=3 roles,"{'validation': 10, 'train': 50, 'outer': 20}","{'train': 50, 'validation': 10, 'outer': 20}"
+FVC2004_DB1_B fold=3 inner gallery count,10,10

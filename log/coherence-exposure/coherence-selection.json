@@ -1,0 +1,14 @@
+{
+  "threshold": "0.18",
+  "eligible": true,
+  "g40_gain_pp": 0.0,
+  "other_noise_delta_pp": 0.0,
+  "clean_delta_pp": 0.0,
+  "clean_pct": 3.9955357142857,
+  "g5_pct": 4.437003968254,
+  "g20_pct": 5.13020833333335,
+  "g40_pct": 10.326140873016,
+  "impulse_pct": 4.92807539682535,
+  "speckle_pct": 4.02777777777775,
+  "mixed_pct": 7.61284722222225
+}

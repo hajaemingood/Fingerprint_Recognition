@@ -1,0 +1,15 @@
+{
+  "candidate": "ft-ordinary-gate",
+  "passes": false,
+  "clean_guard": true,
+  "wins": 5,
+  "db": "macro",
+  "condition": "primary",
+  "baseline_pct": 3.7712466931215554,
+  "candidate_pct": 3.6222442680774334,
+  "gain_pp": 0.14900242504412198,
+  "pairs_per_arm": 284400,
+  "base_fail": 0,
+  "candidate_fail": 0,
+  "asymmetric": 0
+}

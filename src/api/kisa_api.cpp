@@ -3,7 +3,16 @@
 
 #include "feature/feature_extractor.h"
 #include "feature/template_manager.h"
+#if FINGERPRINT_SENSOR_FUSION
+#include "feature/sensor_template.h"
+#endif
+#if FINGERPRINT_EXPERIMENT_GEOMETRY
+#include "feature/spatial_template.h"
+#endif
 #include "matching/fingerprint_matcher.h"
+#if FINGERPRINT_SENSOR_ADAPTER
+#include "fvc2002_adapter_weights.h"
+#endif
 
 #include <cmath>
 #include <cstdio>
@@ -34,10 +43,22 @@ int extract(int iType, const unsigned char* image, unsigned char* output,
 
     try {
         fingerprint::Features descriptor{};
+#if FINGERPRINT_EXPERIMENT_GEOMETRY
+        geometry::Map coordinates;
+        if (!fingerprint::extractFeatures(iType,image,descriptor,&coordinates)) {
+            return report(2,"Unsupported iType",errorCode,errorMessage);
+        }
+        *outputSize=fingerprint::encodeSpatial(descriptor,coordinates,output);
+#else
         if (!fingerprint::extractFeatures(iType, image, descriptor)) {
             return report(2, "Unsupported iType", errorCode, errorMessage);
         }
+#if FINGERPRINT_SENSOR_FUSION
+        *outputSize = fingerprint::encodeSensorTemplate(descriptor, iType, output);
+#else
         *outputSize = fingerprint::encodeTemplate(descriptor, output);
+#endif
+#endif
         return report(0, "", errorCode, errorMessage);
     } catch (const std::exception& error) {
         return report(3, error.what(), errorCode, errorMessage);
@@ -72,10 +93,57 @@ int __cdecl KISA_Compare(unsigned char* enroll, unsigned char* attempt,
 
     fingerprint::Features enrolled{};
     fingerprint::Features probe{};
+#if FINGERPRINT_EXPERIMENT_GEOMETRY
+    try {
+        geometry::Map galleryMap,probeMap;
+        if(!fingerprint::decodeSpatial(enroll,fingerprint::kSpatialMax,enrolled,&galleryMap) ||
+           !fingerprint::decodeSpatial(attempt,fingerprint::kSpatialMax,probe,&probeMap))
+            return report(4,"Invalid or incompatible fingerprint template",errorCode,errorMessage);
+        double similarity=fingerprint::compareFeatures(enrolled,probe);
+        auto geo=geometry::match(galleryMap,probeMap);
+        if(geo.valid)similarity=.85*similarity+.15*geo.score;
+        *score=std::round(similarity*1000.)/1000.;
+        return report(0,"",errorCode,errorMessage);
+    }catch(const std::exception& error){
+        return report(4,error.what(),errorCode,errorMessage);
+    }catch(...){
+        return report(4,"Minutia matching failed",errorCode,errorMessage);
+    }
+#else
+#if FINGERPRINT_SENSOR_FUSION
+    int gallerySensor = 0, probeSensor = 0;
+    if (!fingerprint::decodeSensorTemplate(enroll, enrolled, gallerySensor) ||
+        !fingerprint::decodeSensorTemplate(attempt, probe, probeSensor))
+        return report(4, "Invalid or incompatible fingerprint template", errorCode, errorMessage);
+    const auto weight = gallerySensor == 1 && probeSensor == 1 ? .5 : fingerprint::kTextureWeight;
+#if FINGERPRINT_SENSOR_ADAPTER
+    if (gallerySensor == 2 && probeSensor == 2) {
+        const auto adapt = [](fingerprint::Features& features) {
+            constexpr int width = 256;
+            constexpr int rank = 16;
+            for (int branch = 0; branch < 2; ++branch) {
+                auto* values = features.data() + branch * width;
+                float projected[rank]{};
+                for (int r = 0; r < rank; ++r)
+                    for (int i = 0; i < width; ++i)
+                        projected[r] += fingerprint::sensorAdapter_down[branch][r * width + i] * values[i];
+                for (int i = 0; i < width; ++i)
+                    for (int r = 0; r < rank; ++r)
+                        values[i] += fingerprint::sensorAdapter_up[branch][i * rank + r] * projected[r];
+            }
+        };
+        adapt(enrolled);
+        adapt(probe);
+    }
+#endif
+    const double similarity = fingerprint::fuseBranchScores(fingerprint::compareBranches(enrolled, probe), weight);
+#else
     if (!fingerprint::decodeTemplate(enroll, enrolled) || !fingerprint::decodeTemplate(attempt, probe)) {
         return report(4, "Invalid or incompatible fingerprint template", errorCode, errorMessage);
     }
     const double similarity = fingerprint::compareFeatures(enrolled, probe);
+#endif
     *score = std::round(similarity * 1000.0) / 1000.0;
     return report(0, "", errorCode, errorMessage);
+#endif
 }

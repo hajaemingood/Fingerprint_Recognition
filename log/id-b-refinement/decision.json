@@ -1,0 +1,16 @@
+{
+  "candidate": "refined-hard",
+  "passes": true,
+  "gain_pp": 0.7667548500884447,
+  "positive_seeds": 5,
+  "clean_delta_pp": [
+    0.16121031746000014,
+    -1.6170634920599989,
+    -1.3392857142799999
+  ],
+  "failed_pairs": [
+    0,
+    0
+  ],
+  "primary_pairs_per_arm": 284400
+}

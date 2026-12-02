@@ -1,0 +1,11 @@
+arm,seed,threshold,genuine_pairs,impostor_pairs,false_rejects,false_accepts
+refined-hard,9403,0.787,280,2880,33,347
+sensor-hard-gate,9403,0.777,280,2880,27,277
+refined-hard,9413,0.788,280,2880,29,306
+sensor-hard-gate,9413,0.781,280,2880,23,248
+refined-hard,9431,0.791,280,2880,28,298
+sensor-hard-gate,9431,0.776,280,2880,26,273
+refined-hard,9461,0.783,280,2880,38,397
+sensor-hard-gate,9461,0.767,280,2880,36,381
+refined-hard,9473,0.79,280,2880,29,297
+sensor-hard-gate,9473,0.772,280,2880,32,323

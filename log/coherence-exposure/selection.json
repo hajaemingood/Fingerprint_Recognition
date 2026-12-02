@@ -1,0 +1,18 @@
+{
+  "arm": 20,
+  "model": "experiments/noisy-kisa/coherence-exposure/training/20/model.onnx",
+  "model_sha256": "f459d97b7d5efd2e5d5d24f868239a2ddd6e8b4eb6e8ae309a591381658d9061",
+  "primary_pct": 3.692887455908274,
+  "eligible": true,
+  "clean_pct": 2.3966600529100335,
+  "clean_delta_pp": -0.013227513227533239,
+  "fvc2002_g40_pct": 10.271577380952149,
+  "threshold": "0.18",
+  "final_seeds": [
+    13217,
+    13219,
+    13229,
+    13241,
+    13249
+  ]
+}

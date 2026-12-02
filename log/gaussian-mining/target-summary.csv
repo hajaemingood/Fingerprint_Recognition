@@ -1,0 +1,4 @@
+arm,eer_pct,gain_vs_control_pp,seed_wins_vs_control,genuine,impostor,own_fn,own_fp,fixed_fn,fixed_fp,control_false_accepts_corrected,control_false_accepts_introduced
+sensor-hard-gate,9.01984126985,-0.12599206350199915,1,1400,14400,125,1312,125,1312,12,212
+gaussian-exposure-gate,8.893849206348001,0.0,0,1400,14400,124,1286,151,1112,0,0
+gaussian-mined-gate,8.854662698414,0.03918650793400058,2,1400,14400,123,1285,146,1131,13,32

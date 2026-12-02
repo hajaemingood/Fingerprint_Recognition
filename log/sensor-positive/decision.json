@@ -1,0 +1,18 @@
+{
+  "candidate": "sensor-hard-gate",
+  "gain_pp": 0.25082671957592195,
+  "wins": 5,
+  "clean_guard": true,
+  "passes": true,
+  "primary": {
+    "db": "macro",
+    "condition": "primary",
+    "baseline_pct": 4.066909171075666,
+    "candidate_pct": 3.8160824514997445,
+    "gain_pp": 0.25082671957592195,
+    "pairs_per_arm": 284400,
+    "base_fail": 0,
+    "candidate_fail": 0,
+    "asymmetric": 0
+  }
+}

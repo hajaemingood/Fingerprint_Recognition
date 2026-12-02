@@ -1,0 +1,15 @@
+{
+  "candidate": "coherence-018-exposure-20-gate",
+  "passes": false,
+  "clean_guard": true,
+  "wins": 3,
+  "db": "macro",
+  "condition": "primary",
+  "baseline_pct": 3.5253802910046113,
+  "candidate_pct": 3.4975749559074223,
+  "gain_pp": 0.027805335097188966,
+  "pairs_per_arm": 284400,
+  "base_fail": 0,
+  "candidate_fail": 0,
+  "asymmetric": 0
+}

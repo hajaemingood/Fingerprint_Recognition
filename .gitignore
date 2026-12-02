@@ -3,6 +3,7 @@
 /models/release/*.onnx
 /models/release/deepprint_texminu_512.json
 /experiments/
+/tools/noisy_kisa/__pycache__/
 /.vs/
 /CMakeUserPresets.json
 /archive/histogram/builds/

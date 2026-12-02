@@ -47,7 +47,8 @@ class Inference
     Inference(const fs::path &model, int threads = 4);
     ~Inference();
     Inference(const Inference &) = delete;
-    Outputs run(std::vector<float> &input, const std::vector<std::string> &outputs);
+    Outputs run(std::vector<float> &input, const std::vector<std::string> &outputs,
+                const std::map<std::string, std::vector<float>*> &additional = {});
 
   private:
     struct Impl;

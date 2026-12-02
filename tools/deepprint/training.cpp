@@ -387,14 +387,21 @@ void fit(Tail &tail, const Config &config, const FoldBanks &banks, int seed, int
             {
                 std::vector<std::string> choices;
                 for (auto &[name, unused] : bank.images)
-                    if (name != "original" && (config.mode == "all" || name == config.mode ||
+                    if (name != "original" && (config.mode == "independent" || config.mode == "all" || name == config.mode ||
                                                (config.mode == "gaussian" && name.find("noise-") == 0) ||
                                                (config.mode == "rotation" && name.find("rotation") == 0)))
                         choices.push_back(name);
                 if (choices.empty())
                     throw std::runtime_error("Missing augmentation " + config.mode);
                 std::vector<std::string> modes(ids.size(), "original");
-                if (residualArm(config.arm))
+                if (config.mode == "independent")
+                {
+                    std::bernoulli_distribution apply(.75);
+                    std::uniform_int_distribution<size_t> variant(0, choices.size() - 1);
+                    for (auto &mode : modes)
+                        if (apply(aug)) mode = choices[variant(aug)];
+                }
+                else if (residualArm(config.arm))
                 {
                     std::vector<std::string> noise, pose;
                     for (auto &key : choices)
@@ -417,6 +424,9 @@ void fit(Tail &tail, const Config &config, const FoldBanks &banks, int seed, int
                     for (int j = 0; j < (batch * 3) / 2; ++j)
                         modes[batch + changed[j]] = config.mode;
                 }
+                if (config.augmentedRoles)
+                    for (size_t k = 0; k < modes.size(); ++k)
+                        (*config.augmentedRoles)[k / batch] += modes[k] != "original";
                 std::vector<Inputs> variants;
                 for (size_t k = 0; k < ids.size(); ++k)
                 {

@@ -1,0 +1,4 @@
+arm,db,templates,bytes,v1_v3_pairs,legacy_score_mismatches,cross_sensor_fallback,malformed_rejected
+sensor-hard-gate,FVC2000_DB3_B,160,2056,3160,0,passed,3
+sensor-hard-gate,FVC2002_DB2_B,160,2056,3160,0,passed,3
+sensor-hard-gate,FVC2004_DB1_B,160,2056,3160,0,passed,3

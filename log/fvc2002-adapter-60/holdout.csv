@@ -1,0 +1,3 @@
+excluded_from_extra_training,genuine,impostor,baseline_pct,candidate_pct
+confirmation,140,640,1.06026785714,1.13839285714
+development,140,640,2.08705357143,2.08705357143

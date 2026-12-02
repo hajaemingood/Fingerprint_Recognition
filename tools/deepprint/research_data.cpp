@@ -215,15 +215,24 @@ struct Inference::Impl
 Inference::Inference(const fs::path &model, int threads) : impl(std::make_unique<Impl>(model, threads)) {}
 Inference::~Inference() = default;
 
-Outputs Inference::run(std::vector<float> &input, const std::vector<std::string> &outputs)
+Outputs Inference::run(std::vector<float> &input, const std::vector<std::string> &outputs,
+                       const std::map<std::string, std::vector<float>*> &additional)
 {
     const std::array<int64_t, 4> shape{1, 1, 299, 299};
-    auto tensor = Ort::Value::CreateTensor<float>(impl->memory, input.data(), input.size(), shape.data(), 4);
+    std::vector<Ort::Value> tensors;
+    std::vector<const char*> inputs;
+    auto add = [&](const char* name, std::vector<float>& values) {
+        if (values.size()!=299*299) throw std::runtime_error("Expected a 299 x 299 input");
+        inputs.push_back(name);
+        tensors.push_back(Ort::Value::CreateTensor<float>(impl->memory,values.data(),values.size(),shape.data(),4));
+    };
+    add("image",input);
+    for (const auto& item : additional) add(item.first.c_str(), *item.second);
     std::vector<const char *> names;
     for (auto &name : outputs)
         names.push_back(name.c_str());
-    const char *image = "image";
-    auto result = impl->session.Run(Ort::RunOptions{nullptr}, &image, &tensor, 1, names.data(), names.size());
+    auto result = impl->session.Run(Ort::RunOptions{nullptr}, inputs.data(), tensors.data(), inputs.size(),
+                                    names.data(), names.size());
     Outputs data;
     for (size_t j = 0; j < names.size(); ++j)
     {

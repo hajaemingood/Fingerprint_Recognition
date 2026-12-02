@@ -1,0 +1,11 @@
+candidate,implementation,evaluation,decision
+baseline,발표 DLL,전체 KISA 실측 완료,기준
+center,격리 DLL,변경 DB KISA 실측 완료,고정 조합에 포함
+median,격리 DLL,변경 DB KISA 실측 완료,고정 조합에 포함
+none,격리 DLL,변경 DB KISA 실측 완료,개발 탈락
+weight,격리 DLL,재사용 템플릿 KISA 비교 완료,고정 조합은 질감 가중치 0.22
+geometry,체크포인트 맵 헤드 및 C++ 강체 정합,"개발·확인 연구 경로, v2 KISA DLL 및 호환성 실측","개발 개선, 확인 ID의 FVC2002·2004 원본 악화로 조합에서 제외"
+finetuning,마지막 두 투영층 rank-4,네 회차 캐시 대조·별도 DLL 보류 촬영 실측,채택
+fixed,격리 DLL,세 DB KISA·전수 실측 완료,채택 기준 통과
+trained-only,8장 학습 ONNX와 기존 전처리·22:78,세 DB KISA 실측 완료,학습 단독 효과 대조
+trained,8장 학습 ONNX와 채택된 고정 전처리,세 DB KISA·전수·새 시드 실측 완료,채택

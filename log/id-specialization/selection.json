@@ -1,0 +1,32 @@
+{
+  "selected": {
+    "arm": "id-b",
+    "alpha": 0.2,
+    "steps": 80,
+    "development_eer_pct": 4.91264329805998,
+    "clean_delta_pp": -0.5811838624338335,
+    "worst_clean_delta_pp": -0.034722222222200116,
+    "eligible": true
+  },
+  "arms": {
+    "id-a": {
+      "arm": "id-a",
+      "alpha": 0.0,
+      "steps": 80,
+      "development_eer_pct": 5.1006531084655915,
+      "clean_delta_pp": -0.5406746031746003,
+      "worst_clean_delta_pp": -0.26537698412700017,
+      "eligible": true
+    },
+    "id-b": {
+      "arm": "id-b",
+      "alpha": 0.2,
+      "steps": 80,
+      "development_eer_pct": 4.91264329805998,
+      "clean_delta_pp": -0.5811838624338335,
+      "worst_clean_delta_pp": -0.034722222222200116,
+      "eligible": true
+    }
+  },
+  "schedule_sha256": "b35edf6b1970e61ee354e8138eb3e7c25c32d726060bd2b1170e9b244840d21d"
+}

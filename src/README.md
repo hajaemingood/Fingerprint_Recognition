@@ -1,6 +1,6 @@
 # DeepPrint 지문 인식 알고리즘과 평가 시스템
 
-`progess`의 Windows x64 구현을 기준으로, 등록 영상 한 장이 템플릿이 되고 두 템플릿의 점수가 EER로 집계되는 경로를 설명한다. 처음 읽는다면 **2절의 호출도 → 6절의 템플릿 → 7절의 점수 → 9절의 평가** 순서로 보면 된다. 학습한 후보가 어떤 근거로 시연 모델에 채택되거나 제외됐는지는 12절에 정리했다. 설치와 GUI 실행 명령은 [루트 README](../README.md)에 있다.
+Windows x64 발표본 `ft-ordinary-gate`에서 등록 영상이 템플릿이 되고 두 템플릿의 점수가 EER로 집계되는 경로를 설명한다. 2절은 호출도, 6절은 템플릿, 7절은 점수, 9절은 평가를 다룬다. [설치와 GUI 실행](../README.md) · [발표 모델 실측](../log/gate-finetune/RESULTS.md)
 
 [실행 파이프라인](#2-runtime-inference-pipeline) · [ONNX 레이어 표](#4-deepprint-model-architecture) · [학습과 손실함수](#8-model-training-and-fine-tuning) · [배포 설정](#11-current-deployment-configuration) · [실험 결과](#12-experimental-results-and-limitations) · [알고리즘별 소스 색인](#13-algorithm-to-source-mapping)
 
@@ -22,7 +22,7 @@ flowchart LR
     CK["best_model.pyt"] --> EXP["export_deepprint"]
     MAP["texminu.graph + parameters.tsv"] --> EXP
     EXP --> BASE["기준 ONNX"]
-    BASE --> DLL["IndustryAlgorithm.dll + ONNX Runtime"]
+    BASE -->|발표 모델 투영층과 전경 보정 입력 적용| DLL["IndustryAlgorithm.dll + ONNX Runtime"]
     DB["FVC TIFF와 손가락 ID"] --> GUI["평가 GUI"]
     GUI -->|"Enroll / Attempt / Compare"| DLL
     DLL -->|"템플릿과 점수"| GUI
@@ -69,12 +69,13 @@ sequenceDiagram
 |---|---|---|
 | 1. API | [`KISA_Enroll / KISA_Attempt → extract`](api/kisa_api.cpp) | `int iType`, `unsigned char*`, 호출자 버퍼(템플릿 1,000,000·오류 256바이트) → 성공 1 또는 실패 0, 오류 코드·길이 기록 |
 | 2. 크기 확인 | [`extractFeatures`](feature/deepprint_extractor.cpp) → [`imageFormat`](../include/image_format.h) | `iType → {width,height}`. 미지원 형식은 실패. ABI에 픽셀 버퍼 길이 인자가 없어 각 형식에 맞는 연속 `uint8[H,W]`가 전제 |
-| 3. 전처리 선택 | [`deepPrintPreprocessingForType`](feature/deepprint_preprocessing.h) | `iType`과 빌드 옵션 → `Standard / Bilateral / ForegroundCrop` |
-| 4. Bilateral | [`filterBilateral`](feature/deepprint_preprocessing.cpp) | `uint8[H,W] → uint8[H,W]`. 3×3의 위치·밝기 가중 평균 |
+| 3. 전처리 선택 | [`extractFeatures`](feature/deepprint_extractor.cpp) | `iType`과 빌드 옵션으로 중값 필터, ROI, 중심 보정을 선택 |
+| 4. FVC2002 | [`median3`](feature/median3.h) | 원본 해상도에서 3×3 이웃의 중값을 구한 뒤 전체 영상을 패딩·리사이즈 |
 | 5. ROI | [`foregroundCrop`](feature/deepprint_preprocessing.cpp) | `uint8[H,W] → Crop{left,top,width,height}`. 블록 통계로 경계를 찾고 각 축 20% 확장 |
 | 6. White Padding | [`preprocessDeepPrintVariant`](feature/deepprint_preprocessing.cpp) | `h×w → S×S` 정사각형에 해당하는 좌표계. 흰색을 1로 취급 |
 | 7. AA Resize | [`makeWeights / preprocessDeepPrintVariant`](feature/deepprint_preprocessing.cpp) | 가로 중간 버퍼 `[S,299]` → 세로 필터 → `[299,299]` |
 | 8. Pixel Normalization | [`preprocessDeepPrintVariant`](feature/deepprint_preprocessing.cpp) | 보간 입력을 읽으며 각 `uint8` 픽셀을 `float(pixel)/255`로 변환 |
+| 8a. FVC2004 중심 보정 | [`alignInput`](feature/deepprint_alignment.cpp) | 299×299 전경 중심을 영상 중앙 쪽으로 거리의 절반만큼 이동. 축별 최대 18픽셀 |
 | 9. ORT 추론 | [`runtime().extract / Ort::Session::Run`](feature/deepprint_extractor.cpp) | `image [1,1,299,299] → embedding [1,512]`. 형상·자료형·수치 검사 |
 | 10. Gabor / 이진화 | [그래프](../tools/deepprint/architecture/texminu.graph) `/binarize/*` | 명암 정규화, 다중 크기·방향 응답, 마스크 → 0/1 `[1,1,299,299]` |
 | 11. Shared Stem | [그래프](../tools/deepprint/architecture/texminu.graph) `/stem/features/*` | 이진 영상 → `[1,384,35,35]` 공통 특징 맵 |
@@ -114,6 +115,8 @@ auto output = session_.Run(Ort::RunOptions{nullptr}, &inputName, &input, 1, &out
 
 ### 입력과 배포 경로
 
+발표 DLL의 `extractFeatures`는 FVC2002의 원본에 `median3`을 적용한 뒤 Standard 모드로 처리한다. 추론 시 융선 방향 일관성으로 계산한 `study_mask`를 ONNX에 전달해 모델의 전경 마스크를 보정한다. FVC2004에서는 ForegroundCrop과 공통 리사이즈 뒤에 `alignInput(input, "half-center")`를 호출한다. 아래 Bilateral 분기는 11월 26일 기준 DLL과 실험 후보에서 사용하는 공통 선택 함수의 동작이다. [배포 진입점](feature/deepprint_extractor.cpp)
+
 [`imageFormat`](../include/image_format.h)은 `1 → 448×478`, `2 → 300×300`, `3 → 640×480`을 돌려준다(가로×세로). 센서 코드 `5 → 280×320`, `7 → 292×525`, `8 → 248×292`, `9 → 288×320`도 헤더에서 확인할 수 있다. [전처리 선택 함수](feature/deepprint_preprocessing.h)에서 `iType=2`는 Bilateral, `iType=3`이고 `FINGERPRINT_FVC2004_ROI=ON`이면 ForegroundCrop, 나머지 지원 형식은 Standard다. Standard는 전체 프레임을 패딩하고 축소·정규화한다. [배포 래퍼](feature/deepprint_preprocessing.cpp)는 다음 인자를 넘긴다.
 
 ```cpp
@@ -139,7 +142,7 @@ if (iType == 3 && useFvc2004Roi) {
 return DeepPrintPreprocessing::Standard;
 ```
 
-### Bilateral Filter와 Lookup Table
+### 11월 26일 기준 DLL의 Bilateral Filter와 Lookup Table
 
 중심 $p$와 3×3 이웃 $q$의 거리 및 명암 차이를 함께 사용해 융선 경계 사이의 평균화를 줄인다. 배포 설정은 공간 $\sigma_s=1$픽셀, 밝기 $\sigma_r=12$ (8비트 명암 단위)다.
 
@@ -167,7 +170,7 @@ if (pixels * squares - sum * sum >= pixels * pixels * minimumVariance && dark * 
 }
 ```
 
-**연구용 ForegroundCenter**는 여백 0의 전경 상자를 구한 뒤 원래 크기의 흰 캔버스에 영상을 평행 이동한다. 별도의 `align` 실험은 299×299 입력에서 중심만큼 또는 절반만큼 이동하고 주축 회전을 시험한다. 배포 설정은 FVC2004에서 Crop을 택한다. [픽셀 좌표계 중심 이동](feature/deepprint_preprocessing.cpp) · [입력 정렬 실험](../tools/deepprint/preprocessing_study.cpp)
+**연구용 ForegroundCenter**는 여백 0의 전경 상자를 구한 뒤 원래 크기의 흰 캔버스에 영상을 평행 이동한다. 발표 DLL은 FVC2004에서 Crop 이후 299×299 입력의 유효 블록이 16개 이상일 때 중심 보정을 적용한다. [ROI](feature/deepprint_preprocessing.cpp) · [중심 보정](feature/deepprint_alignment.cpp)
 
 ### White Padding, Antialiased Resize, Pixel Normalization
 
@@ -525,7 +528,7 @@ gamma[c] /= std::sqrt(variance[c] + 0.001f);
 
 ## 6. Fingerprint Template
 
-[`Features`](feature/fingerprint_features.h)는 `std::array<float,512>`이고 [`kTemplateSize`](feature/template_manager.h)는 `8 + 512*sizeof(float)`다. 모든 오프셋은 0부터 센 바이트 위치다. `encodeTemplate`이 헤더와 연속 float를 두 번의 `memcpy`로 복사한다. 아래가 이 Windows x64 구현의 메모리 순서다.
+[`Features`](feature/fingerprint_features.h)는 `std::array<float,512>`이고 [`kTemplateSize`](feature/template_manager.h)는 `8 + 512*sizeof(float)`다. 모든 오프셋은 0부터 센 바이트 위치다. 발표 DLL은 `encodeSensorTemplate`으로 바이트 4에 버전 `3`, 바이트 5에 센서 유형 `1`·`2`·`3`을 기록한다. 등록된 v1 템플릿도 읽을 수 있다. 아래는 두 형식이 공유하는 특징 배열 배치와 v1 헤더다. [센서 템플릿 구현](feature/sensor_template.h)
 
 ```mermaid
 flowchart LR
@@ -570,9 +573,9 @@ const double cosine = norm > 0.0 ? dot / norm : 0.0;
 return (std::clamp(cosine, -1.0, 1.0) + 1.0) / 2.0;
 ```
 
-`compareFeatures`는 두 분기 점수를 `fuseBranchScores`에 넘긴다. [기본 비중](matching/fingerprint_matcher.h)은 $w=0.22$이고, [CMake](../CMakeLists.txt)에서 예를 들어 PowerShell 인수 `'-DFINGERPRINT_TEXTURE_WEIGHT:STRING=0.30'`로 구성한 뒤 DLL을 다시 빌드하면 30:70이 된다. `static_assert`가 0~1 범위를 검사한다. `compareConcatenatedFeatures`는 512개를 한꺼번에 넣어 계산하는 과거 비교 기준이며 배포 `compareFeatures`는 분기별 경로를 호출한다.
+발표 DLL은 양쪽 센서 유형이 모두 `1`(FVC2000)이면 $w=0.50$을 적용한다. 그 외에는 [기본 비중](matching/fingerprint_matcher.h) $w=0.22$를 쓰고, [CMake](../CMakeLists.txt)에서 예를 들어 PowerShell 인수 `'-DFINGERPRINT_TEXTURE_WEIGHT:STRING=0.30'`로 구성한 뒤 DLL을 다시 빌드하면 30:70이 된다. `static_assert`가 0~1 범위를 검사한다. `compareConcatenatedFeatures`는 512개를 한꺼번에 넣어 계산하는 과거 비교 기준이다. 발표 DLL의 `KISA_Compare`는 두 분기 점수를 `fuseBranchScores`에 넘긴다.
 
-**계산 예.** 질감 코사인 0.50, 특징점 코사인 0.80이면 각각 0.75, 0.90이다. 배포 비중에서 $0.22(0.75)+0.78(0.90)=0.867$이고, `KISA_Compare`는 $\mathrm{round}(1000S)/1000$을 반환한다. **0.867은 두 벡터의 정합 점수**다. 같은 손가락일 사후확률을 보정하는 단계가 없다. 관측 코사인이 주로 양수라면 변환 후 점수가 0.5~1에 몰릴 수 있으며, 음의 코사인은 0.5 미만으로도 변환된다. GUI는 점수에 두 번째 정규화를 적용하지 않는다. [DLL 반올림](api/kisa_api.cpp) · [GUI 판정과 통계](../app/fingerprint_image.cpp)
+**계산 예.** 질감 코사인 0.50, 특징점 코사인 0.80이면 각각 0.75, 0.90이다. 기본 비중에서 $0.22(0.75)+0.78(0.90)=0.867$이고, `KISA_Compare`는 $\mathrm{round}(1000S)/1000$을 반환한다. **0.867은 두 벡터의 정합 점수**다. 같은 손가락일 사후확률을 보정하는 단계가 없다. 관측 코사인이 주로 양수라면 변환 후 점수가 0.5~1에 몰릴 수 있으며, 음의 코사인은 0.5 미만으로도 변환된다. GUI는 점수에 두 번째 정규화를 적용하지 않는다. [DLL 반올림](api/kisa_api.cpp) · [GUI 판정과 통계](../app/fingerprint_image.cpp)
 
 [`compareBranches`와 `fuseBranchScores`](matching/fingerprint_matcher.cpp)의 반환문은 분기 경계와 비중이 실제로 어디에 적용되는지 보여준다.
 
@@ -716,19 +719,21 @@ GUI의 다섯 페이지를 따라가면 **① 실험 설정**이 DLL·DB·정답
 |---|---|
 | 산출물 | 외부 평가 시스템에는 `IndustryAlgorithm.dll`과 `onnxruntime.dll`을 함께 전달한다. 자체 GUI가 필요하면 `fingerprint_compare.exe`를 추가한다. [시연 구성과 빌드 명령](../README.md) |
 | 모델 로딩 | 빌드 시 선택한 ONNX 전체를 Windows RCDATA 리소스에 포함한다. 첫 특징 추출 시 리소스의 주소와 바이트 수로 ORT 세션을 만든다. [리소스](feature/deepprint_model.rc.in) · [로딩 코드](feature/deepprint_extractor.cpp) |
-| 모델 / Fine-tuning | 사전학습 `DeepPrint_TexMinu`. 시연 ONNX는 기준 체크포인트에서 변환했다. A·B·C, residual 및 증강 후보는 실험용 산출물로 분리했다. [변환 사양](../tools/deepprint/architecture/README.md) · [후보 선택 기록](../log/cpp-port-verification/branch-selection.csv) |
-| 입출력 | `image float32[1,1,299,299]` → `embedding float32[1,512]`, Texture 256 + Minutiae 256. [추론기](feature/deepprint_extractor.cpp) |
-| 템플릿 | 헤더 8 + float 512개 = 2,056바이트. [형식](feature/template_manager.cpp) |
+| 모델 / Fine-tuning | `ft-ordinary-gate`. `sensor-hard-gate`에서 시작해 3개 DB의 240장으로 최종 투영층 두 개를 20스텝 더 학습했다. [빌드 시 복원](../tools/deepprint/prepare-release-model.ps1) · [학습과 실측](../log/gate-finetune/RESULTS.md) |
+| 입출력 | `image`와 `study_mask` 각각 `float32[1,1,299,299]` → `embedding float32[1,512]`, Texture 256 + Minutiae 256. [추론기](feature/deepprint_extractor.cpp) |
+| 템플릿 | 센서 식별자를 포함한 v3 헤더 8바이트와 float 512개로 총 2,056바이트다. [형식](feature/sensor_template.h) |
 | FVC2000 | 전체 프레임, 흰 패딩, AA bilinear |
-| FVC2002 | 3×3 Bilateral, $\sigma_s=1$픽셀·$\sigma_r=12$ → 공통 패딩·리사이즈 |
-| FVC2004 | 16×16 블록 전경, ROI 여백 각 방향 20% → 공통 패딩·리사이즈. `FINGERPRINT_FVC2004_ROI=ON`. [선택](feature/deepprint_preprocessing.h) · [계수](feature/deepprint_preprocessing.cpp) |
-| 점수 | 질감 0.22 + 특징점 0.78, 범위 [0,1], `double`로 0.001 단위 반환. [가중치](matching/fingerprint_matcher.h) · [반올림](api/kisa_api.cpp) |
+| FVC2002 | 3×3 중값 필터 → 공통 패딩·리사이즈 → 추론 시 융선 방향 일관성으로 전경 보정 |
+| FVC2004 | 16×16 블록 전경, ROI 여백 각 방향 20% → 공통 패딩·리사이즈 → 전경 중심 절반 이동. [추출기](feature/deepprint_extractor.cpp) · [정렬](feature/deepprint_alignment.cpp) |
+| 점수 | FVC2000 템플릿끼리는 질감 0.50 + 특징점 0.50, 그 외는 질감 0.22 + 특징점 0.78, 범위 [0,1], `double`로 0.001 단위 반환. [가중치](matching/fingerprint_matcher.h) · [반올림](api/kisa_api.cpp) |
 | 추론 장치 / 스레드 | ONNX Runtime CPU, `SetIntraOpNumThreads(4)`. GUI의 동시 비교 수는 평가 작업 개수이고 별도 설정이다. [세션](feature/deepprint_extractor.cpp) · [GUI 설정](../app/fingerprint_image.h) |
 | 판정 | DLL은 점수를 제공한다. 개별 판정 임계값은 GUI 시작 시 0.850, DB별 EER 지점은 관측 결과에서 자동 추정한다. [GUI](../app/comparison_window.cpp) |
 
 ## 12. Experimental Results and Limitations
 
-### 배포 전처리의 효과
+발표 DLL의 원본 EER은 FVC2000 1.409%, FVC2002 3.522%, FVC2004 1.825%이며 세 DB 평균은 2.252%다. 기존 촬영본에 독립적인 노이즈를 등록·비교 양쪽에 적용한 6조건, 5시드의 평균 EER은 3.449%다. FVC2002끼리 비교할 때 임베딩에 저랭크 보정을 적용한다. [FVC2002 원본](../log/fvc2002-sensor-adapter/clean-screen.csv) · [노이즈](../log/fvc2002-sensor-adapter/noise-summary.csv)
+
+### 11월 26일 기준 DLL의 전처리 실험
 
 같은 고정 원본 쌍을 사용했다. 아래 FMR/FNMR은 **각 DB의 EER 추정 임계값**에서 측정했다. [전처리 변경 전](../log/fvc2004-roi-deployment-20261125/original_metrics.csv) · [변경·정렬 비교](../log/fvc-input-alignment-screen-20261126/conclusion.txt) · [C++ 배포 조합 검증](../log/cpp-port-verification/native-parity.csv)
 

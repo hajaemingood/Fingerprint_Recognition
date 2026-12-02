@@ -1,0 +1,15 @@
+{
+  "fixed": {
+    "filter": "median",
+    "center": "center",
+    "texture_weight": 0.22,
+    "primary_pct": 4.369419642860167,
+    "gain_pp": 3.070436507925556,
+    "worst_pct": 14.7991071429,
+    "clean_macro_loss_pp": -0.22321428571333315,
+    "clean_max_loss_pp": 0.0,
+    "eligible": true
+  },
+  "weight_only": 0.5,
+  "geometry_weight": 0.15
+}

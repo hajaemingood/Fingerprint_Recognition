@@ -1,0 +1,3 @@
+arm,role_observations,strong_triplets,changed_negative_assignments,repeated_false_accepts,mean_lower_noisy_score,first_threshold,second_threshold,batches_sha256
+exposure,720,40,0,10,0.72605,773,773,7c24077de56d57ab96c0e3cc55c9cab427359ba78371035c98ebeccb8521dbb6
+mined,720,40,37,25,0.755575,773,773,e00ca7422cd5cd27083bfc6629103f32d5626ba9a3b736e3586ca5dcfb12128f

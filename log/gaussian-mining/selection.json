@@ -1,0 +1,18 @@
+{
+  "arm": "mined",
+  "model_sha256": "9765cf10956142ddfb2aabee3f229c8a246c3bd10f07461e4bfc9ecc996aa6cb",
+  "primary_pct": 3.7339478615520307,
+  "clean_pct": 2.4446097883597666,
+  "eligible": true,
+  "g40_pct": 10.2715773809525,
+  "g40_fn": 57,
+  "g40_fp": 597,
+  "control_sha256": "e2cc15dfa00190633e0a43f1881e93c5e2149b75a83543eb7d81b2fcec4d54de",
+  "final_seeds": [
+    12101,
+    12113,
+    12119,
+    12143,
+    12157
+  ]
+}

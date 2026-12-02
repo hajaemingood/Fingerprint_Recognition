@@ -1,0 +1,16 @@
+{
+  "selected": "id-b",
+  "adopted": "id-b",
+  "primary_gain_pp": 1.3264440035277778,
+  "positive_seeds": 5,
+  "clean_delta_pp_by_db": [
+    -0.54811507936,
+    -0.0347222222300001,
+    -1.1607142857200001
+  ],
+  "failed_primary_pairs": {
+    "trained": 0,
+    "id-b": 0
+  },
+  "primary_pairs_per_dll": 284400
+}
