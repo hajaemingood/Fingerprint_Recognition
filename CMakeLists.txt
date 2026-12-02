@@ -124,6 +124,15 @@ if(FINGERPRINT_DEEPPRINT)
     # Regenerate the RC source when the ONNX changes, including for Visual Studio builds.
     set(model_rc "${CMAKE_CURRENT_BINARY_DIR}/deepprint_model.rc")
     configure_file(src/feature/deepprint_model.rc.in "${model_rc}.in" @ONLY)
+    if(MSVC)
+        # MS rc.exe preserves quotes around a named-resource identifier; windres does not.
+        # Keep the runtime's lookup name intact without changing algorithm sources.
+        file(READ "${model_rc}.in" model_rc_content)
+        string(REPLACE "DEEPPRINT_MODEL_RESOURCE_NAME RCDATA"
+            "DEEPPRINT_EMBEDDING_MODEL RCDATA" model_rc_content "${model_rc_content}")
+        file(WRITE "${model_rc}.in" "${model_rc_content}")
+        set_source_files_properties("${model_rc}" PROPERTIES COMPILE_OPTIONS "/c65001")
+    endif()
     add_custom_command(OUTPUT "${model_rc}"
         COMMAND "${CMAKE_COMMAND}" -E copy "${model_rc}.in" "${model_rc}"
         DEPENDS "${model_rc}.in" "${FINGERPRINT_DEEPPRINT_MODEL}"
