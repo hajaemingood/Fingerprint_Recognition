@@ -1,0 +1,14 @@
+db,mode,seed,orientation,split,angle,threshold_source,identical_templates,identical_scores,eer_pct,eer_cutoff,fixed_cutoff,genuine,impostor,fa,fr,far_pct,frr_pct,extract_failures,compare_failures
+FVC2000_DB3_B,clean,0,nn,development-regression,0,current packaged DLL on five development original IDs; descriptive,40,780,0.8258928571428572,0.833,0.833,140,640,6,1,0.9375,0.7142857142857143,0,0
+FVC2000_DB3_B,g5,13217,nn,development-regression,0,current packaged DLL on five development original IDs; descriptive,40,780,0.8258928571428572,0.83,0.833,140,640,6,2,0.9375,1.4285714285714286,0,0
+FVC2000_DB3_B,g20,13217,nn,development-regression,0,current packaged DLL on five development original IDs; descriptive,40,780,1.5736607142857142,0.801,0.833,140,640,0,4,0.0,2.857142857142857,0,0
+FVC2000_DB3_B,g40,13217,nn,development-regression,0,current packaged DLL on five development original IDs; descriptive,40,780,0.0,0.837,0.833,140,640,0,0,0.0,0.0,0,0
+FVC2000_DB3_B,impulse,13217,nn,development-regression,0,current packaged DLL on five development original IDs; descriptive,40,780,0.15625,0.824,0.833,140,640,0,3,0.0,2.142857142857143,0,0
+FVC2000_DB3_B,speckle,13217,nn,development-regression,0,current packaged DLL on five development original IDs; descriptive,40,780,0.234375,0.83,0.833,140,640,2,1,0.3125,0.7142857142857143,0,0
+FVC2000_DB3_B,mixed,13217,nn,development-regression,0,current packaged DLL on five development original IDs; descriptive,40,780,0.6696428571428572,0.832,0.833,140,640,3,1,0.46875,0.7142857142857143,0,0
+FVC2000_DB3_B,g5,13219,nn,development-regression,0,current packaged DLL on five development original IDs; descriptive,40,780,1.138392857142857,0.827,0.833,140,640,7,3,1.09375,2.142857142857143,0,0
+FVC2000_DB3_B,g20,13219,nn,development-regression,0,current packaged DLL on five development original IDs; descriptive,40,780,1.0602678571428572,0.807,0.833,140,640,2,5,0.3125,3.5714285714285716,0,0
+FVC2000_DB3_B,g40,13219,nn,development-regression,0,current packaged DLL on five development original IDs; descriptive,40,780,0.0,0.849,0.833,140,640,0,0,0.0,0.0,0,0
+FVC2000_DB3_B,impulse,13219,nn,development-regression,0,current packaged DLL on five development original IDs; descriptive,40,780,0.0,0.831,0.833,140,640,0,1,0.0,0.7142857142857143,0,0
+FVC2000_DB3_B,speckle,13219,nn,development-regression,0,current packaged DLL on five development original IDs; descriptive,40,780,0.0,0.84,0.833,140,640,2,0,0.3125,0.0,0,0
+FVC2000_DB3_B,mixed,13219,nn,development-regression,0,current packaged DLL on five development original IDs; descriptive,40,780,0.7477678571428571,0.819,0.833,140,640,2,4,0.3125,2.857142857142857,0,0

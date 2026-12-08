@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "baseline": "b3528a956c9a5bb1e61b9efceabc78c82c5819b427ac1532e7fa3434ca69891c",
+  "db": "FVC2004_DB1_B",
+  "development_ids": [102,104,106,108,110],
+  "training_seed": 13513,
+  "development_seeds": [13217,13219],
+  "noise": ["g5","g20","g40","impulse","speckle","mixed"],
+  "arms": ["dist","always","A","B"],
+  "A": "Mean abs(raw - median3(raw)) over every pixel, including unchanged one-pixel borders.",
+  "B": "Same mean over all pixels in qualifying raw 16x16 blocks only. Reproduce deployed foregroundCrop default predicate: population variance >= 144 and at least 8 percent of pixels < 180. Exclude partial edge blocks. Require at least 8 valid blocks, at least 4 block rows and 4 block columns each containing >=2 valid blocks (same measured extent test as deployed ROI). Otherwise bypass.",
+  "decision": "For each side independently use the whole median3 image iff evidence is valid and level >= threshold. ROI, alignment, backbone, sensor-3 coefficients and 0.22/0.78 weights remain the deployed path. No added directional stage. No identity/noise metadata at inference.",
+  "grid": "Fixed thresholds 0,0.5,...,64 inclusive and 256 (off). Training uses original and both-sided six noise modes only from the three complementary development IDs and seed 13513. Train operating cutoff = discrete dist original EER threshold for those three IDs (accept >=). Keep thresholds with train original EER and combined train FA and FR each <= train dist. Among feasible thresholds minimize train six-mode mean EER, then clean EER, FA, FR, then prefer the larger threshold. Off always feasible. No adaptive research after development or final scores.",
+  "evaluation": "Ten leave-two-fingers-out folds. Pooled per-cell EER using repository rates and separate frozen per-fold operating cutoffs. Seed then condition means; clean once. A genuine capture pair repeats in four evaluation folds, impostors once. No same-source genuine pair. Log both the fold operating point and 855/1000 unique-clean diagnostic (half-up mean of four held fold scores for genuine, one score for impostors).",
+  "promotion": "FVC2004 dev pooled clean EER and each seed's six-noise mean <= dist; strict improvement in total mean noise; total FA and total FR (clean+12 cells) each <= dist. If both pass order by total noise, clean, median estimated capture time from measured component timings (exclude TIFF I/O); exact tie A then B. Never combine A and B.",
+  "production": "Refit selected rule with all five even IDs, training noise seed 13513, same grid/objective. Freeze distinction between filter threshold and operating cutoff. Verify native predictions, legacy interoperability, identical KISA scores on the other two DBs. Final only if promoted: odd 5 IDs, clean and both 6 conditions at seeds 10501/10513/10529/10531/10559, 93 cells / 72540 pairs. Separate all-10 comparison. No dist replacement.",
+  "failure": "Count extraction or comparison errors; abort evaluation on such failure rather than silently excluding affected captures. If both arms rejected stop before building a final DLL or using final inputs."
+}

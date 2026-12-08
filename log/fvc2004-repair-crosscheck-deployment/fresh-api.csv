@@ -1,0 +1,10 @@
+db,mode,seed,images,enrolls,attempts,pairs,template_mismatches,mixed_template_comparisons,mixed_score_mismatches,rollback_reader_expected_rejections
+FVC2000_DB3_B,clean,0,8,8,8,28,0,56,0,0
+FVC2000_DB3_B,impulse,10501,8,8,8,28,0,56,0,0
+FVC2000_DB3_B,g40,10501,8,8,8,28,0,56,0,0
+FVC2002_DB2_B,clean,0,8,8,8,28,0,56,0,0
+FVC2002_DB2_B,impulse,10501,8,8,8,28,0,56,0,0
+FVC2002_DB2_B,g40,10501,8,8,8,28,0,56,0,0
+FVC2004_DB1_B,clean,0,8,8,8,28,0,56,0,56
+FVC2004_DB1_B,impulse,10501,8,8,8,28,0,56,0,56
+FVC2004_DB1_B,g40,10501,8,8,8,28,0,56,0,56

@@ -1,0 +1,7 @@
+{
+  "reference_sha256": "b3528a956c9a5bb1e61b9efceabc78c82c5819b427ac1532e7fa3434ca69891c",
+  "protocol_sha256": "83764dc2ee18b2b7b5ddfb0583dcfd13fe078450090a86d0965a3fc09300d645",
+  "selection_sha256": "e3dd5101744847975bdd283bf495419eab93cd1a60818142c205a3b4b7bb40b2",
+  "candidate": null,
+  "reason": "no development arm passed the predeclared gate"
+}

@@ -1,0 +1,10 @@
+{
+  "ridge_penalty": 0.1,
+  "response": "genuine +1, impostor -1",
+  "group_weights": "equal total mass per class in clean/0, g40/13513 and mixed/13513",
+  "normalization": "training weighted mean and population SD, floor 1e-6",
+  "correspondence": "replay the winning directed rigid alignment, assert identical matched targets; mean of both directions",
+  "near_clean_milliscore": 35,
+  "incremental_test": "within-fold AUC, ties half credit, same usable comparisons for both models; average the valid held cells. Both clean-near and all two-sided noise groups must improve",
+  "candidate_if_incremental": "add 5 times the clipped difference in balanced centered model predictions to the baseline milliscore, half-up rounding. Missing triangle leaves the score unchanged"
+}

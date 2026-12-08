@@ -1,0 +1,15 @@
+{
+  "results": {
+    "clean": {
+      "fold_cells": 2,
+      "control": 0.5742424242424242,
+      "triangle": 0.5606060606060606
+    },
+    "noise": {
+      "fold_cells": 120,
+      "control": 0.6326156989761758,
+      "triangle": 0.6320787711832729
+    }
+  },
+  "passes": false
+}

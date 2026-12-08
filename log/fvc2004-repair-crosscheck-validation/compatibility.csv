@@ -1,0 +1,7 @@
+db,mode,seed,pairs,new_reader_old_new_equal,new_reader_new_old_equal,old_reader_equal_per_direction,old_reader_rejected_per_direction
+FVC2000_DB3_B,clean,0,780,780,780,780,0
+FVC2000_DB3_B,impulse,10501,780,780,780,780,0
+FVC2002_DB2_B,clean,0,780,780,780,780,0
+FVC2002_DB2_B,impulse,10501,780,780,780,780,0
+FVC2004_DB1_B,clean,0,780,780,780,0,780
+FVC2004_DB1_B,impulse,10501,780,780,780,0,780

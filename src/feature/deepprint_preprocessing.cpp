@@ -53,7 +53,8 @@ std::vector<unsigned char> filterBilateral(const unsigned char* image, ImageForm
     return filtered;
 }
 
-Crop foregroundCrop(const unsigned char* image, ImageFormat format, int marginPercent)
+Crop foregroundCrop(const unsigned char* image, ImageFormat format, int marginPercent,
+                    int minimumDarkPercent = 8)
 {
     constexpr int block = 16;
     constexpr int pixels = block * block;
@@ -77,7 +78,8 @@ Crop foregroundCrop(const unsigned char* image, ImageFormat format, int marginPe
                     dark += pixel < darkThreshold;
                 }
             }
-            if (pixels * squares - sum * sum >= pixels * pixels * minimumVariance && dark * 100 >= pixels * 8) {
+            if (pixels * squares - sum * sum >= pixels * pixels * minimumVariance &&
+                dark * 100 >= pixels * minimumDarkPercent) {
                 ++activeRows[row];
                 ++activeColumns[column];
             }
@@ -99,6 +101,26 @@ Crop foregroundCrop(const unsigned char* image, ImageFormat format, int marginPe
     const auto y = extent(activeRows, format.height);
     return {x[0], y[0], x[1] - x[0], y[1] - y[0]};
 }
+
+#if FINGERPRINT_FVC2004_STABLE_ROI
+Crop stableForegroundCrop(const unsigned char* image, ImageFormat format, int marginPercent)
+{
+    const auto crop = foregroundCrop(image, format, marginPercent);
+    const auto stricter = foregroundCrop(image, format, marginPercent, 14);
+    const int right = crop.left + crop.width;
+    const int bottom = crop.top + crop.height;
+    const int edgeDisagreement = std::max({
+        std::abs(crop.left - stricter.left), std::abs(crop.top - stricter.top),
+        std::abs(right - stricter.left - stricter.width),
+        std::abs(bottom - stricter.top - stricter.height)});
+    if (edgeDisagreement < 32)
+        return crop;
+    const int left = std::max(0, crop.left - 32);
+    const int top = std::max(0, crop.top - 32);
+    return {left, top, std::min(format.width, right + 32) - left,
+            std::min(format.height, bottom + 32) - top};
+}
+#endif
 
 struct ResizeWeights {
     int first = 0;
@@ -164,7 +186,12 @@ std::vector<float> preprocessDeepPrintVariant(const unsigned char* image, ImageF
         image = filtered.data();
     }
     const Crop crop = preprocessing == DeepPrintPreprocessing::ForegroundCrop
-        ? foregroundCrop(image, format, marginPercent) : Crop{0, 0, format.width, format.height};
+#if FINGERPRINT_FVC2004_STABLE_ROI
+        ? stableForegroundCrop(image, format, marginPercent)
+#else
+        ? foregroundCrop(image, format, marginPercent)
+#endif
+        : Crop{0, 0, format.width, format.height};
     const int side = std::max(crop.width, crop.height);
     const int left = (side - crop.width) / 2;
     const int top = (side - crop.height) / 2;

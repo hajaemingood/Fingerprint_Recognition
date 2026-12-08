@@ -1,0 +1,7 @@
+-- Configuring done (0.5s)
+-- Generating done (0.8s)
+-- Build files have been written to: C:/Users/hajaemin/Desktop/Advanced_OOP/build/fvc-projection-noise/dll-build
+[ 11%] Generating deepprint_model.rc
+[ 22%] Building RC object CMakeFiles/IndustryAlgorithm.dir/deepprint_model.rc.obj
+[ 33%] Linking CXX shared library IndustryAlgorithm.dll
+[100%] Built target IndustryAlgorithm

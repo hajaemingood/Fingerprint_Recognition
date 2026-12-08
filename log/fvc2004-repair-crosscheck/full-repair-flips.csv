@@ -1,0 +1,14 @@
+mode,effect,total,both_single_sides_raise
+g40,new_fr,8,0
+g40,new_fa,1,1
+impulse,new_fa,28,4
+impulse,recovered_fr,44,13
+impulse,recovered_fa,5,0
+impulse,new_fr,6,0
+speckle,new_fr,3,0
+speckle,recovered_fr,1,1
+mixed,recovered_fr,30,9
+mixed,new_fa,7,2
+mixed,recovered_fa,3,0
+mixed,new_fr,7,0
+g40,recovered_fr,10,4

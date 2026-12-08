@@ -1,0 +1,7 @@
+db_a,db_b,mode,seed,directions,comparisons,differences
+FVC2000_DB3_B,FVC2002_DB2_B,clean,0,2,8,0
+FVC2000_DB3_B,FVC2002_DB2_B,impulse,10501,2,8,0
+FVC2000_DB3_B,FVC2004_DB1_B,clean,0,2,8,0
+FVC2000_DB3_B,FVC2004_DB1_B,impulse,10501,2,8,0
+FVC2002_DB2_B,FVC2004_DB1_B,clean,0,2,8,0
+FVC2002_DB2_B,FVC2004_DB1_B,impulse,10501,2,8,0

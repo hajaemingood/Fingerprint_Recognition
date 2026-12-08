@@ -1,0 +1,13 @@
+arm,diagnostic,threshold,pairs,fa,fr
+dist,all,855,780,18,4
+dist,102-106,855,64,18,0
+dist,106-genuine,855,28,0,3
+always,all,855,780,18,7
+always,102-106,855,64,18,0
+always,106-genuine,855,28,0,5
+A,all,855,780,18,4
+A,102-106,855,64,18,0
+A,106-genuine,855,28,0,3
+B,all,855,780,18,4
+B,102-106,855,64,18,0
+B,106-genuine,855,28,0,3

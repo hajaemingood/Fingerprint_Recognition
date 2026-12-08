@@ -1,0 +1,5 @@
+path,bytes,sha256
+build\fvc2004-branch-corroboration\dll-build\CMakeFiles\IndustryAlgorithm.dir\deepprint_model.rc.obj,265169548,a0c8674921d17c6631a5c390f579ca97943d1dc43b86187d4cb457bbf17a99a1
+build\fvc2004-branch-corroboration\dll-build\CMakeFiles\IndustryAlgorithm.dir\objects.a,265520160,e15991870fdeebed219e126d7f9862743fc10977d5805b1e0f11e0b01068294d
+build\fvc2004-branch-corroboration\dll-build\IndustryAlgorithm.dll,267770587,933f755fc26dc621ae852e4567cbc097a53242ad9197fe26eda27a4ff16ca7e1
+build\fvc2004-branch-corroboration\dll-build\onnxruntime.dll,11569696,4cb41e89b8bf30578e1dd95e9c40292d61974a4bfcd666409302c4f0c5aa8ce0

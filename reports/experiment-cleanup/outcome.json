@@ -1,0 +1,36 @@
+{
+  "experiments_before_bytes": 36524316663,
+  "experiments_after_bytes": 19547804020,
+  "removed_bytes": 16976512643,
+  "drive_free_before_bytes": 30916014080,
+  "drive_free_after_bytes": 48669982720,
+  "drive_free_gain_bytes": 17753968640,
+  "deleted_files": 5856,
+  "removed_by_group_bytes": {
+    "candidate-dll": 10170786754,
+    "candidate-runtime": 439648448,
+    "training": 3182030604,
+    "fvc2002-clean-tuning": 2121354457,
+    "old-seed": 1062692380
+  },
+  "removed_by_group_count": {
+    "candidate-dll": 38,
+    "candidate-runtime": 38,
+    "training": 12,
+    "fvc2002-clean-tuning": 8,
+    "old-seed": 5760
+  },
+  "protected_files_verified": 11818,
+  "protected_package_dll_and_runtime_files": 20,
+  "restored_predelete_binary_files": 58,
+  "additional_inputs_verified": 13,
+  "original_tiffs": 240,
+  "retired_seed_tiffs_verified": 5760,
+  "regenerated_tiffs": 1440,
+  "score_archive_files": 2817,
+  "score_archive_data_rows": 29651381,
+  "metric_rows": 21452,
+  "original_metric_tables": 2875,
+  "pending_in_reviewed_deletions": 0,
+  "unconfirmed_historical_dirty_source": true
+}

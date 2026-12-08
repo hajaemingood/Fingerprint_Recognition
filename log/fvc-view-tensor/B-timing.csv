@@ -1,0 +1,5 @@
+db,arm,mode,seed,observations,median_ms,p95_ms,bytes
+FVC2002_DB2_B,B-control,clean,0,80,437.33615,452.2578,2056
+FVC2002_DB2_B,B-candidate,clean,0,80,421.95805,446.2992,2056
+FVC2002_DB2_B,B-control-g40,g40,13217,80,438.18345,452.5752,2056
+FVC2002_DB2_B,B-candidate-g40,g40,13217,80,425.48005,451.0963,2056

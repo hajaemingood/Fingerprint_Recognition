@@ -1,0 +1,21 @@
+{
+  "reference": "b3528a956c9a5bb1e61b9efceabc78c82c5819b427ac1532e7fa3434ca69891c",
+  "prior_development_uncompressed_sha256": "347dc90ae11d2779ce3e5ccdd90b80e5b66dd7465acb7608867d62a31ed7439d",
+  "source": "Same FVC2004 magnitude-selected restoration as arm A of the prior tone experiment. Its lower bilateral EER and smaller excess FA were known before this experiment. Only change how positive minutiae increases are used during comparison.",
+  "development": [102,104,106,108,110],
+  "train_seed": 13513,
+  "development_seeds": [13217,13219],
+  "final_ids": [101,103,105,107,109],
+  "final_seeds": [10501,10513,10529,10531,10559],
+  "features": "t0,m0 are package-calibrated branch similarities before capture restoration; t1,m1 are the same scores after magnitude-gated restoration and package calibration. For two sensor-3 templates (including one legacy side), T=t1. Preserve m1 whenever m1<=m0.",
+  "arms": {
+    "dist": "unmodified deployment",
+    "magnitude": "previous magnitude control, M=m1",
+    "sign": "M=m0 if m1>m0 and t1<=t0; otherwise M=m1",
+    "cap": "M=min(m1,m0+max(0,t1-t0))"
+  },
+  "score": "round-half-up(1000*(0.22*T+0.78*M)). Unaffected sensors, cross-sensor pairs and pairs with no qualifying capture follow the deployment path.",
+  "evaluation": "All 10 leave-two-finger-out folds. Reuse the exact inputs, capture pairs, train-side magnitude gate and restoration weights, and each complementary three-ID dist clean cutoff. Reject < cutoff and accept ties. Same pooled discrete EER and macro over seeds then six bilateral conditions. One-sided g40 and probe-only rotations reported separately.",
+  "promotion": "Against dist: clean and both seed-specific six-condition means no worse; clean or noise mean strictly better; total primary fixed-cutoff FA and FR individually no greater; bilateral g40 mean strictly lower, bilateral speckle EER and FR no greater. Select by noise, clean, FA, FR, then sign before cap. Actual development DLL scores must equal independent predicted scores before freezing. No further development candidates in this round.",
+  "final": "Only after promotion and locking the binary, validate package scores on 93 held primary cells/72540 pairs; separately whole ten IDs and held-ID-excluded sensor coefficients, one-sided g40 and seven probe rotations. Reuse identical input templates when extractor, payload and header are verified equivalent. Directly call the frozen KISA_Compare on all package pairs. Report held operating errors and metrics against dist, preserve dist and report any held regression."
+}

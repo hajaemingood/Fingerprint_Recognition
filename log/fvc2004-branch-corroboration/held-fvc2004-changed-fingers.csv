@@ -1,0 +1,12 @@
+mode,finger_a,finger_b,new_fr,recovered_fr,new_fa,recovered_fa,new_fr_crossed_due_to_minutiae_limit
+g40,101,101,13,0,0,0,0
+g40,103,103,1,0,0,0,1
+g40,103,107,0,0,1,0,0
+g40,105,105,0,2,0,0,0
+g40,107,107,1,0,0,0,0
+g40,109,109,5,0,0,0,0
+mixed,103,103,0,1,0,0,0
+mixed,103,107,0,0,0,1,0
+mixed,105,105,4,0,0,0,0
+mixed,107,107,2,0,0,0,0
+mixed,109,109,0,2,0,0,0

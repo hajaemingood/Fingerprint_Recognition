@@ -1,0 +1,14 @@
+{
+  "reference": "b3528a956c9a5bb1e61b9efceabc78c82c5819b427ac1532e7fa3434ca69891c",
+  "development": [102,104,106,108,110],
+  "train_seed": 13513,
+  "dev_seeds": [13217,13219],
+  "held_ids": [101,103,105,107,109],
+  "held_seeds": [10501,10513,10529,10531,10559],
+  "candidate": "One gate, fixed prior fold-specific restore matrices and full strength. For each sensor-3 capture compute the lower median of |I00-I01-I10+I11| on nonoverlapping 2x2 blocks in the central half-width and half-height of the original grayscale frame. Saturate at 255. Apply the same residual to that embedding only when q>=T and both sensors are 3. Noise name and identity are never matcher inputs.",
+  "threshold_training": "Each of the ten two-ID validation folds: only the other 24 captures, seed 13513. Among integer thresholds 1..256 strictly higher than every training clean q, minimize average of two balanced class error rates. Negative group = equal-weight clean, g5, g20; positive group = equal-weight g40, speckle. Tie: largest T. Impulse and mixed do not determine T. Fixed KISA operating cutoff is the complementary-three-ID dist clean crossing.",
+  "controls": "dist and unconditional restore, reproduce prior same-pair scores before comparing. Independently check native candidate scores against the deployed matcher on selectively transformed embeddings. Existing v3 enrollment has unknown q and is left uncorrected. Tagged version 4 uses byte 5 for q and implies sensor 3; unchanged total length. In the frozen build clean/weak captures below T keep the v3 header.",
+  "promotion": "Pool held-two-ID scores per cell as in previous experiments. Clean and both seed-specific six-condition averages no higher than dist (1e-10 pp tolerance). Clean or overall bilateral six-noise mean strictly lower, and total FA and FR individually no higher at the per-fold fixed thresholds. One-sided g40 and rotation are secondary. No re-selection after the gate.",
+  "final": "Upon promotion refit the identical restore recipe and gate rule on all five even IDs once, freeze binary and operating thresholds and evaluate odd five/5 held seeds: 93 primary cells / 72540 pairs; all-ten and held-ID-excluded adapter results separate. Otherwise reuse the deployed held result and disclose. Do not replace dist.",
+  "regression": "Exact FVC2000/2002 template bytes and KISA scores across 26 dev primary cells; confirm mixed-sensor and legacy-registration behavior."
+}

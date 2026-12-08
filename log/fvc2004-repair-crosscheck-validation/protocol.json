@@ -1,0 +1,10 @@
+{
+  "rule_source": "log/fvc2004-repair-crosscheck/protocol.json",
+  "arms": ["current dist", "one fixed FVC2004 repair crosscheck"],
+  "training": "None. Retain deployment weights, coefficients and quantization. No retuning after final access.",
+  "development": {"ids":[102,104,106,108,110],"seeds":[13217,13219],"cutoffs":"10 complementary three-finger dist-clean thresholds in log/fvc2004-capture-residual/training.csv","gate":"match all previous diagnostic scores, 13 pooled cell metrics and operating counts exactly"},
+  "final": {"ids":[101,103,105,107,109],"seeds":[10501,10513,10529,10531,10559],"modes":["clean","g5","g20","g40","impulse","speckle","mixed"],"both_sides":true,"held_cells":93,"held_pairs":72540,"all10_pairs":293880,"cutoffs":[833,743,855],"score_scale":1000},
+  "decision":"Freeze DLL after development parity. Check clean and each noise-seed mean, both fixed-cutoff error counts and other-sensor parity. Lower noise EER alone cannot establish dominance when an operating error count increases. Report held and all-ten populations separately. Do not deploy.",
+  "metrics":"mean of per-cell EER, equally weighted by seed, condition, DB; strict macro clean <0.5% and noise <1.5%. Genuine comparisons require different capture numbers.",
+  "compatibility":"Test old/new and new/old on the new reader; test old-reader support separately. Benchmark extraction on matched inputs after warmup, compare templates and times. Use versioned variable-length FVC2004 frames; no changes in the other two formats."
+}

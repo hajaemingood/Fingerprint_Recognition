@@ -1,5 +1,6 @@
 #include "bank.h"
 #include "training.h"
+#include <bitset>
 #include <cstring>
 #include <iomanip>
 #include <iostream>
@@ -465,20 +466,37 @@ void tuneCleanFvc2002(const fs::path& model, const fs::path& banks, const fs::pa
     if (!out) throw std::runtime_error("Cannot save FVC2002 clean tuning results");
 }
 
+Tensor templateBank(const fs::path& file) {
+    auto bytes = deepprint::readFile(file);
+    if (bytes.size() != 80 * 512 * sizeof(float)) throw std::runtime_error("Bad template bank");
+    std::vector<float> data(80 * 512);
+    std::memcpy(data.data(), bytes.data(), bytes.size());
+    return tensor(data, {80,512});
+}
+
 void trainSensorAdapter(const fs::path& model, const fs::path& banks, const fs::path& output,
-                        bool continuation = false, int heldFold = -1, int heldTrialSteps = 0) {
+                        bool continuation = false, int heldFold = -1, int heldTrialSteps = 0,
+                        bool compareStrongMining = false, unsigned heldIds = 0,
+                        bool useTemplates = false, bool rotatePositive = false) {
     THSTorch_set_num_threads(2);
     const Weights weights(model);
-    const auto clean = project(banks / "0-clean.f32", weights);
-    const auto strong = project(banks / "13513-g40.f32", weights);
-    const auto mixed = project(banks / "13513-mixed.f32", weights);
+    const auto get = [&](const char* name) {
+        return useTemplates ? templateBank(banks/name) : project(banks/name,weights);
+    };
+    const auto clean = get("0-clean.f32");
+    const auto strong = get("13513-g40.f32");
+    const auto mixed = get("13513-mixed.f32");
+    const auto rotated = rotatePositive ? templateBank(banks/"rotation.f32") : clean;
     const auto reference = vectors(clean);
     auto trainingImages = allIndices(80);
-    if (heldFold >= 0) {
+    if (heldFold >= 0 || heldIds != 0) {
         trainingImages.erase(std::remove_if(trainingImages.begin(), trainingImages.end(),
-            [heldFold](I i) { return (i / 8) % 2 == heldFold; }), trainingImages.end());
+            [heldFold, heldIds](I i) {
+                return heldIds ? (heldIds & (1u << (i / 8))) != 0 : (i / 8) % 2 == heldFold;
+            }), trainingImages.end());
     }
-    std::array<std::vector<I>, 80> positives, negatives;
+    std::array<std::vector<I>, 80> positives, negatives, strongNegatives;
+    const auto strongReference = compareStrongMining ? vectors(strong) : decltype(vectors(strong)){};
     for (I i : trainingImages) {
         for (I j : trainingImages) {
             if (i != j) (i / 8 == j / 8 ? positives : negatives)[i].push_back(j);
@@ -486,11 +504,23 @@ void trainSensorAdapter(const fs::path& model, const fs::path& banks, const fs::
         const auto score = [&](I j) { return fingerprint::compareFeatures(reference[i], reference[j]); };
         std::stable_sort(positives[i].begin(), positives[i].end(), [&](I a, I b) { return score(a) < score(b); });
         std::stable_sort(negatives[i].begin(), negatives[i].end(), [&](I a, I b) { return score(a) > score(b); });
+        if (compareStrongMining) {
+            strongNegatives[i] = negatives[i];
+            const auto strongScore = [&](I j) {
+                return fingerprint::fuseBranchScores(
+                    fingerprint::compareBranches(strongReference[i], strongReference[j]), .22);
+            };
+            std::stable_sort(strongNegatives[i].begin(), strongNegatives[i].end(),
+                             [&](I a, I b) { return strongScore(a) > strongScore(b); });
+        }
     }
     auto arms = continuation
         ? std::vector<std::string>{"continued", "held-control", "reverse-control"}
         : std::vector<std::string>{"clean", "mixed"};
-    if (heldFold >= 0) arms = {"continued"};
+    if (heldFold >= 0 || heldIds != 0) arms = {"continued"};
+    if (compareStrongMining)
+        arms = heldIds ? std::vector<std::string>{"continued", "exposure"}
+                       : std::vector<std::string>{"exposure", "mined"};
     for (const auto& arm : arms) {
         Config config;
         config.arm = "residual-both";
@@ -500,7 +530,7 @@ void trainSensorAdapter(const fs::path& model, const fs::path& banks, const fs::
         AdamW optimizer(tail.parameters(), .001);
         auto anchors = trainingImages;
         std::shuffle(anchors.begin(), anchors.end(), rng);
-        const int steps = heldFold >= 0 ? heldTrialSteps : (continuation ? 60 : 20);
+        const int steps = heldFold >= 0 || heldIds != 0 ? heldTrialSteps : (continuation ? 60 : 20);
         for (int step = 0; step < steps; ++step) {
             if (step == 20 && continuation && arm != "continued") {
                 const auto dev = study::development(study::databases[1]);
@@ -518,7 +548,7 @@ void trainSensorAdapter(const fs::path& model, const fs::path& banks, const fs::
                 const bool noisy = arm != "clean" && k == 0;
                 a.push_back(select(noisy ? strong : clean, {i}));
                 const auto pick = [&](const auto& sorted) {
-                    if (step < 20 || arm == "continued") return choose(sorted);
+                    if (step < 20 || arm == "continued" || compareStrongMining) return choose(sorted);
                     std::vector<I> eligible;
                     for (auto other : sorted) {
                         if (std::find(anchors.begin(), anchors.end(), other) != anchors.end())
@@ -527,8 +557,11 @@ void trainSensorAdapter(const fs::path& model, const fs::path& banks, const fs::
                     }
                     return choose(eligible);
                 };
-                p.push_back(select(noisy ? mixed : clean, {pick(positives[i])}));
-                n.push_back(select(noisy ? mixed : clean, {pick(negatives[i])}));
+                const auto& positiveBank = noisy ? mixed : (rotatePositive && k == 1 ? rotated : clean);
+                p.push_back(select(positiveBank, {pick(positives[i])}));
+                const auto& negativeOrder = noisy && arm == "mined" ? strongNegatives[i] : negatives[i];
+                const auto& negativeBank = noisy ? (arm == "exposure" || arm == "mined" ? strong : mixed) : clean;
+                n.push_back(select(negativeBank, {pick(negativeOrder)}));
             }
             Inputs input{};
             input.embed = cat({cat(a, 0), cat(p, 0), cat(n, 0)}, 0);
@@ -637,11 +670,34 @@ void compareTextureWidths(const fs::path& checkpoint, const fs::path& bank, cons
 int main(int argc, char **argv) {
     try {
         const auto directory = study::root / "refinement";
-        if (argc == 7 && std::string(argv[1]) == "holdout-sensor-adapter") {
+        if (argc == 8 && std::string(argv[1]) == "development-templates") {
+            const unsigned train = std::stoul(argv[5]);
+            const int steps = std::stoi(argv[6]);
+            const auto rotation = std::string(argv[7]);
+            if (!train || (train & ~682u) || (steps != 20 && steps != 60) ||
+                (rotation != "ordinary" && rotation != "rotation"))
+                throw std::runtime_error("Invalid development training partition or recipe");
+            if (std::bitset<10>(train).count() < 2) throw std::runtime_error("Need two training fingers");
+            trainSensorAdapter(argv[2],argv[3],argv[4],true,-1,steps,false,1023u ^ train,true,rotation=="rotation");
+            return 0;
+        }
+        if (argc == 6 && std::string(argv[1]) == "holdout-strong-exposure") {
+            const auto ids = std::string(argv[5]);
+            if (ids.size() != 5 || ids.find_first_not_of("0123456789") != std::string::npos ||
+                std::set<char>(ids.begin(), ids.end()).size() != 5)
+                throw std::runtime_error("Expected five distinct held ID offsets from 0 to 9");
+            unsigned heldIds = 0;
+            for (char id : ids) heldIds |= 1u << (id - '0');
+            trainSensorAdapter(argv[2], argv[3], argv[4], true, -1, 60, true, heldIds);
+            return 0;
+        }
+        if (argc == 7 && (std::string(argv[1]) == "holdout-sensor-adapter" ||
+                          std::string(argv[1]) == "holdout-strong-mining")) {
             const int fold = std::stoi(argv[5]), steps = std::stoi(argv[6]);
             if ((fold != 0 && fold != 1) || (steps != 20 && steps != 60))
                 throw std::runtime_error("Expected held fold 0 or 1 and 20 or 60 training steps");
-            trainSensorAdapter(argv[2], argv[3], argv[4], true, fold, steps);
+            trainSensorAdapter(argv[2], argv[3], argv[4], true, fold, steps,
+                               std::string(argv[1]) == "holdout-strong-mining");
             return 0;
         }
         if (argc == 5 && std::string(argv[1]) == "texture-width") {

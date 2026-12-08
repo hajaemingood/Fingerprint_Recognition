@@ -1,0 +1,147 @@
+{
+  "database": "FVC2004_DB1_B",
+  "development_ids": [
+    102,
+    104,
+    106,
+    108,
+    110
+  ],
+  "fit_cells": [
+    [
+      "clean",
+      0
+    ],
+    [
+      "g40",
+      13513
+    ],
+    [
+      "mixed",
+      13513
+    ]
+  ],
+  "evaluation": [
+    [
+      "clean",
+      0
+    ],
+    [
+      "g5",
+      13217
+    ],
+    [
+      "g20",
+      13217
+    ],
+    [
+      "g40",
+      13217
+    ],
+    [
+      "impulse",
+      13217
+    ],
+    [
+      "speckle",
+      13217
+    ],
+    [
+      "mixed",
+      13217
+    ],
+    [
+      "g5",
+      13219
+    ],
+    [
+      "g20",
+      13219
+    ],
+    [
+      "g40",
+      13219
+    ],
+    [
+      "impulse",
+      13219
+    ],
+    [
+      "speckle",
+      13219
+    ],
+    [
+      "mixed",
+      13219
+    ],
+    [
+      "rot-10",
+      0
+    ],
+    [
+      "rot10",
+      0
+    ]
+  ],
+  "strength_milliscore": 10,
+  "gates": {
+    "baseline": [
+      0,
+      0,
+      0
+    ],
+    "ungated": [
+      0,
+      0,
+      0
+    ],
+    "overlap": [
+      0.5,
+      0,
+      0
+    ],
+    "matches": [
+      0,
+      8,
+      0
+    ],
+    "both": [
+      0.5,
+      8,
+      0
+    ],
+    "both_typed": [
+      0.5,
+      8,
+      0.5
+    ],
+    "cycle": [
+      0,
+      0,
+      0
+    ],
+    "cycle_reward": [
+      0,
+      0,
+      0
+    ],
+    "matches_cycle_reward": [
+      0,
+      8,
+      0
+    ]
+  },
+  "gate_fields": [
+    "minimum overlap",
+    "minimum matches",
+    "minimum same-type fraction"
+  ],
+  "common_to_both_directions": true,
+  "followup_after_support_screen": {
+    "cycle": "both signs",
+    "cycle_reward": "positive only",
+    "matches_cycle_reward": "positive only"
+  },
+  "cycle_rms_limit_pixels": 4,
+  "eligibility": "original and each noise seed EER no worse; mean noise and 102-106 FA lower; total FA and other (104/108/110) FR no worse; additionally check total FR no worse"
+}

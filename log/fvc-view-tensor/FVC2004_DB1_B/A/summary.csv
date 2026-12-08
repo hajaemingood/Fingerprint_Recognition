@@ -1,0 +1,2 @@
+db,arm,clean,noise,noise_13217,noise_13219,fa,fr,pass_gate,reason
+FVC2004_DB1_B,A,2.912946428571429,3.515625,3.6532738095238098,3.3779761904761907,275,527,0,clean|noise_13217|fa|no_strict_improvement

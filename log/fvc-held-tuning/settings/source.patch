@@ -1,0 +1,388 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index ab0c29e..e57887a 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -25,6 +25,8 @@ option(FINGERPRINT_ADAPTIVE_MEDIAN "Enable a conditional FVC2002 second median p
+ option(FINGERPRINT_MEDIAN_RIDGE_GUARD "Require preserved ridge coherence for the second median pass" OFF)
+ option(FINGERPRINT_DIRECTIONAL_DENOISING "Use local ridge-directed FVC2002 denoising for strong noise" OFF)
+ option(FINGERPRINT_MASK_SPATIAL_SUPPORT "Require local support for the FVC2002 foreground mask" OFF)
++option(FINGERPRINT_FVC2004_IMPULSE_REPAIR "Repair isolated black and white outliers before FVC2004 preprocessing" OFF)
++option(FINGERPRINT_FVC2004_STABLE_ROI "Expand the FVC2004 crop when foreground bounds disagree" OFF)
+ set(FINGERPRINT_ADAPTIVE_MEDIAN_CUTOFF "21.09145" CACHE STRING "FVC2002 median residual cutoff")
+ set(FINGERPRINT_RIDGE_COHERENCE_THRESHOLD "0.18" CACHE STRING "FVC2002 ridge coherence threshold")
+ set(FINGERPRINT_TEXTURE_WEIGHT "0.22" CACHE STRING "Texture branch weight for DeepPrint matching")
+@@ -79,6 +81,12 @@ if(FINGERPRINT_DEEPPRINT)
+     )
+     target_include_directories(IndustryAlgorithm PUBLIC
+         "$<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>" PRIVATE src)
++    set(FINGERPRINT_FUSION_SETTINGS "" CACHE FILEPATH "Optional sensor-specific texture weights and template-quality rules")
++    if(FINGERPRINT_FUSION_SETTINGS)
++        configure_file("${FINGERPRINT_FUSION_SETTINGS}" fvc_fusion_settings.h COPYONLY)
++        target_include_directories(IndustryAlgorithm PRIVATE "${CMAKE_CURRENT_BINARY_DIR}")
++        target_compile_definitions(IndustryAlgorithm PRIVATE FINGERPRINT_CONFIGURED_FUSION=1)
++    endif()
+     if(FINGERPRINT_SENSOR_ADAPTER)
+         if(NOT FINGERPRINT_SENSOR_FUSION)
+             message(FATAL_ERROR "Comparison adapters require sensor-tagged templates")
+@@ -98,6 +106,8 @@ if(FINGERPRINT_DEEPPRINT)
+         FINGERPRINT_MEDIAN_RIDGE_GUARD=$<BOOL:${FINGERPRINT_MEDIAN_RIDGE_GUARD}>
+         FINGERPRINT_DIRECTIONAL_DENOISING=$<BOOL:${FINGERPRINT_DIRECTIONAL_DENOISING}>
+         FINGERPRINT_MASK_SPATIAL_SUPPORT=$<BOOL:${FINGERPRINT_MASK_SPATIAL_SUPPORT}>
++        FINGERPRINT_FVC2004_IMPULSE_REPAIR=$<BOOL:${FINGERPRINT_FVC2004_IMPULSE_REPAIR}>
++        FINGERPRINT_FVC2004_STABLE_ROI=$<BOOL:${FINGERPRINT_FVC2004_STABLE_ROI}>
+         FINGERPRINT_ADAPTIVE_MEDIAN_CUTOFF=${FINGERPRINT_ADAPTIVE_MEDIAN_CUTOFF}
+         FINGERPRINT_RIDGE_COHERENCE_THRESHOLD=${FINGERPRINT_RIDGE_COHERENCE_THRESHOLD}
+         FINGERPRINT_RIDGE_GATE=$<STREQUAL:${FINGERPRINT_EXPERIMENT_FVC2002},coherence>
+diff --git a/src/api/kisa_api.cpp b/src/api/kisa_api.cpp
+index a46a560..9e05607 100644
+--- a/src/api/kisa_api.cpp
++++ b/src/api/kisa_api.cpp
+@@ -10,6 +10,10 @@
+ #include "feature/spatial_template.h"
+ #endif
+ #include "matching/fingerprint_matcher.h"
++#if FINGERPRINT_CONFIGURED_FUSION
++#include "fvc_fusion_settings.h"
++#include <algorithm>
++#endif
+ #if FINGERPRINT_SENSOR_ADAPTER
+ #include "fvc2002_adapter_weights.h"
+ #endif
+@@ -20,6 +24,22 @@
+ 
+ namespace {
+ 
++#if FINGERPRINT_CONFIGURED_FUSION
++double branchConcentration(const fingerprint::Features& v) {
++    double result[2]{};
++    for (int b=0;b<2;++b) {
++        double energy=0, fourth=0;
++        for (int i=0;i<256;++i) {
++            const double value=v[b*256+i], square=value*value;
++            energy+=square;
++            fourth+=square*square;
++        }
++        result[b]=energy ? 256*fourth/(energy*energy) : 0;
++    }
++    return result[0]-result[1];
++}
++#endif
++
+ #if FINGERPRINT_SENSOR_ADAPTER
+ using AdapterMatrix = float[2][4096];
+ 
+@@ -151,7 +171,17 @@ int __cdecl KISA_Compare(unsigned char* enroll, unsigned char* attempt,
+     if (!fingerprint::decodeSensorTemplate(enroll, enrolled, gallerySensor) ||
+         !fingerprint::decodeSensorTemplate(attempt, probe, probeSensor))
+         return report(4, "Invalid or incompatible fingerprint template", errorCode, errorMessage);
+-    const auto weight = gallerySensor == 1 && probeSensor == 1 ? .5 : fingerprint::kTextureWeight;
++    double weight = gallerySensor == 1 && probeSensor == 1 ? .5 : fingerprint::kTextureWeight;
++#if FINGERPRINT_CONFIGURED_FUSION
++    if (gallerySensor==probeSensor && gallerySensor>=1 && gallerySensor<=3) {
++        const auto rule=fvcFusion[gallerySensor-1];
++        weight=rule.center;
++        if (rule.shift!=0) {
++            const double q=(branchConcentration(enrolled)+branchConcentration(probe))/2;
++            weight=std::clamp(weight+(q>=rule.cutoff ? rule.shift : -rule.shift),0.,1.);
++        }
++    }
++#endif
+ #if FINGERPRINT_SENSOR_ADAPTER
+     if (gallerySensor == probeSensor)
+         adaptSensorPair(gallerySensor, enrolled, probe);
+diff --git a/src/feature/deepprint_extractor.cpp b/src/feature/deepprint_extractor.cpp
+index cb30f2a..044f910 100644
+--- a/src/feature/deepprint_extractor.cpp
++++ b/src/feature/deepprint_extractor.cpp
+@@ -38,6 +38,34 @@ namespace fingerprint {
+ namespace {
+ 
+ namespace fs = std::filesystem;
++
++#if FINGERPRINT_FVC2004_IMPULSE_REPAIR
++std::vector<unsigned char> repairImpulseOutliers(const unsigned char* image, ImageFormat format)
++{
++    std::vector<unsigned char> repaired(image, image + static_cast<std::size_t>(format.width) * format.height);
++    for (int y = 1; y + 1 < format.height; ++y) {
++        for (int x = 1; x + 1 < format.width; ++x) {
++            const int offset = y * format.width + x;
++            const auto center = image[offset];
++            if (center != 0 && center != 255)
++                continue;
++            std::array<unsigned char, 8> neighbors{};
++            int count = 0;
++            for (int dy = -1; dy <= 1; ++dy)
++                for (int dx = -1; dx <= 1; ++dx)
++                    if (dx || dy)
++                        neighbors[count++] = image[offset + dy * format.width + dx];
++            std::sort(neighbors.begin(), neighbors.end());
++            // Keep saturated pixels when more than one neighbor supports the same extreme.
++            const bool blackOutlier = center == 0 && neighbors[1] >= 40;
++            const bool whiteOutlier = center == 255 && neighbors[6] <= 215;
++            if (blackOutlier || whiteOutlier)
++                repaired[offset] = static_cast<unsigned char>((neighbors[3] + neighbors[4] + 1) / 2);
++        }
++    }
++    return repaired;
++}
++#endif
+ constexpr wchar_t kModuleAnchor[] = L"DeepPrint";
+ constexpr std::array<int64_t, 4> kInputShape{1, 1, kDeepPrintInputSize, kDeepPrintInputSize};
+ 
+@@ -220,6 +248,13 @@ bool extractFeatures(int iType, const unsigned char* image, Features& features,
+ #endif
+         image = filtered.data();
+     }
++#endif
++#if FINGERPRINT_FVC2004_IMPULSE_REPAIR
++    std::vector<unsigned char> repaired;
++    if (iType == 3) {
++        repaired = repairImpulseOutliers(image, format);
++        image = repaired.data();
++    }
+ #endif
+     auto input = preprocessDeepPrint(image, format, mode);
+ #if FINGERPRINT_TRIAL_ALIGNMENT
+diff --git a/src/feature/deepprint_preprocessing.cpp b/src/feature/deepprint_preprocessing.cpp
+index 08b1d27..a583be9 100644
+--- a/src/feature/deepprint_preprocessing.cpp
++++ b/src/feature/deepprint_preprocessing.cpp
+@@ -53,7 +53,8 @@ std::vector<unsigned char> filterBilateral(const unsigned char* image, ImageForm
+     return filtered;
+ }
+ 
+-Crop foregroundCrop(const unsigned char* image, ImageFormat format, int marginPercent)
++Crop foregroundCrop(const unsigned char* image, ImageFormat format, int marginPercent,
++                    int minimumDarkPercent = 8)
+ {
+     constexpr int block = 16;
+     constexpr int pixels = block * block;
+@@ -77,7 +78,8 @@ Crop foregroundCrop(const unsigned char* image, ImageFormat format, int marginPe
+                     dark += pixel < darkThreshold;
+                 }
+             }
+-            if (pixels * squares - sum * sum >= pixels * pixels * minimumVariance && dark * 100 >= pixels * 8) {
++            if (pixels * squares - sum * sum >= pixels * pixels * minimumVariance &&
++                dark * 100 >= pixels * minimumDarkPercent) {
+                 ++activeRows[row];
+                 ++activeColumns[column];
+             }
+@@ -100,6 +102,26 @@ Crop foregroundCrop(const unsigned char* image, ImageFormat format, int marginPe
+     return {x[0], y[0], x[1] - x[0], y[1] - y[0]};
+ }
+ 
++#if FINGERPRINT_FVC2004_STABLE_ROI
++Crop stableForegroundCrop(const unsigned char* image, ImageFormat format, int marginPercent)
++{
++    const auto crop = foregroundCrop(image, format, marginPercent);
++    const auto stricter = foregroundCrop(image, format, marginPercent, 14);
++    const int right = crop.left + crop.width;
++    const int bottom = crop.top + crop.height;
++    const int edgeDisagreement = std::max({
++        std::abs(crop.left - stricter.left), std::abs(crop.top - stricter.top),
++        std::abs(right - stricter.left - stricter.width),
++        std::abs(bottom - stricter.top - stricter.height)});
++    if (edgeDisagreement < 32)
++        return crop;
++    const int left = std::max(0, crop.left - 32);
++    const int top = std::max(0, crop.top - 32);
++    return {left, top, std::min(format.width, right + 32) - left,
++            std::min(format.height, bottom + 32) - top};
++}
++#endif
++
+ struct ResizeWeights {
+     int first = 0;
+     std::vector<float> coefficients;
+@@ -164,7 +186,12 @@ std::vector<float> preprocessDeepPrintVariant(const unsigned char* image, ImageF
+         image = filtered.data();
+     }
+     const Crop crop = preprocessing == DeepPrintPreprocessing::ForegroundCrop
+-        ? foregroundCrop(image, format, marginPercent) : Crop{0, 0, format.width, format.height};
++#if FINGERPRINT_FVC2004_STABLE_ROI
++        ? stableForegroundCrop(image, format, marginPercent)
++#else
++        ? foregroundCrop(image, format, marginPercent)
++#endif
++        : Crop{0, 0, format.width, format.height};
+     const int side = std::max(crop.width, crop.height);
+     const int left = (side - crop.width) / 2;
+     const int top = (side - crop.height) / 2;
+diff --git a/src/feature/directional_denoising.h b/src/feature/directional_denoising.h
+index dcc72b5..8e1c314 100644
+--- a/src/feature/directional_denoising.h
++++ b/src/feature/directional_denoising.h
+@@ -11,7 +11,11 @@ inline std::vector<unsigned char> denoiseAlongRidges(
+     int width, int height, double residualCutoff)
+ {
+     constexpr int blockSize = 16;
++#ifdef FVC_DIRECTION_COHERENCE
++    constexpr double minimumCoherence = FVC_DIRECTION_COHERENCE;
++#else
+     constexpr double minimumCoherence = 0.30;
++#endif
+     constexpr double sampleDistance = 1.5;
+     auto result = filtered;
+     const auto sample = [&](double x, double y) {
+@@ -54,7 +58,11 @@ inline std::vector<unsigned char> denoiseAlongRidges(
+                 for (int x = std::max(left, 2); x < std::min(right, width - 2); ++x) {
+                     const int index = y * width + x;
+                     const double neighbors = sample(x + dx, y + dy) + sample(x - dx, y - dy);
++#ifdef FVC_WEAK_DIRECTION
++                    result[index] = static_cast<unsigned char>(std::lround(0.7 * filtered[index] + 0.15 * neighbors));
++#else
+                     result[index] = static_cast<unsigned char>(std::lround(0.5 * filtered[index] + 0.25 * neighbors));
++#endif
+                 }
+             }
+         }
+diff --git a/tools/noisy_kisa/id_train.cpp b/tools/noisy_kisa/id_train.cpp
+index 78b8020..4406d8f 100644
+--- a/tools/noisy_kisa/id_train.cpp
++++ b/tools/noisy_kisa/id_train.cpp
+@@ -1,5 +1,6 @@
+ #include "bank.h"
+ #include "training.h"
++#include <bitset>
+ #include <cstring>
+ #include <iomanip>
+ #include <iostream>
+@@ -465,20 +466,37 @@ void tuneCleanFvc2002(const fs::path& model, const fs::path& banks, const fs::pa
+     if (!out) throw std::runtime_error("Cannot save FVC2002 clean tuning results");
+ }
+ 
++Tensor templateBank(const fs::path& file) {
++    auto bytes = deepprint::readFile(file);
++    if (bytes.size() != 80 * 512 * sizeof(float)) throw std::runtime_error("Bad template bank");
++    std::vector<float> data(80 * 512);
++    std::memcpy(data.data(), bytes.data(), bytes.size());
++    return tensor(data, {80,512});
++}
++
+ void trainSensorAdapter(const fs::path& model, const fs::path& banks, const fs::path& output,
+-                        bool continuation = false, int heldFold = -1, int heldTrialSteps = 0) {
++                        bool continuation = false, int heldFold = -1, int heldTrialSteps = 0,
++                        bool compareStrongMining = false, unsigned heldIds = 0,
++                        bool useTemplates = false, bool rotatePositive = false) {
+     THSTorch_set_num_threads(2);
+     const Weights weights(model);
+-    const auto clean = project(banks / "0-clean.f32", weights);
+-    const auto strong = project(banks / "13513-g40.f32", weights);
+-    const auto mixed = project(banks / "13513-mixed.f32", weights);
++    const auto get = [&](const char* name) {
++        return useTemplates ? templateBank(banks/name) : project(banks/name,weights);
++    };
++    const auto clean = get("0-clean.f32");
++    const auto strong = get("13513-g40.f32");
++    const auto mixed = get("13513-mixed.f32");
++    const auto rotated = rotatePositive ? templateBank(banks/"rotation.f32") : clean;
+     const auto reference = vectors(clean);
+     auto trainingImages = allIndices(80);
+-    if (heldFold >= 0) {
++    if (heldFold >= 0 || heldIds != 0) {
+         trainingImages.erase(std::remove_if(trainingImages.begin(), trainingImages.end(),
+-            [heldFold](I i) { return (i / 8) % 2 == heldFold; }), trainingImages.end());
++            [heldFold, heldIds](I i) {
++                return heldIds ? (heldIds & (1u << (i / 8))) != 0 : (i / 8) % 2 == heldFold;
++            }), trainingImages.end());
+     }
+-    std::array<std::vector<I>, 80> positives, negatives;
++    std::array<std::vector<I>, 80> positives, negatives, strongNegatives;
++    const auto strongReference = compareStrongMining ? vectors(strong) : decltype(vectors(strong)){};
+     for (I i : trainingImages) {
+         for (I j : trainingImages) {
+             if (i != j) (i / 8 == j / 8 ? positives : negatives)[i].push_back(j);
+@@ -486,11 +504,23 @@ void trainSensorAdapter(const fs::path& model, const fs::path& banks, const fs::
+         const auto score = [&](I j) { return fingerprint::compareFeatures(reference[i], reference[j]); };
+         std::stable_sort(positives[i].begin(), positives[i].end(), [&](I a, I b) { return score(a) < score(b); });
+         std::stable_sort(negatives[i].begin(), negatives[i].end(), [&](I a, I b) { return score(a) > score(b); });
++        if (compareStrongMining) {
++            strongNegatives[i] = negatives[i];
++            const auto strongScore = [&](I j) {
++                return fingerprint::fuseBranchScores(
++                    fingerprint::compareBranches(strongReference[i], strongReference[j]), .22);
++            };
++            std::stable_sort(strongNegatives[i].begin(), strongNegatives[i].end(),
++                             [&](I a, I b) { return strongScore(a) > strongScore(b); });
++        }
+     }
+     auto arms = continuation
+         ? std::vector<std::string>{"continued", "held-control", "reverse-control"}
+         : std::vector<std::string>{"clean", "mixed"};
+-    if (heldFold >= 0) arms = {"continued"};
++    if (heldFold >= 0 || heldIds != 0) arms = {"continued"};
++    if (compareStrongMining)
++        arms = heldIds ? std::vector<std::string>{"continued", "exposure"}
++                       : std::vector<std::string>{"exposure", "mined"};
+     for (const auto& arm : arms) {
+         Config config;
+         config.arm = "residual-both";
+@@ -500,7 +530,7 @@ void trainSensorAdapter(const fs::path& model, const fs::path& banks, const fs::
+         AdamW optimizer(tail.parameters(), .001);
+         auto anchors = trainingImages;
+         std::shuffle(anchors.begin(), anchors.end(), rng);
+-        const int steps = heldFold >= 0 ? heldTrialSteps : (continuation ? 60 : 20);
++        const int steps = heldFold >= 0 || heldIds != 0 ? heldTrialSteps : (continuation ? 60 : 20);
+         for (int step = 0; step < steps; ++step) {
+             if (step == 20 && continuation && arm != "continued") {
+                 const auto dev = study::development(study::databases[1]);
+@@ -518,7 +548,7 @@ void trainSensorAdapter(const fs::path& model, const fs::path& banks, const fs::
+                 const bool noisy = arm != "clean" && k == 0;
+                 a.push_back(select(noisy ? strong : clean, {i}));
+                 const auto pick = [&](const auto& sorted) {
+-                    if (step < 20 || arm == "continued") return choose(sorted);
++                    if (step < 20 || arm == "continued" || compareStrongMining) return choose(sorted);
+                     std::vector<I> eligible;
+                     for (auto other : sorted) {
+                         if (std::find(anchors.begin(), anchors.end(), other) != anchors.end())
+@@ -527,8 +557,11 @@ void trainSensorAdapter(const fs::path& model, const fs::path& banks, const fs::
+                     }
+                     return choose(eligible);
+                 };
+-                p.push_back(select(noisy ? mixed : clean, {pick(positives[i])}));
+-                n.push_back(select(noisy ? mixed : clean, {pick(negatives[i])}));
++                const auto& positiveBank = noisy ? mixed : (rotatePositive && k == 1 ? rotated : clean);
++                p.push_back(select(positiveBank, {pick(positives[i])}));
++                const auto& negativeOrder = noisy && arm == "mined" ? strongNegatives[i] : negatives[i];
++                const auto& negativeBank = noisy ? (arm == "exposure" || arm == "mined" ? strong : mixed) : clean;
++                n.push_back(select(negativeBank, {pick(negativeOrder)}));
+             }
+             Inputs input{};
+             input.embed = cat({cat(a, 0), cat(p, 0), cat(n, 0)}, 0);
+@@ -637,11 +670,34 @@ void compareTextureWidths(const fs::path& checkpoint, const fs::path& bank, cons
+ int main(int argc, char **argv) {
+     try {
+         const auto directory = study::root / "refinement";
+-        if (argc == 7 && std::string(argv[1]) == "holdout-sensor-adapter") {
++        if (argc == 8 && std::string(argv[1]) == "development-templates") {
++            const unsigned train = std::stoul(argv[5]);
++            const int steps = std::stoi(argv[6]);
++            const auto rotation = std::string(argv[7]);
++            if (!train || (train & ~682u) || (steps != 20 && steps != 60) ||
++                (rotation != "ordinary" && rotation != "rotation"))
++                throw std::runtime_error("Invalid development training partition or recipe");
++            if (std::bitset<10>(train).count() < 2) throw std::runtime_error("Need two training fingers");
++            trainSensorAdapter(argv[2],argv[3],argv[4],true,-1,steps,false,1023u ^ train,true,rotation=="rotation");
++            return 0;
++        }
++        if (argc == 6 && std::string(argv[1]) == "holdout-strong-exposure") {
++            const auto ids = std::string(argv[5]);
++            if (ids.size() != 5 || ids.find_first_not_of("0123456789") != std::string::npos ||
++                std::set<char>(ids.begin(), ids.end()).size() != 5)
++                throw std::runtime_error("Expected five distinct held ID offsets from 0 to 9");
++            unsigned heldIds = 0;
++            for (char id : ids) heldIds |= 1u << (id - '0');
++            trainSensorAdapter(argv[2], argv[3], argv[4], true, -1, 60, true, heldIds);
++            return 0;
++        }
++        if (argc == 7 && (std::string(argv[1]) == "holdout-sensor-adapter" ||
++                          std::string(argv[1]) == "holdout-strong-mining")) {
+             const int fold = std::stoi(argv[5]), steps = std::stoi(argv[6]);
+             if ((fold != 0 && fold != 1) || (steps != 20 && steps != 60))
+                 throw std::runtime_error("Expected held fold 0 or 1 and 20 or 60 training steps");
+-            trainSensorAdapter(argv[2], argv[3], argv[4], true, fold, steps);
++            trainSensorAdapter(argv[2], argv[3], argv[4], true, fold, steps,
++                               std::string(argv[1]) == "holdout-strong-mining");
+             return 0;
+         }
+         if (argc == 5 && std::string(argv[1]) == "texture-width") {

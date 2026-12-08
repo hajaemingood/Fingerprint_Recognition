@@ -1,0 +1,2 @@
+reader,registration,probe,return_code,error,message,template_bytes
+dist,v3,tagged-v4,0,4,Invalid or incompatible fingerprint template,2056

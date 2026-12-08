@@ -19,7 +19,7 @@ std::vector<float> materialize(std::ifstream &checkpoint, const Source &s, std::
     if (s.operation == "copy")
         return load(checkpoint, s.kernel, count);
     if (s.operation != "bias" && s.operation != "kernel")
-        throw std::runtime_error("Unknown tensor operation");
+        throw std::runtime_error("Unknown진 tensor operation");
     auto gamma = load(checkpoint, s.gamma, s.channels);
     auto variance = load(checkpoint, s.variance, s.channels);
     for (std::size_t c = 0; c < s.channels; ++c)

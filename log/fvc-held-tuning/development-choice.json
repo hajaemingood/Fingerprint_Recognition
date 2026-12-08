@@ -1,0 +1,66 @@
+{
+  "preprocessing": {
+    "FVC2000_DB3_B": "current",
+    "FVC2002_DB2_B": "current",
+    "FVC2004_DB1_B": "current"
+  },
+  "fusion": {
+    "FVC2000_DB3_B": {
+      "center": 0.5,
+      "shift": 0.0,
+      "cutoff": -0.3792830640825575
+    },
+    "FVC2002_DB2_B": {
+      "center": 0.35,
+      "shift": 0.15,
+      "cutoff": -0.3088568081762745
+    },
+    "FVC2004_DB1_B": {
+      "center": 0.1,
+      "shift": 0.15,
+      "cutoff": -0.28280609559405046
+    }
+  },
+  "adapter": {
+    "FVC2000_DB3_B": "none",
+    "FVC2002_DB2_B": "rotation-final",
+    "FVC2004_DB1_B": "none"
+  },
+  "cutoffs": {
+    "FVC2000_DB3_B": 835,
+    "FVC2002_DB2_B": 762,
+    "FVC2004_DB1_B": 853
+  },
+  "protocol": {
+    "development_finger_ids": [
+      102,
+      104,
+      106,
+      108,
+      110
+    ],
+    "final_finger_ids": [
+      101,
+      103,
+      105,
+      107,
+      109
+    ],
+    "development_noise_seeds": [
+      13217,
+      13219
+    ],
+    "final_noise_seeds": [
+      10501,
+      10513,
+      10529,
+      10531,
+      10559
+    ],
+    "original_target_pct": 0.5,
+    "noise_target_pct": 1.5,
+    "deployment_sha256": "7a0b0457d3ef7e755306af037a461e3ebf13c3167e3e05f97112cfeb589f19d5",
+    "previous_candidate_sha256": "09f2026e2ce2b251cc41321d8c8dbea9aaeaf132cd79fff34830191f7b781f98"
+  },
+  "operating_point": "uncalibrated current extractor, original even fingers, integer score on 0..1000"
+}

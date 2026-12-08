@@ -3,6 +3,12 @@
 #include "ridge_coherence.h"
 #endif
 #include "median3.h"
+#if FVC_DIST_QUALITY_GATE
+#include "denoising_quality.h"
+#endif
+#if FINGERPRINT_FVC2004_IMPULSE_REPAIR
+#include "impulse_repair.h"
+#endif
 #if FINGERPRINT_DIRECTIONAL_DENOISING
 #include "directional_denoising.h"
 #endif
@@ -38,6 +44,7 @@ namespace fingerprint {
 namespace {
 
 namespace fs = std::filesystem;
+
 constexpr wchar_t kModuleAnchor[] = L"DeepPrint";
 constexpr std::array<int64_t, 4> kInputShape{1, 1, kDeepPrintInputSize, kDeepPrintInputSize};
 
@@ -200,7 +207,11 @@ bool extractFeatures(int iType, const unsigned char* image, Features& features, 
     if (iType == 2) {
         filtered = median3(image, format.width, format.height);
 #if FINGERPRINT_ADAPTIVE_MEDIAN
-        if (medianResidual(image, filtered) >= FINGERPRINT_ADAPTIVE_MEDIAN_CUTOFF) {
+        if (medianResidual(image, filtered) >= FINGERPRINT_ADAPTIVE_MEDIAN_CUTOFF
+#if FVC_DIST_QUALITY_GATE
+            && medianBlockCoherence(filtered, format.width, format.height) >= 0.45
+#endif
+        ) {
 #if FINGERPRINT_DIRECTIONAL_DENOISING
             filtered = denoiseAlongRidges(image, filtered, format.width, format.height,
                                           FINGERPRINT_ADAPTIVE_MEDIAN_CUTOFF);
@@ -219,6 +230,18 @@ bool extractFeatures(int iType, const unsigned char* image, Features& features, 
         whitenBrightBackground(filtered, format.width, format.height);
 #endif
         image = filtered.data();
+    }
+#endif
+#if FINGERPRINT_FVC2004_IMPULSE_REPAIR
+    std::vector<unsigned char> repaired;
+    if (iType == 3) {
+#if FVC_DIST_TIP_GUARD
+        const auto preserve = minutiaNeighborhood(image, format.width, format.height);
+        repaired = repairImpulse(image, format.width, format.height, preserve);
+#else
+        repaired = repairImpulse(image, format.width, format.height);
+#endif
+        image = repaired.data();
     }
 #endif
     auto input = preprocessDeepPrint(image, format, mode);

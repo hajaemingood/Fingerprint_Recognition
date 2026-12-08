@@ -1,0 +1,51 @@
+﻿path,files,bytes,reason
+C:\Users\hajaemin\Desktop\Advanced_OOP\experiments\app-results,2829,9347962,separate workflow or historical evidence outside reviewed deletion groups
+C:\Users\hajaemin\Desktop\Advanced_OOP\experiments\augmentation,5934,999994422,separate workflow or historical evidence outside reviewed deletion groups
+C:\Users\hajaemin\Desktop\Advanced_OOP\experiments\cpp-validation,4,265170254,separate workflow or historical evidence outside reviewed deletion groups
+C:\Users\hajaemin\Desktop\Advanced_OOP\experiments\dependencies,14,1214006652,shared build or dependency directory
+C:\Users\hajaemin\Desktop\Advanced_OOP\experiments\eer-preprocessing-review,14,265226300,separate workflow or historical evidence outside reviewed deletion groups
+C:\Users\hajaemin\Desktop\Advanced_OOP\experiments\evaluation,1387,261047339,separate workflow or historical evidence outside reviewed deletion groups
+C:\Users\hajaemin\Desktop\Advanced_OOP\experiments\evaluator,189,265345031,separate workflow or historical evidence outside reviewed deletion groups
+C:\Users\hajaemin\Desktop\Advanced_OOP\experiments\noisy-kisa\all-fvc-noise-pair-review,12,5068465,separate workflow or historical evidence outside reviewed deletion groups
+C:\Users\hajaemin\Desktop\Advanced_OOP\experiments\noisy-kisa\all-sensor-60,123,292389086,"active evaluator, its inputs/helpers, or comparison records kept at existing paths"
+C:\Users\hajaemin\Desktop\Advanced_OOP\experiments\noisy-kisa\build,132,810542790,shared build or dependency directory
+C:\Users\hajaemin\Desktop\Advanced_OOP\experiments\noisy-kisa\cache,543,90092552,"active evaluator, its inputs/helpers, or comparison records kept at existing paths"
+C:\Users\hajaemin\Desktop\Advanced_OOP\experiments\noisy-kisa\coherence-exposure,193,853395389,separate workflow or historical evidence outside reviewed deletion groups
+C:\Users\hajaemin\Desktop\Advanced_OOP\experiments\noisy-kisa\dll\adapter-holdout-0-60,2,279136136,protected held-finger DLL and runtime
+C:\Users\hajaemin\Desktop\Advanced_OOP\experiments\noisy-kisa\dll\adapter-holdout-1-60,2,279136136,protected held-finger DLL and runtime
+C:\Users\hajaemin\Desktop\Advanced_OOP\experiments\noisy-kisa\dll\baseline,2,4017097,historical comparator executable and original hash receipt
+C:\Users\hajaemin\Desktop\Advanced_OOP\experiments\noisy-kisa\dll\fvc-benchmark-adapters-held-0,2,279267395,protected held-finger DLL and runtime
+C:\Users\hajaemin\Desktop\Advanced_OOP\experiments\noisy-kisa\dll\fvc-benchmark-adapters-held-1,2,279267395,protected held-finger DLL and runtime
+C:\Users\hajaemin\Desktop\Advanced_OOP\experiments\noisy-kisa\exhaustive,756,195939226,separate workflow or historical evidence outside reviewed deletion groups
+C:\Users\hajaemin\Desktop\Advanced_OOP\experiments\noisy-kisa\flx-source,336,36622620,shared build or dependency directory
+C:\Users\hajaemin\Desktop\Advanced_OOP\experiments\noisy-kisa\formatter,18,3546892,separate workflow or historical evidence outside reviewed deletion groups
+C:\Users\hajaemin\Desktop\Advanced_OOP\experiments\noisy-kisa\fvc-eer-goal,21,838000676,"active evaluator, its inputs/helpers, or comparison records kept at existing paths"
+C:\Users\hajaemin\Desktop\Advanced_OOP\experiments\noisy-kisa\fvc-pair-median-control,8,281886422,"paired regression/ablation evaluator, original program paths and results"
+C:\Users\hajaemin\Desktop\Advanced_OOP\experiments\noisy-kisa\fvc-pair-preprocessing-regression,5,5034189,"paired regression/ablation evaluator, original program paths and results"
+C:\Users\hajaemin\Desktop\Advanced_OOP\experiments\noisy-kisa\fvc-pair-preprocessing-trial,38,569308795,"active evaluator, its inputs/helpers, or comparison records kept at existing paths"
+C:\Users\hajaemin\Desktop\Advanced_OOP\experiments\noisy-kisa\fvc2002-adapter-60,42,2209472,"active evaluator, its inputs/helpers, or comparison records kept at existing paths"
+C:\Users\hajaemin\Desktop\Advanced_OOP\experiments\noisy-kisa\fvc2002-clean-tuning,37,5746429,retained subset detailed in training-review.csv
+C:\Users\hajaemin\Desktop\Advanced_OOP\experiments\noisy-kisa\fvc2002-exposure-split-check,32,3461217,"active evaluator, its inputs/helpers, or comparison records kept at existing paths"
+C:\Users\hajaemin\Desktop\Advanced_OOP\experiments\noisy-kisa\fvc2002-held-strong-mining,9,1465908,separate workflow or historical evidence outside reviewed deletion groups
+C:\Users\hajaemin\Desktop\Advanced_OOP\experiments\noisy-kisa\fvc2002-preprocessing-ablation,12,558606277,"paired regression/ablation evaluator, original program paths and results"
+C:\Users\hajaemin\Desktop\Advanced_OOP\experiments\noisy-kisa\fvc2002-sensor-adapter,48,830349117,separate workflow or historical evidence outside reviewed deletion groups
+C:\Users\hajaemin\Desktop\Advanced_OOP\experiments\noisy-kisa\gate-finetune,114,814774554,separate workflow or historical evidence outside reviewed deletion groups
+C:\Users\hajaemin\Desktop\Advanced_OOP\experiments\noisy-kisa\gaussian-mining,33,533326702,separate workflow or historical evidence outside reviewed deletion groups
+C:\Users\hajaemin\Desktop\Advanced_OOP\experiments\noisy-kisa\geometry,856,73806150,separate workflow or historical evidence outside reviewed deletion groups
+C:\Users\hajaemin\Desktop\Advanced_OOP\experiments\noisy-kisa\held-median,197,265984180,separate workflow or historical evidence outside reviewed deletion groups
+C:\Users\hajaemin\Desktop\Advanced_OOP\experiments\noisy-kisa\id-study,261,895115440,separate workflow or historical evidence outside reviewed deletion groups
+C:\Users\hajaemin\Desktop\Advanced_OOP\experiments\noisy-kisa\images,11520,2125165770,"active evaluator, its inputs/helpers, or comparison records kept at existing paths"
+C:\Users\hajaemin\Desktop\Advanced_OOP\experiments\noisy-kisa\legacy,109,9554532,separate workflow or historical evidence outside reviewed deletion groups
+C:\Users\hajaemin\Desktop\Advanced_OOP\experiments\noisy-kisa\lowfar-study,4,591172,separate workflow or historical evidence outside reviewed deletion groups
+C:\Users\hajaemin\Desktop\Advanced_OOP\experiments\noisy-kisa\pdf-reader,185,10546972,separate workflow or historical evidence outside reviewed deletion groups
+C:\Users\hajaemin\Desktop\Advanced_OOP\experiments\noisy-kisa\refinement,52,805199636,separate workflow or historical evidence outside reviewed deletion groups
+C:\Users\hajaemin\Desktop\Advanced_OOP\experiments\noisy-kisa\research,501,364409978,"active evaluator, its inputs/helpers, or comparison records kept at existing paths"
+C:\Users\hajaemin\Desktop\Advanced_OOP\experiments\noisy-kisa\sanity,338,813747311,separate workflow or historical evidence outside reviewed deletion groups
+C:\Users\hajaemin\Desktop\Advanced_OOP\experiments\noisy-kisa\scores,4762,1143526924,"active evaluator, its inputs/helpers, or comparison records kept at existing paths"
+C:\Users\hajaemin\Desktop\Advanced_OOP\experiments\noisy-kisa\sensor-positive,31,1060681432,separate workflow or historical evidence outside reviewed deletion groups
+C:\Users\hajaemin\Desktop\Advanced_OOP\experiments\noisy-kisa\timing,13,10318,separate workflow or historical evidence outside reviewed deletion groups
+C:\Users\hajaemin\Desktop\Advanced_OOP\experiments\noisy-kisa\training,22,265868439,retained subset detailed in training-review.csv
+C:\Users\hajaemin\Desktop\Advanced_OOP\experiments\release-id-b,28,285559825,separate workflow or historical evidence outside reviewed deletion groups
+C:\Users\hajaemin\Desktop\Advanced_OOP\experiments\release-verification-20261127,2,784,separate workflow or historical evidence outside reviewed deletion groups
+C:\Users\hajaemin\Desktop\Advanced_OOP\experiments\report-reference,20,2698204,separate workflow or historical evidence outside reviewed deletion groups
+C:\Users\hajaemin\Desktop\Advanced_OOP\experiments\visualizations,1,1536,separate workflow or historical evidence outside reviewed deletion groups

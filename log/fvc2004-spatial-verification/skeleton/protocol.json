@@ -1,0 +1,96 @@
+{
+  "database": "FVC2004_DB1_B",
+  "development_ids": [
+    102,
+    104,
+    106,
+    108,
+    110
+  ],
+  "validation": "each of 10 two-ID combinations",
+  "deep_baseline": "ordinary residual calibrator fit on complementary 3 IDs, texture 0.22",
+  "local_fit_cells": [
+    [
+      "clean",
+      0
+    ],
+    [
+      "g40",
+      13513
+    ],
+    [
+      "mixed",
+      13513
+    ]
+  ],
+  "evaluation_cells": [
+    [
+      "clean",
+      0
+    ],
+    [
+      "g5",
+      13217
+    ],
+    [
+      "g20",
+      13217
+    ],
+    [
+      "g40",
+      13217
+    ],
+    [
+      "impulse",
+      13217
+    ],
+    [
+      "speckle",
+      13217
+    ],
+    [
+      "mixed",
+      13217
+    ],
+    [
+      "g5",
+      13219
+    ],
+    [
+      "g20",
+      13219
+    ],
+    [
+      "g40",
+      13219
+    ],
+    [
+      "impulse",
+      13219
+    ],
+    [
+      "speckle",
+      13219
+    ],
+    [
+      "mixed",
+      13219
+    ],
+    [
+      "rot-10",
+      0
+    ],
+    [
+      "rot10",
+      0
+    ]
+  ],
+  "strengths": [
+    0,
+    10,
+    25,
+    50
+  ],
+  "gate": "clean and both seed-average noise EER at most baseline, strict overall noise reduction; target false accepts decrease, total false accepts and other-ID false rejects do not rise on clean + both-sided noise at the unchanged baseline operating thresholds",
+  "local_branch": "skeleton"
+}

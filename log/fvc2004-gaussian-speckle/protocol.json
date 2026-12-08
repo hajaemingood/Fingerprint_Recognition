@@ -1,0 +1,15 @@
+{
+  "reference": "b3528a956c9a5bb1e61b9efceabc78c82c5819b427ac1532e7fa3434ca69891c",
+  "prior_gate_dll": "899773bcb17ffa9b04f8cf388ff707d0aa1882cb9fd236e3e4dd5885c6a027c8",
+  "development": [102,104,106,108,110],
+  "train_seed":13513,
+  "dev_seeds":[13217,13219],
+  "held_ids":[101,103,105,107,109],
+  "held_seeds":[10501,10513,10529,10531,10559],
+  "data": "Prior pair lists, original 240 frames and repository manifest transformations. All ten 3-train/2-validation inner folds; cutoff and baseline rank-4 restoration coefficients reused unchanged. Final IDs and seeds only after freezing.",
+  "features": "Central half of raw frame, nonoverlapping 2x2 blocks. q is the prior lower median saturated absolute diagonal detail. For blocks with rounded average brightness 32..223, find lower brightness quartiles at ranks floor((n-1)/4) and floor(3*(n-1)/4). Pool blocks at/below low and at/above high. Require quartile gap >=24 and >=128 blocks per group. L,H are lower medians of saturated absolute detail in the two groups. D=round-half-up(100*(H-L)/(H+L+1)) as floor(x+0.5). Larger D suggests signal-dependent noise. An invalid D abstains for candidate B.",
+  "arms": "One previously tested strength gate as comparator, and two new candidates. Both new candidates first require the prior training-fold strength threshold. A additionally requires q>=Q, B additionally requires valid D<=U. Learn only Q or U on the same train-side 13513 strong Gaussian and speckle captures among those eligible for the first gate. Minimize equally weighted missed-Gaussian and accepted-speckle rates. Include unusable D as abstentions. Among ties choose the higher Q or lower U. Integer searches Q=0..256, U=-101..100. If a class is absent, abstain. Same per-capture rule on either side of a same-sensor-3 pair.",
+  "metrics": "Fixed dist clean cutoff on complementary three IDs; accept ties. Same discrete EER and pooled folds as before. Six bilateral noise conditions, equal-weight seeds then conditions then DBs. Record conditional classifier errors and restoration activations separately. Rotations and one-sided g40 are secondary. No condition/ID/path/seed enters product inference.",
+  "promotion": "Dist comparison: clean and each seed six-condition macro no worse, clean or noise strictly lower, total fixed-point FA and FR individually no greater. For this Gaussian-vs-speckle experiment additionally require strictly lower mean bilateral g40 EER and no increase in mean bilateral speckle EER or total speckle FR. If multiple pass, choose noise mean, clean EER, FA, FR then A before B. Freeze one. No retries or re-selection from final outcomes.",
+  "final": "Same all-even restoration weights as the last frozen gate, refit only the selector on even IDs. Native developmental parity and unaffected sensor checks; frozen direct package scoring of held 93 cells/72540 pairs, whole-ten separately, ID-excluded calibration separately. If neither passes report the deployed historical held result. dist stays protected."
+}

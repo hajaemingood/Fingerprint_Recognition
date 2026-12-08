@@ -1,0 +1,9 @@
+source,db,split,coefficients,arm,clean,noise,fa,fr
+archived deployment; no final candidate scored,FVC2000_DB3_B,held-5,package,dist,0.078125,1.0327380952380953,36,85
+archived deployment; no final candidate scored,FVC2002_DB2_B,held-5,package,dist,0.15625,2.0357142857142856,713,56
+archived deployment; no final candidate scored,FVC2004_DB1_B,held-5,package,dist,2.0870535714285716,3.6506696428571432,155,565
+archived deployment; no final candidate scored,macro,held-5,package,dist,0.7738095238095238,2.2397073412698414,904,706
+archived deployment; no final candidate scored,FVC2000_DB3_B,all-10,package,dist,0.8258928571428572,1.312334656084656,982,148
+archived deployment; no final candidate scored,FVC2002_DB2_B,all-10,package,dist,0.6870039682539683,3.07051917989418,4207,175
+archived deployment; no final candidate scored,FVC2004_DB1_B,all-10,package,dist,1.5823412698412698,2.795552248677249,699,966
+archived deployment; no final candidate scored,macro,all-10,package,dist,1.0317460317460316,2.392802028218695,5888,1289

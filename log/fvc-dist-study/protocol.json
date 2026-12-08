@@ -1,0 +1,42 @@
+{
+  "reference_sha256": "7a0b0457d3ef7e755306af037a461e3ebf13c3167e3e05f97112cfeb589f19d5",
+  "developer_ids": [
+    102,
+    104,
+    106,
+    108,
+    110
+  ],
+  "dev_seeds": [
+    13217,
+    13219
+  ],
+  "train_noise_seed": 13513,
+  "held_ids": [
+    101,
+    103,
+    105,
+    107,
+    109
+  ],
+  "held_seeds": [
+    10501,
+    10513,
+    10529,
+    10531,
+    10559
+  ],
+  "primary": "clean plus both-sided g5,g20,g40,impulse,speckle,mixed. Macro seed then noise then DB. Keep original capture list, i<j. Development pool the 10 leave-two-ID-out folds (genuine repeated four times, impostor once); per-fold dist clean threshold is fit on complementary 3 IDs. No new sensor calibration fitted for pixel processing. Historic dist coefficients use all 10 IDs.",
+  "check": "All-10 direct off-build/dist comparisons on clean and g40/10501 in all DBs. Neither result used to select a rule.",
+  "arms": {
+    "direction": "FVC2002 existing whole-image median residual gate >=21.09145 then unchanged local directional filter. Other sensors dist.",
+    "quality": "direction with an additional capture gate: mean local tensor coherence of the once-median-filtered image on 16x16 blocks of grayscale range >=32 must be >=0.45. Fixed before evaluation. Same strengthening and local support as direction.",
+    "triangle": "Existing skeleton rigid winners, bidirectional. Match triangles with all sides >=8 and longest/shortest <=4, identical chirality, relative side ratios within 15% after perimeter normalization, all interior angle changes <=12 degrees. Feature is proportion consistent; average directions, require usable triples both ways. Fit linear ridge regression genuine/impostor, class/cell balanced, weights standardized on training 3 IDs clean/g40/mixed (13513). Scores using count+spread versus count+spread+triangle. Require higher mean held-fold AUC on clean near operating threshold (±35 milli) when both classes present and on 12 noise cells; otherwise only report distributions. On separation pass, test bounded ±5 milliscore using difference of two predictions centered in training, no held labels. No geometry if unavailable.",
+    "repair": "FVC2004 existing isolated extreme-pixel operator only. Inspect actual changed-pixel density/near-tip fraction on newly accepted vs still-rejected impostors at dist development thresholds before evaluating guarded repair.",
+    "protected_repair": "Keep original pixel inside 4 normalized (128-grid) pixels of a detected skeleton ridge ending or bifurcation, otherwise identical replacement. Predetermined radius, no tuning on held data. Always report whether association supported.",
+    "FVC2000": "dist; regression compare original and 12 noise cells and 104-106"
+  },
+  "diagnostic": "original 5 development IDs use original dist EER thresholds 743 and 855 only to reproduce the reported diagnostic; other metrics use fold thresholds. Extra orientation clean_noisy/noisy_clean g40, clean_noisy rotations -15,-10,-5,0,5,10,15.",
+  "promotion": "per DB clean <=dist AND both dev seed noise means <=dist AND strict clean or overall noise improvement AND total primary FA and FR each <=dist. Survivors by lower noise then clean then FA+FR, simplest on ties; retest chosen union with native KISA. Preserve survivor source/config/coeff/threshold/hash before test. Tested DB-level isolated preprocessing also compared on clean/noise unaffected sensors.",
+  "final": "one frozen package; direct extraction and KISA scores all 10 IDs on 3*(1+6*5) cells, explicitly score and archive held-only too. Same templates with existing held-reference comparator (adapter excludes 5 odd IDs) and matched dist extractor for fair held comparison. No selection from final. If no survivor, report dist baseline and nearest failure."
+}

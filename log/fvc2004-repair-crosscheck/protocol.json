@@ -1,0 +1,11 @@
+{
+  "purpose": "Development diagnostic, one fixed rule with no fitted parameters. Does independent one-sided repair support the gains that reverse a genuine rejection more often than gains that create an impostor acceptance?",
+  "db": "FVC2004_DB1_B",
+  "deployment": "b3528a956c9a5bb1e61b9efceabc78c82c5819b427ac1532e7fa3434ca69891c",
+  "repair": "09f2026e2ce2b251cc41321d8c8dbea9aaeaf132cd79fff34830191f7b781f98",
+  "ids": [102,104,106,108,110],
+  "seeds": [13217,13219],
+  "scores": "Using the same calibrated comparator, obtain S00 raw/raw, S10 repaired/raw, S01 raw/repaired, S11 repaired/repaired. Raw here means the deployed extractor's template from that condition, including any evaluation noise.",
+  "rule": "If S11 <= S00 use S11. If S11 > S00 use S11 only when both S10 and S01 strictly exceed S00. Otherwise use S00. Ties do not support an uplift. Same rule on every pair.",
+  "comparison": "Original and bilateral six noises. Ten folds holding out two even fingers, frozen operating cutoff from the other three original fingers. Pool ten folds per cell; positive pairs occur in four folds. Match archived raw and repair controls exactly. Report new/recovered FA and FR at the fixed operating cutoffs, and counts of supported individual full-repair flips. Descriptive development check only; no threshold search, held inspection or deployment."
+}

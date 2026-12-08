@@ -1,0 +1,12 @@
+-- Configuring done (1.3s)
+-- Generating done (0.3s)
+-- Build files have been written to: C:/Users/hajaemin/Desktop/Advanced_OOP/build/fvc-dist-study/dll-build
+[ 11%] Building CXX object CMakeFiles/IndustryAlgorithm.dir/src/api/kisa_api.cpp.obj
+[ 22%] Building CXX object CMakeFiles/IndustryAlgorithm.dir/src/feature/deepprint_extractor.cpp.obj
+[ 33%] Building CXX object CMakeFiles/IndustryAlgorithm.dir/src/feature/deepprint_alignment.cpp.obj
+[ 44%] Building CXX object CMakeFiles/IndustryAlgorithm.dir/src/feature/deepprint_preprocessing.cpp.obj
+[ 55%] Building CXX object CMakeFiles/IndustryAlgorithm.dir/src/matching/fingerprint_matcher.cpp.obj
+[ 66%] Building CXX object CMakeFiles/IndustryAlgorithm.dir/src/feature/template_manager.cpp.obj
+[ 77%] Building RC object CMakeFiles/IndustryAlgorithm.dir/deepprint_model.rc.obj
+[ 88%] Linking CXX shared library IndustryAlgorithm.dll
+[100%] Built target IndustryAlgorithm

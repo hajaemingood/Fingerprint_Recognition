@@ -1,0 +1,5 @@
+db,mode,seed,arm,comparisons,median_us,p95_us,method
+FVC2004_DB1_B,clean,0,final,4680,16.9,17.6,single-threaded wall time per KISA_Compare including identical ctypes wrapper; one warmup and six timed passes
+FVC2004_DB1_B,clean,0,dist,4680,16.7,19.9,single-threaded wall time per KISA_Compare including identical ctypes wrapper; one warmup and six timed passes
+FVC2004_DB1_B,g40,10501,final,4680,48.4,63.0,single-threaded wall time per KISA_Compare including identical ctypes wrapper; one warmup and six timed passes
+FVC2004_DB1_B,g40,10501,dist,4680,18.2,24.0,single-threaded wall time per KISA_Compare including identical ctypes wrapper; one warmup and six timed passes

@@ -1,0 +1,734 @@
+control,fold,mode,seed,direction,pairs,differences
+"previous frozen DLL, full-even fit",all-even,clean,0,both,780,0
+"previous frozen DLL, full-even fit",all-even,g5,13217,both,780,0
+"previous frozen DLL, full-even fit",all-even,g20,13217,both,780,0
+"previous frozen DLL, full-even fit",all-even,g40,13217,both,780,0
+"previous frozen DLL, full-even fit",all-even,impulse,13217,both,780,0
+"previous frozen DLL, full-even fit",all-even,speckle,13217,both,780,0
+"previous frozen DLL, full-even fit",all-even,mixed,13217,both,780,0
+"previous frozen DLL, full-even fit",all-even,g5,13219,both,780,0
+"previous frozen DLL, full-even fit",all-even,g20,13219,both,780,0
+"previous frozen DLL, full-even fit",all-even,g40,13219,both,780,0
+"previous frozen DLL, full-even fit",all-even,impulse,13219,both,780,0
+"previous frozen DLL, full-even fit",all-even,speckle,13219,both,780,0
+"previous frozen DLL, full-even fit",all-even,mixed,13219,both,780,0
+A zero,102-104,clean,0,both,120,0
+A zero,102-104,g5,13217,both,120,0
+A zero,102-104,g20,13217,both,120,0
+A zero,102-104,g40,13217,both,120,0
+A zero,102-104,impulse,13217,both,120,0
+A zero,102-104,speckle,13217,both,120,0
+A zero,102-104,mixed,13217,both,120,0
+A zero,102-104,g5,13219,both,120,0
+A zero,102-104,g20,13219,both,120,0
+A zero,102-104,g40,13219,both,120,0
+A zero,102-104,impulse,13219,both,120,0
+A zero,102-104,speckle,13219,both,120,0
+A zero,102-104,mixed,13219,both,120,0
+A zero,102-104,g40,13217,enroll,120,0
+A zero,102-104,g40,13217,probe,120,0
+A zero,102-104,g40,13219,enroll,120,0
+A zero,102-104,g40,13219,probe,120,0
+A zero,102-104,rot-15,0,probe,120,0
+A zero,102-104,rot-10,0,probe,120,0
+A zero,102-104,rot-5,0,probe,120,0
+A zero,102-104,rot0,0,probe,120,0
+A zero,102-104,rot5,0,probe,120,0
+A zero,102-104,rot10,0,probe,120,0
+A zero,102-104,rot15,0,probe,120,0
+A 100% prior fold,102-104,clean,0,both,120,0
+A 100% prior fold,102-104,g5,13217,both,120,0
+A 100% prior fold,102-104,g20,13217,both,120,0
+A 100% prior fold,102-104,g40,13217,both,120,0
+A 100% prior fold,102-104,impulse,13217,both,120,0
+A 100% prior fold,102-104,speckle,13217,both,120,0
+A 100% prior fold,102-104,mixed,13217,both,120,0
+A 100% prior fold,102-104,g5,13219,both,120,0
+A 100% prior fold,102-104,g20,13219,both,120,0
+A 100% prior fold,102-104,g40,13219,both,120,0
+A 100% prior fold,102-104,impulse,13219,both,120,0
+A 100% prior fold,102-104,speckle,13219,both,120,0
+A 100% prior fold,102-104,mixed,13219,both,120,0
+A 100% prior fold,102-104,g40,13217,enroll,120,0
+A 100% prior fold,102-104,g40,13217,probe,120,0
+A 100% prior fold,102-104,g40,13219,enroll,120,0
+A 100% prior fold,102-104,g40,13219,probe,120,0
+A 100% prior fold,102-104,rot-15,0,probe,120,0
+A 100% prior fold,102-104,rot-10,0,probe,120,0
+A 100% prior fold,102-104,rot-5,0,probe,120,0
+A 100% prior fold,102-104,rot0,0,probe,120,0
+A 100% prior fold,102-104,rot5,0,probe,120,0
+A 100% prior fold,102-104,rot10,0,probe,120,0
+A 100% prior fold,102-104,rot15,0,probe,120,0
+B zero,102-104,clean,0,both,120,0
+B zero,102-104,g5,13217,both,120,0
+B zero,102-104,g20,13217,both,120,0
+B zero,102-104,g40,13217,both,120,0
+B zero,102-104,impulse,13217,both,120,0
+B zero,102-104,speckle,13217,both,120,0
+B zero,102-104,mixed,13217,both,120,0
+B zero,102-104,g5,13219,both,120,0
+B zero,102-104,g20,13219,both,120,0
+B zero,102-104,g40,13219,both,120,0
+B zero,102-104,impulse,13219,both,120,0
+B zero,102-104,speckle,13219,both,120,0
+B zero,102-104,mixed,13219,both,120,0
+B zero,102-104,g40,13217,enroll,120,0
+B zero,102-104,g40,13217,probe,120,0
+B zero,102-104,g40,13219,enroll,120,0
+B zero,102-104,g40,13219,probe,120,0
+B zero,102-104,rot-15,0,probe,120,0
+B zero,102-104,rot-10,0,probe,120,0
+B zero,102-104,rot-5,0,probe,120,0
+B zero,102-104,rot0,0,probe,120,0
+B zero,102-104,rot5,0,probe,120,0
+B zero,102-104,rot10,0,probe,120,0
+B zero,102-104,rot15,0,probe,120,0
+A zero,102-106,clean,0,both,120,0
+A zero,102-106,g5,13217,both,120,0
+A zero,102-106,g20,13217,both,120,0
+A zero,102-106,g40,13217,both,120,0
+A zero,102-106,impulse,13217,both,120,0
+A zero,102-106,speckle,13217,both,120,0
+A zero,102-106,mixed,13217,both,120,0
+A zero,102-106,g5,13219,both,120,0
+A zero,102-106,g20,13219,both,120,0
+A zero,102-106,g40,13219,both,120,0
+A zero,102-106,impulse,13219,both,120,0
+A zero,102-106,speckle,13219,both,120,0
+A zero,102-106,mixed,13219,both,120,0
+A zero,102-106,g40,13217,enroll,120,0
+A zero,102-106,g40,13217,probe,120,0
+A zero,102-106,g40,13219,enroll,120,0
+A zero,102-106,g40,13219,probe,120,0
+A zero,102-106,rot-15,0,probe,120,0
+A zero,102-106,rot-10,0,probe,120,0
+A zero,102-106,rot-5,0,probe,120,0
+A zero,102-106,rot0,0,probe,120,0
+A zero,102-106,rot5,0,probe,120,0
+A zero,102-106,rot10,0,probe,120,0
+A zero,102-106,rot15,0,probe,120,0
+A 100% prior fold,102-106,clean,0,both,120,0
+A 100% prior fold,102-106,g5,13217,both,120,0
+A 100% prior fold,102-106,g20,13217,both,120,0
+A 100% prior fold,102-106,g40,13217,both,120,0
+A 100% prior fold,102-106,impulse,13217,both,120,0
+A 100% prior fold,102-106,speckle,13217,both,120,0
+A 100% prior fold,102-106,mixed,13217,both,120,0
+A 100% prior fold,102-106,g5,13219,both,120,0
+A 100% prior fold,102-106,g20,13219,both,120,0
+A 100% prior fold,102-106,g40,13219,both,120,0
+A 100% prior fold,102-106,impulse,13219,both,120,0
+A 100% prior fold,102-106,speckle,13219,both,120,0
+A 100% prior fold,102-106,mixed,13219,both,120,0
+A 100% prior fold,102-106,g40,13217,enroll,120,0
+A 100% prior fold,102-106,g40,13217,probe,120,0
+A 100% prior fold,102-106,g40,13219,enroll,120,0
+A 100% prior fold,102-106,g40,13219,probe,120,0
+A 100% prior fold,102-106,rot-15,0,probe,120,0
+A 100% prior fold,102-106,rot-10,0,probe,120,0
+A 100% prior fold,102-106,rot-5,0,probe,120,0
+A 100% prior fold,102-106,rot0,0,probe,120,0
+A 100% prior fold,102-106,rot5,0,probe,120,0
+A 100% prior fold,102-106,rot10,0,probe,120,0
+A 100% prior fold,102-106,rot15,0,probe,120,0
+B zero,102-106,clean,0,both,120,0
+B zero,102-106,g5,13217,both,120,0
+B zero,102-106,g20,13217,both,120,0
+B zero,102-106,g40,13217,both,120,0
+B zero,102-106,impulse,13217,both,120,0
+B zero,102-106,speckle,13217,both,120,0
+B zero,102-106,mixed,13217,both,120,0
+B zero,102-106,g5,13219,both,120,0
+B zero,102-106,g20,13219,both,120,0
+B zero,102-106,g40,13219,both,120,0
+B zero,102-106,impulse,13219,both,120,0
+B zero,102-106,speckle,13219,both,120,0
+B zero,102-106,mixed,13219,both,120,0
+B zero,102-106,g40,13217,enroll,120,0
+B zero,102-106,g40,13217,probe,120,0
+B zero,102-106,g40,13219,enroll,120,0
+B zero,102-106,g40,13219,probe,120,0
+B zero,102-106,rot-15,0,probe,120,0
+B zero,102-106,rot-10,0,probe,120,0
+B zero,102-106,rot-5,0,probe,120,0
+B zero,102-106,rot0,0,probe,120,0
+B zero,102-106,rot5,0,probe,120,0
+B zero,102-106,rot10,0,probe,120,0
+B zero,102-106,rot15,0,probe,120,0
+A zero,102-108,clean,0,both,120,0
+A zero,102-108,g5,13217,both,120,0
+A zero,102-108,g20,13217,both,120,0
+A zero,102-108,g40,13217,both,120,0
+A zero,102-108,impulse,13217,both,120,0
+A zero,102-108,speckle,13217,both,120,0
+A zero,102-108,mixed,13217,both,120,0
+A zero,102-108,g5,13219,both,120,0
+A zero,102-108,g20,13219,both,120,0
+A zero,102-108,g40,13219,both,120,0
+A zero,102-108,impulse,13219,both,120,0
+A zero,102-108,speckle,13219,both,120,0
+A zero,102-108,mixed,13219,both,120,0
+A zero,102-108,g40,13217,enroll,120,0
+A zero,102-108,g40,13217,probe,120,0
+A zero,102-108,g40,13219,enroll,120,0
+A zero,102-108,g40,13219,probe,120,0
+A zero,102-108,rot-15,0,probe,120,0
+A zero,102-108,rot-10,0,probe,120,0
+A zero,102-108,rot-5,0,probe,120,0
+A zero,102-108,rot0,0,probe,120,0
+A zero,102-108,rot5,0,probe,120,0
+A zero,102-108,rot10,0,probe,120,0
+A zero,102-108,rot15,0,probe,120,0
+A 100% prior fold,102-108,clean,0,both,120,0
+A 100% prior fold,102-108,g5,13217,both,120,0
+A 100% prior fold,102-108,g20,13217,both,120,0
+A 100% prior fold,102-108,g40,13217,both,120,0
+A 100% prior fold,102-108,impulse,13217,both,120,0
+A 100% prior fold,102-108,speckle,13217,both,120,0
+A 100% prior fold,102-108,mixed,13217,both,120,0
+A 100% prior fold,102-108,g5,13219,both,120,0
+A 100% prior fold,102-108,g20,13219,both,120,0
+A 100% prior fold,102-108,g40,13219,both,120,0
+A 100% prior fold,102-108,impulse,13219,both,120,0
+A 100% prior fold,102-108,speckle,13219,both,120,0
+A 100% prior fold,102-108,mixed,13219,both,120,0
+A 100% prior fold,102-108,g40,13217,enroll,120,0
+A 100% prior fold,102-108,g40,13217,probe,120,0
+A 100% prior fold,102-108,g40,13219,enroll,120,0
+A 100% prior fold,102-108,g40,13219,probe,120,0
+A 100% prior fold,102-108,rot-15,0,probe,120,0
+A 100% prior fold,102-108,rot-10,0,probe,120,0
+A 100% prior fold,102-108,rot-5,0,probe,120,0
+A 100% prior fold,102-108,rot0,0,probe,120,0
+A 100% prior fold,102-108,rot5,0,probe,120,0
+A 100% prior fold,102-108,rot10,0,probe,120,0
+A 100% prior fold,102-108,rot15,0,probe,120,0
+B zero,102-108,clean,0,both,120,0
+B zero,102-108,g5,13217,both,120,0
+B zero,102-108,g20,13217,both,120,0
+B zero,102-108,g40,13217,both,120,0
+B zero,102-108,impulse,13217,both,120,0
+B zero,102-108,speckle,13217,both,120,0
+B zero,102-108,mixed,13217,both,120,0
+B zero,102-108,g5,13219,both,120,0
+B zero,102-108,g20,13219,both,120,0
+B zero,102-108,g40,13219,both,120,0
+B zero,102-108,impulse,13219,both,120,0
+B zero,102-108,speckle,13219,both,120,0
+B zero,102-108,mixed,13219,both,120,0
+B zero,102-108,g40,13217,enroll,120,0
+B zero,102-108,g40,13217,probe,120,0
+B zero,102-108,g40,13219,enroll,120,0
+B zero,102-108,g40,13219,probe,120,0
+B zero,102-108,rot-15,0,probe,120,0
+B zero,102-108,rot-10,0,probe,120,0
+B zero,102-108,rot-5,0,probe,120,0
+B zero,102-108,rot0,0,probe,120,0
+B zero,102-108,rot5,0,probe,120,0
+B zero,102-108,rot10,0,probe,120,0
+B zero,102-108,rot15,0,probe,120,0
+A zero,102-110,clean,0,both,120,0
+A zero,102-110,g5,13217,both,120,0
+A zero,102-110,g20,13217,both,120,0
+A zero,102-110,g40,13217,both,120,0
+A zero,102-110,impulse,13217,both,120,0
+A zero,102-110,speckle,13217,both,120,0
+A zero,102-110,mixed,13217,both,120,0
+A zero,102-110,g5,13219,both,120,0
+A zero,102-110,g20,13219,both,120,0
+A zero,102-110,g40,13219,both,120,0
+A zero,102-110,impulse,13219,both,120,0
+A zero,102-110,speckle,13219,both,120,0
+A zero,102-110,mixed,13219,both,120,0
+A zero,102-110,g40,13217,enroll,120,0
+A zero,102-110,g40,13217,probe,120,0
+A zero,102-110,g40,13219,enroll,120,0
+A zero,102-110,g40,13219,probe,120,0
+A zero,102-110,rot-15,0,probe,120,0
+A zero,102-110,rot-10,0,probe,120,0
+A zero,102-110,rot-5,0,probe,120,0
+A zero,102-110,rot0,0,probe,120,0
+A zero,102-110,rot5,0,probe,120,0
+A zero,102-110,rot10,0,probe,120,0
+A zero,102-110,rot15,0,probe,120,0
+A 100% prior fold,102-110,clean,0,both,120,0
+A 100% prior fold,102-110,g5,13217,both,120,0
+A 100% prior fold,102-110,g20,13217,both,120,0
+A 100% prior fold,102-110,g40,13217,both,120,0
+A 100% prior fold,102-110,impulse,13217,both,120,0
+A 100% prior fold,102-110,speckle,13217,both,120,0
+A 100% prior fold,102-110,mixed,13217,both,120,0
+A 100% prior fold,102-110,g5,13219,both,120,0
+A 100% prior fold,102-110,g20,13219,both,120,0
+A 100% prior fold,102-110,g40,13219,both,120,0
+A 100% prior fold,102-110,impulse,13219,both,120,0
+A 100% prior fold,102-110,speckle,13219,both,120,0
+A 100% prior fold,102-110,mixed,13219,both,120,0
+A 100% prior fold,102-110,g40,13217,enroll,120,0
+A 100% prior fold,102-110,g40,13217,probe,120,0
+A 100% prior fold,102-110,g40,13219,enroll,120,0
+A 100% prior fold,102-110,g40,13219,probe,120,0
+A 100% prior fold,102-110,rot-15,0,probe,120,0
+A 100% prior fold,102-110,rot-10,0,probe,120,0
+A 100% prior fold,102-110,rot-5,0,probe,120,0
+A 100% prior fold,102-110,rot0,0,probe,120,0
+A 100% prior fold,102-110,rot5,0,probe,120,0
+A 100% prior fold,102-110,rot10,0,probe,120,0
+A 100% prior fold,102-110,rot15,0,probe,120,0
+B zero,102-110,clean,0,both,120,0
+B zero,102-110,g5,13217,both,120,0
+B zero,102-110,g20,13217,both,120,0
+B zero,102-110,g40,13217,both,120,0
+B zero,102-110,impulse,13217,both,120,0
+B zero,102-110,speckle,13217,both,120,0
+B zero,102-110,mixed,13217,both,120,0
+B zero,102-110,g5,13219,both,120,0
+B zero,102-110,g20,13219,both,120,0
+B zero,102-110,g40,13219,both,120,0
+B zero,102-110,impulse,13219,both,120,0
+B zero,102-110,speckle,13219,both,120,0
+B zero,102-110,mixed,13219,both,120,0
+B zero,102-110,g40,13217,enroll,120,0
+B zero,102-110,g40,13217,probe,120,0
+B zero,102-110,g40,13219,enroll,120,0
+B zero,102-110,g40,13219,probe,120,0
+B zero,102-110,rot-15,0,probe,120,0
+B zero,102-110,rot-10,0,probe,120,0
+B zero,102-110,rot-5,0,probe,120,0
+B zero,102-110,rot0,0,probe,120,0
+B zero,102-110,rot5,0,probe,120,0
+B zero,102-110,rot10,0,probe,120,0
+B zero,102-110,rot15,0,probe,120,0
+A zero,104-106,clean,0,both,120,0
+A zero,104-106,g5,13217,both,120,0
+A zero,104-106,g20,13217,both,120,0
+A zero,104-106,g40,13217,both,120,0
+A zero,104-106,impulse,13217,both,120,0
+A zero,104-106,speckle,13217,both,120,0
+A zero,104-106,mixed,13217,both,120,0
+A zero,104-106,g5,13219,both,120,0
+A zero,104-106,g20,13219,both,120,0
+A zero,104-106,g40,13219,both,120,0
+A zero,104-106,impulse,13219,both,120,0
+A zero,104-106,speckle,13219,both,120,0
+A zero,104-106,mixed,13219,both,120,0
+A zero,104-106,g40,13217,enroll,120,0
+A zero,104-106,g40,13217,probe,120,0
+A zero,104-106,g40,13219,enroll,120,0
+A zero,104-106,g40,13219,probe,120,0
+A zero,104-106,rot-15,0,probe,120,0
+A zero,104-106,rot-10,0,probe,120,0
+A zero,104-106,rot-5,0,probe,120,0
+A zero,104-106,rot0,0,probe,120,0
+A zero,104-106,rot5,0,probe,120,0
+A zero,104-106,rot10,0,probe,120,0
+A zero,104-106,rot15,0,probe,120,0
+A 100% prior fold,104-106,clean,0,both,120,0
+A 100% prior fold,104-106,g5,13217,both,120,0
+A 100% prior fold,104-106,g20,13217,both,120,0
+A 100% prior fold,104-106,g40,13217,both,120,0
+A 100% prior fold,104-106,impulse,13217,both,120,0
+A 100% prior fold,104-106,speckle,13217,both,120,0
+A 100% prior fold,104-106,mixed,13217,both,120,0
+A 100% prior fold,104-106,g5,13219,both,120,0
+A 100% prior fold,104-106,g20,13219,both,120,0
+A 100% prior fold,104-106,g40,13219,both,120,0
+A 100% prior fold,104-106,impulse,13219,both,120,0
+A 100% prior fold,104-106,speckle,13219,both,120,0
+A 100% prior fold,104-106,mixed,13219,both,120,0
+A 100% prior fold,104-106,g40,13217,enroll,120,0
+A 100% prior fold,104-106,g40,13217,probe,120,0
+A 100% prior fold,104-106,g40,13219,enroll,120,0
+A 100% prior fold,104-106,g40,13219,probe,120,0
+A 100% prior fold,104-106,rot-15,0,probe,120,0
+A 100% prior fold,104-106,rot-10,0,probe,120,0
+A 100% prior fold,104-106,rot-5,0,probe,120,0
+A 100% prior fold,104-106,rot0,0,probe,120,0
+A 100% prior fold,104-106,rot5,0,probe,120,0
+A 100% prior fold,104-106,rot10,0,probe,120,0
+A 100% prior fold,104-106,rot15,0,probe,120,0
+B zero,104-106,clean,0,both,120,0
+B zero,104-106,g5,13217,both,120,0
+B zero,104-106,g20,13217,both,120,0
+B zero,104-106,g40,13217,both,120,0
+B zero,104-106,impulse,13217,both,120,0
+B zero,104-106,speckle,13217,both,120,0
+B zero,104-106,mixed,13217,both,120,0
+B zero,104-106,g5,13219,both,120,0
+B zero,104-106,g20,13219,both,120,0
+B zero,104-106,g40,13219,both,120,0
+B zero,104-106,impulse,13219,both,120,0
+B zero,104-106,speckle,13219,both,120,0
+B zero,104-106,mixed,13219,both,120,0
+B zero,104-106,g40,13217,enroll,120,0
+B zero,104-106,g40,13217,probe,120,0
+B zero,104-106,g40,13219,enroll,120,0
+B zero,104-106,g40,13219,probe,120,0
+B zero,104-106,rot-15,0,probe,120,0
+B zero,104-106,rot-10,0,probe,120,0
+B zero,104-106,rot-5,0,probe,120,0
+B zero,104-106,rot0,0,probe,120,0
+B zero,104-106,rot5,0,probe,120,0
+B zero,104-106,rot10,0,probe,120,0
+B zero,104-106,rot15,0,probe,120,0
+A zero,104-108,clean,0,both,120,0
+A zero,104-108,g5,13217,both,120,0
+A zero,104-108,g20,13217,both,120,0
+A zero,104-108,g40,13217,both,120,0
+A zero,104-108,impulse,13217,both,120,0
+A zero,104-108,speckle,13217,both,120,0
+A zero,104-108,mixed,13217,both,120,0
+A zero,104-108,g5,13219,both,120,0
+A zero,104-108,g20,13219,both,120,0
+A zero,104-108,g40,13219,both,120,0
+A zero,104-108,impulse,13219,both,120,0
+A zero,104-108,speckle,13219,both,120,0
+A zero,104-108,mixed,13219,both,120,0
+A zero,104-108,g40,13217,enroll,120,0
+A zero,104-108,g40,13217,probe,120,0
+A zero,104-108,g40,13219,enroll,120,0
+A zero,104-108,g40,13219,probe,120,0
+A zero,104-108,rot-15,0,probe,120,0
+A zero,104-108,rot-10,0,probe,120,0
+A zero,104-108,rot-5,0,probe,120,0
+A zero,104-108,rot0,0,probe,120,0
+A zero,104-108,rot5,0,probe,120,0
+A zero,104-108,rot10,0,probe,120,0
+A zero,104-108,rot15,0,probe,120,0
+A 100% prior fold,104-108,clean,0,both,120,0
+A 100% prior fold,104-108,g5,13217,both,120,0
+A 100% prior fold,104-108,g20,13217,both,120,0
+A 100% prior fold,104-108,g40,13217,both,120,0
+A 100% prior fold,104-108,impulse,13217,both,120,0
+A 100% prior fold,104-108,speckle,13217,both,120,0
+A 100% prior fold,104-108,mixed,13217,both,120,0
+A 100% prior fold,104-108,g5,13219,both,120,0
+A 100% prior fold,104-108,g20,13219,both,120,0
+A 100% prior fold,104-108,g40,13219,both,120,0
+A 100% prior fold,104-108,impulse,13219,both,120,0
+A 100% prior fold,104-108,speckle,13219,both,120,0
+A 100% prior fold,104-108,mixed,13219,both,120,0
+A 100% prior fold,104-108,g40,13217,enroll,120,0
+A 100% prior fold,104-108,g40,13217,probe,120,0
+A 100% prior fold,104-108,g40,13219,enroll,120,0
+A 100% prior fold,104-108,g40,13219,probe,120,0
+A 100% prior fold,104-108,rot-15,0,probe,120,0
+A 100% prior fold,104-108,rot-10,0,probe,120,0
+A 100% prior fold,104-108,rot-5,0,probe,120,0
+A 100% prior fold,104-108,rot0,0,probe,120,0
+A 100% prior fold,104-108,rot5,0,probe,120,0
+A 100% prior fold,104-108,rot10,0,probe,120,0
+A 100% prior fold,104-108,rot15,0,probe,120,0
+B zero,104-108,clean,0,both,120,0
+B zero,104-108,g5,13217,both,120,0
+B zero,104-108,g20,13217,both,120,0
+B zero,104-108,g40,13217,both,120,0
+B zero,104-108,impulse,13217,both,120,0
+B zero,104-108,speckle,13217,both,120,0
+B zero,104-108,mixed,13217,both,120,0
+B zero,104-108,g5,13219,both,120,0
+B zero,104-108,g20,13219,both,120,0
+B zero,104-108,g40,13219,both,120,0
+B zero,104-108,impulse,13219,both,120,0
+B zero,104-108,speckle,13219,both,120,0
+B zero,104-108,mixed,13219,both,120,0
+B zero,104-108,g40,13217,enroll,120,0
+B zero,104-108,g40,13217,probe,120,0
+B zero,104-108,g40,13219,enroll,120,0
+B zero,104-108,g40,13219,probe,120,0
+B zero,104-108,rot-15,0,probe,120,0
+B zero,104-108,rot-10,0,probe,120,0
+B zero,104-108,rot-5,0,probe,120,0
+B zero,104-108,rot0,0,probe,120,0
+B zero,104-108,rot5,0,probe,120,0
+B zero,104-108,rot10,0,probe,120,0
+B zero,104-108,rot15,0,probe,120,0
+A zero,104-110,clean,0,both,120,0
+A zero,104-110,g5,13217,both,120,0
+A zero,104-110,g20,13217,both,120,0
+A zero,104-110,g40,13217,both,120,0
+A zero,104-110,impulse,13217,both,120,0
+A zero,104-110,speckle,13217,both,120,0
+A zero,104-110,mixed,13217,both,120,0
+A zero,104-110,g5,13219,both,120,0
+A zero,104-110,g20,13219,both,120,0
+A zero,104-110,g40,13219,both,120,0
+A zero,104-110,impulse,13219,both,120,0
+A zero,104-110,speckle,13219,both,120,0
+A zero,104-110,mixed,13219,both,120,0
+A zero,104-110,g40,13217,enroll,120,0
+A zero,104-110,g40,13217,probe,120,0
+A zero,104-110,g40,13219,enroll,120,0
+A zero,104-110,g40,13219,probe,120,0
+A zero,104-110,rot-15,0,probe,120,0
+A zero,104-110,rot-10,0,probe,120,0
+A zero,104-110,rot-5,0,probe,120,0
+A zero,104-110,rot0,0,probe,120,0
+A zero,104-110,rot5,0,probe,120,0
+A zero,104-110,rot10,0,probe,120,0
+A zero,104-110,rot15,0,probe,120,0
+A 100% prior fold,104-110,clean,0,both,120,0
+A 100% prior fold,104-110,g5,13217,both,120,0
+A 100% prior fold,104-110,g20,13217,both,120,0
+A 100% prior fold,104-110,g40,13217,both,120,0
+A 100% prior fold,104-110,impulse,13217,both,120,0
+A 100% prior fold,104-110,speckle,13217,both,120,0
+A 100% prior fold,104-110,mixed,13217,both,120,0
+A 100% prior fold,104-110,g5,13219,both,120,0
+A 100% prior fold,104-110,g20,13219,both,120,0
+A 100% prior fold,104-110,g40,13219,both,120,0
+A 100% prior fold,104-110,impulse,13219,both,120,0
+A 100% prior fold,104-110,speckle,13219,both,120,0
+A 100% prior fold,104-110,mixed,13219,both,120,0
+A 100% prior fold,104-110,g40,13217,enroll,120,0
+A 100% prior fold,104-110,g40,13217,probe,120,0
+A 100% prior fold,104-110,g40,13219,enroll,120,0
+A 100% prior fold,104-110,g40,13219,probe,120,0
+A 100% prior fold,104-110,rot-15,0,probe,120,0
+A 100% prior fold,104-110,rot-10,0,probe,120,0
+A 100% prior fold,104-110,rot-5,0,probe,120,0
+A 100% prior fold,104-110,rot0,0,probe,120,0
+A 100% prior fold,104-110,rot5,0,probe,120,0
+A 100% prior fold,104-110,rot10,0,probe,120,0
+A 100% prior fold,104-110,rot15,0,probe,120,0
+B zero,104-110,clean,0,both,120,0
+B zero,104-110,g5,13217,both,120,0
+B zero,104-110,g20,13217,both,120,0
+B zero,104-110,g40,13217,both,120,0
+B zero,104-110,impulse,13217,both,120,0
+B zero,104-110,speckle,13217,both,120,0
+B zero,104-110,mixed,13217,both,120,0
+B zero,104-110,g5,13219,both,120,0
+B zero,104-110,g20,13219,both,120,0
+B zero,104-110,g40,13219,both,120,0
+B zero,104-110,impulse,13219,both,120,0
+B zero,104-110,speckle,13219,both,120,0
+B zero,104-110,mixed,13219,both,120,0
+B zero,104-110,g40,13217,enroll,120,0
+B zero,104-110,g40,13217,probe,120,0
+B zero,104-110,g40,13219,enroll,120,0
+B zero,104-110,g40,13219,probe,120,0
+B zero,104-110,rot-15,0,probe,120,0
+B zero,104-110,rot-10,0,probe,120,0
+B zero,104-110,rot-5,0,probe,120,0
+B zero,104-110,rot0,0,probe,120,0
+B zero,104-110,rot5,0,probe,120,0
+B zero,104-110,rot10,0,probe,120,0
+B zero,104-110,rot15,0,probe,120,0
+A zero,106-108,clean,0,both,120,0
+A zero,106-108,g5,13217,both,120,0
+A zero,106-108,g20,13217,both,120,0
+A zero,106-108,g40,13217,both,120,0
+A zero,106-108,impulse,13217,both,120,0
+A zero,106-108,speckle,13217,both,120,0
+A zero,106-108,mixed,13217,both,120,0
+A zero,106-108,g5,13219,both,120,0
+A zero,106-108,g20,13219,both,120,0
+A zero,106-108,g40,13219,both,120,0
+A zero,106-108,impulse,13219,both,120,0
+A zero,106-108,speckle,13219,both,120,0
+A zero,106-108,mixed,13219,both,120,0
+A zero,106-108,g40,13217,enroll,120,0
+A zero,106-108,g40,13217,probe,120,0
+A zero,106-108,g40,13219,enroll,120,0
+A zero,106-108,g40,13219,probe,120,0
+A zero,106-108,rot-15,0,probe,120,0
+A zero,106-108,rot-10,0,probe,120,0
+A zero,106-108,rot-5,0,probe,120,0
+A zero,106-108,rot0,0,probe,120,0
+A zero,106-108,rot5,0,probe,120,0
+A zero,106-108,rot10,0,probe,120,0
+A zero,106-108,rot15,0,probe,120,0
+A 100% prior fold,106-108,clean,0,both,120,0
+A 100% prior fold,106-108,g5,13217,both,120,0
+A 100% prior fold,106-108,g20,13217,both,120,0
+A 100% prior fold,106-108,g40,13217,both,120,0
+A 100% prior fold,106-108,impulse,13217,both,120,0
+A 100% prior fold,106-108,speckle,13217,both,120,0
+A 100% prior fold,106-108,mixed,13217,both,120,0
+A 100% prior fold,106-108,g5,13219,both,120,0
+A 100% prior fold,106-108,g20,13219,both,120,0
+A 100% prior fold,106-108,g40,13219,both,120,0
+A 100% prior fold,106-108,impulse,13219,both,120,0
+A 100% prior fold,106-108,speckle,13219,both,120,0
+A 100% prior fold,106-108,mixed,13219,both,120,0
+A 100% prior fold,106-108,g40,13217,enroll,120,0
+A 100% prior fold,106-108,g40,13217,probe,120,0
+A 100% prior fold,106-108,g40,13219,enroll,120,0
+A 100% prior fold,106-108,g40,13219,probe,120,0
+A 100% prior fold,106-108,rot-15,0,probe,120,0
+A 100% prior fold,106-108,rot-10,0,probe,120,0
+A 100% prior fold,106-108,rot-5,0,probe,120,0
+A 100% prior fold,106-108,rot0,0,probe,120,0
+A 100% prior fold,106-108,rot5,0,probe,120,0
+A 100% prior fold,106-108,rot10,0,probe,120,0
+A 100% prior fold,106-108,rot15,0,probe,120,0
+B zero,106-108,clean,0,both,120,0
+B zero,106-108,g5,13217,both,120,0
+B zero,106-108,g20,13217,both,120,0
+B zero,106-108,g40,13217,both,120,0
+B zero,106-108,impulse,13217,both,120,0
+B zero,106-108,speckle,13217,both,120,0
+B zero,106-108,mixed,13217,both,120,0
+B zero,106-108,g5,13219,both,120,0
+B zero,106-108,g20,13219,both,120,0
+B zero,106-108,g40,13219,both,120,0
+B zero,106-108,impulse,13219,both,120,0
+B zero,106-108,speckle,13219,both,120,0
+B zero,106-108,mixed,13219,both,120,0
+B zero,106-108,g40,13217,enroll,120,0
+B zero,106-108,g40,13217,probe,120,0
+B zero,106-108,g40,13219,enroll,120,0
+B zero,106-108,g40,13219,probe,120,0
+B zero,106-108,rot-15,0,probe,120,0
+B zero,106-108,rot-10,0,probe,120,0
+B zero,106-108,rot-5,0,probe,120,0
+B zero,106-108,rot0,0,probe,120,0
+B zero,106-108,rot5,0,probe,120,0
+B zero,106-108,rot10,0,probe,120,0
+B zero,106-108,rot15,0,probe,120,0
+A zero,106-110,clean,0,both,120,0
+A zero,106-110,g5,13217,both,120,0
+A zero,106-110,g20,13217,both,120,0
+A zero,106-110,g40,13217,both,120,0
+A zero,106-110,impulse,13217,both,120,0
+A zero,106-110,speckle,13217,both,120,0
+A zero,106-110,mixed,13217,both,120,0
+A zero,106-110,g5,13219,both,120,0
+A zero,106-110,g20,13219,both,120,0
+A zero,106-110,g40,13219,both,120,0
+A zero,106-110,impulse,13219,both,120,0
+A zero,106-110,speckle,13219,both,120,0
+A zero,106-110,mixed,13219,both,120,0
+A zero,106-110,g40,13217,enroll,120,0
+A zero,106-110,g40,13217,probe,120,0
+A zero,106-110,g40,13219,enroll,120,0
+A zero,106-110,g40,13219,probe,120,0
+A zero,106-110,rot-15,0,probe,120,0
+A zero,106-110,rot-10,0,probe,120,0
+A zero,106-110,rot-5,0,probe,120,0
+A zero,106-110,rot0,0,probe,120,0
+A zero,106-110,rot5,0,probe,120,0
+A zero,106-110,rot10,0,probe,120,0
+A zero,106-110,rot15,0,probe,120,0
+A 100% prior fold,106-110,clean,0,both,120,0
+A 100% prior fold,106-110,g5,13217,both,120,0
+A 100% prior fold,106-110,g20,13217,both,120,0
+A 100% prior fold,106-110,g40,13217,both,120,0
+A 100% prior fold,106-110,impulse,13217,both,120,0
+A 100% prior fold,106-110,speckle,13217,both,120,0
+A 100% prior fold,106-110,mixed,13217,both,120,0
+A 100% prior fold,106-110,g5,13219,both,120,0
+A 100% prior fold,106-110,g20,13219,both,120,0
+A 100% prior fold,106-110,g40,13219,both,120,0
+A 100% prior fold,106-110,impulse,13219,both,120,0
+A 100% prior fold,106-110,speckle,13219,both,120,0
+A 100% prior fold,106-110,mixed,13219,both,120,0
+A 100% prior fold,106-110,g40,13217,enroll,120,0
+A 100% prior fold,106-110,g40,13217,probe,120,0
+A 100% prior fold,106-110,g40,13219,enroll,120,0
+A 100% prior fold,106-110,g40,13219,probe,120,0
+A 100% prior fold,106-110,rot-15,0,probe,120,0
+A 100% prior fold,106-110,rot-10,0,probe,120,0
+A 100% prior fold,106-110,rot-5,0,probe,120,0
+A 100% prior fold,106-110,rot0,0,probe,120,0
+A 100% prior fold,106-110,rot5,0,probe,120,0
+A 100% prior fold,106-110,rot10,0,probe,120,0
+A 100% prior fold,106-110,rot15,0,probe,120,0
+B zero,106-110,clean,0,both,120,0
+B zero,106-110,g5,13217,both,120,0
+B zero,106-110,g20,13217,both,120,0
+B zero,106-110,g40,13217,both,120,0
+B zero,106-110,impulse,13217,both,120,0
+B zero,106-110,speckle,13217,both,120,0
+B zero,106-110,mixed,13217,both,120,0
+B zero,106-110,g5,13219,both,120,0
+B zero,106-110,g20,13219,both,120,0
+B zero,106-110,g40,13219,both,120,0
+B zero,106-110,impulse,13219,both,120,0
+B zero,106-110,speckle,13219,both,120,0
+B zero,106-110,mixed,13219,both,120,0
+B zero,106-110,g40,13217,enroll,120,0
+B zero,106-110,g40,13217,probe,120,0
+B zero,106-110,g40,13219,enroll,120,0
+B zero,106-110,g40,13219,probe,120,0
+B zero,106-110,rot-15,0,probe,120,0
+B zero,106-110,rot-10,0,probe,120,0
+B zero,106-110,rot-5,0,probe,120,0
+B zero,106-110,rot0,0,probe,120,0
+B zero,106-110,rot5,0,probe,120,0
+B zero,106-110,rot10,0,probe,120,0
+B zero,106-110,rot15,0,probe,120,0
+A zero,108-110,clean,0,both,120,0
+A zero,108-110,g5,13217,both,120,0
+A zero,108-110,g20,13217,both,120,0
+A zero,108-110,g40,13217,both,120,0
+A zero,108-110,impulse,13217,both,120,0
+A zero,108-110,speckle,13217,both,120,0
+A zero,108-110,mixed,13217,both,120,0
+A zero,108-110,g5,13219,both,120,0
+A zero,108-110,g20,13219,both,120,0
+A zero,108-110,g40,13219,both,120,0
+A zero,108-110,impulse,13219,both,120,0
+A zero,108-110,speckle,13219,both,120,0
+A zero,108-110,mixed,13219,both,120,0
+A zero,108-110,g40,13217,enroll,120,0
+A zero,108-110,g40,13217,probe,120,0
+A zero,108-110,g40,13219,enroll,120,0
+A zero,108-110,g40,13219,probe,120,0
+A zero,108-110,rot-15,0,probe,120,0
+A zero,108-110,rot-10,0,probe,120,0
+A zero,108-110,rot-5,0,probe,120,0
+A zero,108-110,rot0,0,probe,120,0
+A zero,108-110,rot5,0,probe,120,0
+A zero,108-110,rot10,0,probe,120,0
+A zero,108-110,rot15,0,probe,120,0
+A 100% prior fold,108-110,clean,0,both,120,0
+A 100% prior fold,108-110,g5,13217,both,120,0
+A 100% prior fold,108-110,g20,13217,both,120,0
+A 100% prior fold,108-110,g40,13217,both,120,0
+A 100% prior fold,108-110,impulse,13217,both,120,0
+A 100% prior fold,108-110,speckle,13217,both,120,0
+A 100% prior fold,108-110,mixed,13217,both,120,0
+A 100% prior fold,108-110,g5,13219,both,120,0
+A 100% prior fold,108-110,g20,13219,both,120,0
+A 100% prior fold,108-110,g40,13219,both,120,0
+A 100% prior fold,108-110,impulse,13219,both,120,0
+A 100% prior fold,108-110,speckle,13219,both,120,0
+A 100% prior fold,108-110,mixed,13219,both,120,0
+A 100% prior fold,108-110,g40,13217,enroll,120,0
+A 100% prior fold,108-110,g40,13217,probe,120,0
+A 100% prior fold,108-110,g40,13219,enroll,120,0
+A 100% prior fold,108-110,g40,13219,probe,120,0
+A 100% prior fold,108-110,rot-15,0,probe,120,0
+A 100% prior fold,108-110,rot-10,0,probe,120,0
+A 100% prior fold,108-110,rot-5,0,probe,120,0
+A 100% prior fold,108-110,rot0,0,probe,120,0
+A 100% prior fold,108-110,rot5,0,probe,120,0
+A 100% prior fold,108-110,rot10,0,probe,120,0
+A 100% prior fold,108-110,rot15,0,probe,120,0
+B zero,108-110,clean,0,both,120,0
+B zero,108-110,g5,13217,both,120,0
+B zero,108-110,g20,13217,both,120,0
+B zero,108-110,g40,13217,both,120,0
+B zero,108-110,impulse,13217,both,120,0
+B zero,108-110,speckle,13217,both,120,0
+B zero,108-110,mixed,13217,both,120,0
+B zero,108-110,g5,13219,both,120,0
+B zero,108-110,g20,13219,both,120,0
+B zero,108-110,g40,13219,both,120,0
+B zero,108-110,impulse,13219,both,120,0
+B zero,108-110,speckle,13219,both,120,0
+B zero,108-110,mixed,13219,both,120,0
+B zero,108-110,g40,13217,enroll,120,0
+B zero,108-110,g40,13217,probe,120,0
+B zero,108-110,g40,13219,enroll,120,0
+B zero,108-110,g40,13219,probe,120,0
+B zero,108-110,rot-15,0,probe,120,0
+B zero,108-110,rot-10,0,probe,120,0
+B zero,108-110,rot-5,0,probe,120,0
+B zero,108-110,rot0,0,probe,120,0
+B zero,108-110,rot5,0,probe,120,0
+B zero,108-110,rot10,0,probe,120,0
+B zero,108-110,rot15,0,probe,120,0

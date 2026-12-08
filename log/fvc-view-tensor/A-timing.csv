@@ -1,0 +1,3 @@
+db,arm,mode,seed,observations,median_ms,p95_ms,bytes
+FVC2004_DB1_B,A-control,clean,0,80,389.35095,431.1512,2056
+FVC2004_DB1_B,A-candidate,clean,0,80,1237.6822,1287.7767,2056

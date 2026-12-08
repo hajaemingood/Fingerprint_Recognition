@@ -11,7 +11,11 @@ inline std::vector<unsigned char> denoiseAlongRidges(
     int width, int height, double residualCutoff)
 {
     constexpr int blockSize = 16;
+#ifdef FVC_DIRECTION_COHERENCE
+    constexpr double minimumCoherence = FVC_DIRECTION_COHERENCE;
+#else
     constexpr double minimumCoherence = 0.30;
+#endif
     constexpr double sampleDistance = 1.5;
     auto result = filtered;
     const auto sample = [&](double x, double y) {
@@ -54,7 +58,11 @@ inline std::vector<unsigned char> denoiseAlongRidges(
                 for (int x = std::max(left, 2); x < std::min(right, width - 2); ++x) {
                     const int index = y * width + x;
                     const double neighbors = sample(x + dx, y + dy) + sample(x - dx, y - dy);
+#ifdef FVC_WEAK_DIRECTION
+                    result[index] = static_cast<unsigned char>(std::lround(0.7 * filtered[index] + 0.15 * neighbors));
+#else
                     result[index] = static_cast<unsigned char>(std::lround(0.5 * filtered[index] + 0.25 * neighbors));
+#endif
                 }
             }
         }

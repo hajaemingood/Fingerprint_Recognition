@@ -1,0 +1,6 @@
+mode,finger_a,finger_b,new_fa,recovered_fa,new_fr,recovered_fr
+clean,102,106,1,4,0,0
+clean,106,106,0,0,6,1
+g5,102,106,1,9,0,0
+g5,106,106,0,0,9,5
+g5,110,110,0,0,1,0

@@ -1,0 +1,3 @@
+path,bytes,sha256,regenerate
+build\fvc2004-restore-ridges\dll-build\CMakeFiles\IndustryAlgorithm.dir\deepprint_model.rc.obj,265169548,a0c8674921d17c6631a5c390f579ca97943d1dc43b86187d4cb457bbf17a99a1,restore_ridges.py
+build\fvc2004-restore-ridges\dll-build\CMakeFiles\IndustryAlgorithm.dir\objects.a,265453708,3b60e6e5948ab501b33fbe0de1780dd381654753453946ec977bbb46ebc70045,restore_ridges.py

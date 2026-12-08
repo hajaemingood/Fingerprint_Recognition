@@ -1,0 +1,16 @@
+mode,seed,method,images,directional_gate_on,direction_changed_image
+clean,0,plain,40,0,0
+g40,13217,plain,40,0,0
+clean,0,filter,40,0,0
+g5,13217,filter,40,0,0
+g20,13217,filter,40,0,0
+g40,13217,filter,40,0,0
+impulse,13217,filter,40,0,0
+speckle,13217,filter,40,0,0
+mixed,13217,filter,40,0,0
+g5,13219,filter,40,0,0
+g20,13219,filter,40,0,0
+g40,13219,filter,40,0,0
+impulse,13219,filter,40,0,0
+speckle,13219,filter,40,0,0
+mixed,13219,filter,40,0,0

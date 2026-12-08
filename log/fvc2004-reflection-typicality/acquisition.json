@@ -1,0 +1,13 @@
+{
+  "native": {
+    "path": "native-pairs.csv.gz",
+    "rows": 10140,
+    "sha256": "fdb226b48244427f216dc9b246b2263cc6589861795ab724a3c5ef8eae73adce",
+    "uncompressed_sha256": "a25f62fb2f0501fa8f6e45d8a641a9debe15f3587ba3996385fef6f9e1da5000"
+  },
+  "feature_file": "build\\fvc2004-reflection-typicality\\dev-features.json.gz",
+  "feature_sha256": "573ce2162e7e7603752cd2803d4b49695558193912fa99508837fbe9aabd7c02",
+  "images": 440,
+  "elapsed_seconds": 117.18681649997598,
+  "baseline_pair_differences": 0
+}

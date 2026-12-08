@@ -1,0 +1,18 @@
+db,mode,seed,split,sensor,legacy_bytes,proposed_bytes,identical_mixed_scores_per_direction,mismatches,reference,legacy_kisa_us
+FVC2000_DB3_B,clean,0,development,1,2056,2056,780,0,"actual current KISA / cached bank, identical v3 base and section",18.547179822165234
+FVC2000_DB3_B,g5,13217,development,1,2056,2056,780,0,"actual current KISA / cached bank, identical v3 base and section",16.968460747590047
+FVC2000_DB3_B,g20,13217,development,1,2056,2056,780,0,"actual current KISA / cached bank, identical v3 base and section",17.53474360343833
+FVC2000_DB3_B,g40,13217,development,1,2056,2056,780,0,"actual current KISA / cached bank, identical v3 base and section",17.9217950715564
+FVC2000_DB3_B,impulse,13217,development,1,2056,2056,780,0,"actual current KISA / cached bank, identical v3 base and section",17.50948767249401
+FVC2000_DB3_B,speckle,13217,development,1,2056,2056,780,0,"actual current KISA / cached bank, identical v3 base and section",16.442691841616462
+FVC2000_DB3_B,mixed,13217,development,1,2056,2056,780,0,"actual current KISA / cached bank, identical v3 base and section",18.693460375428774
+FVC2000_DB3_B,g5,13219,development,1,2056,2056,780,0,"actual current KISA / cached bank, identical v3 base and section",15.997307342238342
+FVC2000_DB3_B,g20,13219,development,1,2056,2056,780,0,"actual current KISA / cached bank, identical v3 base and section",15.652949626270969
+FVC2000_DB3_B,g40,13219,development,1,2056,2056,780,0,"actual current KISA / cached bank, identical v3 base and section",17.573076706284134
+FVC2000_DB3_B,impulse,13219,development,1,2056,2056,780,0,"actual current KISA / cached bank, identical v3 base and section",18.058590164097648
+FVC2000_DB3_B,speckle,13219,development,1,2056,2056,780,0,"actual current KISA / cached bank, identical v3 base and section",16.191923313248807
+FVC2000_DB3_B,mixed,13219,development,1,2056,2056,780,0,"actual current KISA / cached bank, identical v3 base and section",18.730128813797656
+FVC2002_DB2_B,clean,0,development,2,2056,2060,780,0,"actual current KISA / cached bank, identical v3 base and section",17.48756517488987
+FVC2002_DB2_B,g40,13217,development,2,2056,2060,780,0,"actual current KISA / cached bank, identical v3 base and section",17.308204610927557
+FVC2004_DB1_B,clean,0,development,3,2056,6212,780,0,"actual current KISA / cached bank, identical v3 base and section",16.138846956145688
+FVC2004_DB1_B,g40,13217,development,3,2056,6212,780,0,"actual current KISA / cached bank, identical v3 base and section",16.07551269280987

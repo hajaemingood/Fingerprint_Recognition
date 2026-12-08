@@ -1,0 +1,37 @@
+-- The CXX compiler identification is GNU 16.2.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: C:/msys64/ucrt64/bin/g++.exe - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done (2.8s)
+-- Generating done (0.6s)
+-- Build files have been written to: C:/Users/hajaemin/Desktop/Advanced_OOP/build/fvc2004-reflection-typicality/cmake
+[ 11%] Generating deepprint_model.rc
+[ 22%] Building CXX object CMakeFiles/IndustryAlgorithm.dir/src/api/kisa_api.cpp.obj
+[ 33%] Building CXX object CMakeFiles/IndustryAlgorithm.dir/src/feature/deepprint_extractor.cpp.obj
+[ 44%] Building CXX object CMakeFiles/IndustryAlgorithm.dir/src/feature/deepprint_alignment.cpp.obj
+[ 55%] Building CXX object CMakeFiles/IndustryAlgorithm.dir/src/feature/deepprint_preprocessing.cpp.obj
+[ 66%] Building CXX object CMakeFiles/IndustryAlgorithm.dir/src/matching/fingerprint_matcher.cpp.obj
+[ 77%] Building CXX object CMakeFiles/IndustryAlgorithm.dir/src/feature/template_manager.cpp.obj
+[ 88%] Building RC object CMakeFiles/IndustryAlgorithm.dir/deepprint_model.rc.obj
+[100%] Linking CXX shared library IndustryAlgorithm.dll
+[100%] Built target IndustryAlgorithm
+[ 11%] Building CXX object CMakeFiles/IndustryAlgorithm.dir/src/api/kisa_api.cpp.obj
+[ 22%] Linking CXX shared library IndustryAlgorithm.dll
+[100%] Built target IndustryAlgorithm
+[ 11%] Building CXX object CMakeFiles/IndustryAlgorithm.dir/src/api/kisa_api.cpp.obj
+[ 22%] Linking CXX shared library IndustryAlgorithm.dll
+[100%] Built target IndustryAlgorithm
+[ 11%] Building CXX object CMakeFiles/IndustryAlgorithm.dir/src/api/kisa_api.cpp.obj
+[ 22%] Linking CXX shared library IndustryAlgorithm.dll
+[100%] Built target IndustryAlgorithm
+[ 11%] Building CXX object CMakeFiles/IndustryAlgorithm.dir/src/api/kisa_api.cpp.obj
+[ 22%] Linking CXX shared library IndustryAlgorithm.dll
+[100%] Built target IndustryAlgorithm
+[ 11%] Building CXX object CMakeFiles/IndustryAlgorithm.dir/src/api/kisa_api.cpp.obj
+[ 22%] Linking CXX shared library IndustryAlgorithm.dll
+[100%] Built target IndustryAlgorithm
+[ 11%] Building CXX object CMakeFiles/IndustryAlgorithm.dir/src/api/kisa_api.cpp.obj
+[ 22%] Linking CXX shared library IndustryAlgorithm.dll
+[100%] Built target IndustryAlgorithm

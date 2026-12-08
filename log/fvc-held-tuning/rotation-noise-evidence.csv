@@ -1,0 +1,3 @@
+db,seed,angle,new_rotation_fr,new_noise_fr,same_new_fr,overlapping_pairs
+FVC2002_DB2_B,13217,10,2,33,2,110_1-110_4|110_4-110_5
+FVC2002_DB2_B,13219,10,2,34,2,110_1-110_4|110_4-110_5

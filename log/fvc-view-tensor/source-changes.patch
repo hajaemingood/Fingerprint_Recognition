@@ -1,0 +1,112 @@
+--- a/src/feature/deepprint_preprocessing.h
++++ b/src/feature/deepprint_preprocessing.h
+@@ -31,6 +31,6 @@
+     DeepPrintPreprocessing preprocessing = DeepPrintPreprocessing::Standard);
+ 
+ std::vector<float> preprocessDeepPrintVariant(const unsigned char* image, ImageFormat format,
+-    DeepPrintPreprocessing mode, int rangeSigma, int marginPercent, bool bicubic);
++    DeepPrintPreprocessing mode, int rangeSigma, int marginPercent, bool bicubic, int offsetPercent=0, int* roiWidth=nullptr);
+ 
+ } // namespace fingerprint
+--- a/src/feature/deepprint_preprocessing.cpp
++++ b/src/feature/deepprint_preprocessing.cpp
+@@ -165,7 +165,7 @@
+ }
+ 
+ std::vector<float> preprocessDeepPrintVariant(const unsigned char* image, ImageFormat format,
+-    DeepPrintPreprocessing preprocessing, int rangeSigma, int marginPercent, bool bicubic)
++    DeepPrintPreprocessing preprocessing, int rangeSigma, int marginPercent, bool bicubic, int offsetPercent, int* roiWidth)
+ {
+     std::vector<unsigned char> filtered;
+     if (preprocessing == DeepPrintPreprocessing::Bilateral) {
+@@ -192,6 +192,8 @@
+         ? foregroundCrop(image, format, marginPercent)
+ #endif
+         : Crop{0, 0, format.width, format.height};
++    if (roiWidth) *roiWidth = crop.width;
++    const int offset = static_cast<int>(std::lround(crop.width * offsetPercent / 100.0));
+     const int side = std::max(crop.width, crop.height);
+     const int left = (side - crop.width) / 2;
+     const int top = (side - crop.height) / 2;
+@@ -205,7 +207,9 @@
+             float value = 0.0f;
+             int column = filter.first - left;
+             for (const auto coefficient : filter.coefficients) {
+-                const float pixel = column >= 0 && column < crop.width ? line[column] / 255.0f : 1.0f;
++                const int sourceX = crop.left + column + offset;
++                const float pixel = column >= 0 && column < crop.width && sourceX >= 0 && sourceX < format.width
++                    ? line[column + offset] / 255.0f : 1.0f;
+                 value += coefficient * pixel;
+                 ++column;
+             }
+--- a/src/feature/deepprint_extractor.cpp
++++ b/src/feature/deepprint_extractor.cpp
+@@ -190,8 +190,20 @@
+     return *instance;
+ }
+ 
++#if FVC_NEXT_A || FVC_NEXT_VIEWS
++#include "view_tensor_pool.h"
++#endif
+ } // namespace
+ 
++#if FVC_NEXT_VIEWS
++extern "C" __declspec(dllexport) int StudyViews(const unsigned char* image, float* out, int* info) {
++    try {
++        auto views = threeViews(image, imageFormat(3), info);
++        for (int k=0;k<3;++k) std::copy(views[k].begin(),views[k].end(),out+512*k);
++        return 1;
++    } catch (...) { return 0; }
++}
++#endif
+ bool extractFeatures(int iType, const unsigned char* image, Features& features, geometry::Map* coordinates)
+ {
+     const auto format = imageFormat(iType);
+@@ -244,6 +256,12 @@
+         image = repaired.data();
+     }
+ #endif
++#if FVC_NEXT_A
++    if (iType == 3) {
++        features = poolViews(threeViews(image, format, nullptr));
++        return true;
++    }
++#endif
+     auto input = preprocessDeepPrint(image, format, mode);
+ #if FINGERPRINT_TRIAL_ALIGNMENT
+     if (iType == 2) input = alignInput(input, FINGERPRINT_TRIAL_ALIGNMENT_MODE);
+--- a/src/feature/directional_denoising.h
++++ b/src/feature/directional_denoising.h
+@@ -4,11 +4,18 @@
+ #include <cmath>
+ #include <vector>
+ 
++#if FVC_NEXT_TENSOR || FVC_NEXT_DIAGNOSTICS
++#include "view_tensor_direction.h"
++#endif
+ namespace fingerprint {
+ 
+ inline std::vector<unsigned char> denoiseAlongRidges(
+     const unsigned char* original, const std::vector<unsigned char>& filtered,
+-    int width, int height, double residualCutoff)
++    int width, int height, double residualCutoff
++#if FVC_NEXT_TENSOR || FVC_NEXT_DIAGNOSTICS
++    , bool blend = FVC_NEXT_TENSOR, TensorLog* trace = nullptr
++#endif
++    )
+ {
+     constexpr int blockSize = 16;
+ #ifdef FVC_DIRECTION_COHERENCE
+@@ -51,7 +58,11 @@
+                 continue;
+ 
+             // The dominant gradient is normal to the ridges.
+-            const double normal = 0.5 * std::atan2(2 * xy, xx - yy);
++            double normal = 0.5 * std::atan2(2 * xy, xx - yy);
++#if FVC_NEXT_TENSOR || FVC_NEXT_DIAGNOSTICS
++            if (blend) normal = neighborNormal(filtered,width,height,left,top,blockSize,xx-yy,2*xy,normal);
++            if (trace) trace->push_back({top*width+left,normal});
++#endif
+             const double dx = -sampleDistance * std::sin(normal);
+             const double dy = sampleDistance * std::cos(normal);
+             for (int y = std::max(top, 2); y < std::min(bottom, height - 2); ++y) {

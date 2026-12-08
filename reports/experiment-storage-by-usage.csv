@@ -1,0 +1,274 @@
+﻿folder_under_experiments,usage,classification_basis,files,logical_bytes,GiB
+noisy-kisa/training,outside_current_evaluation,outside current EER scripts and designated reference set,34,3447899043,3.211106
+noisy-kisa/fvc2002-clean-tuning,outside_current_evaluation,outside current EER scripts and designated reference set,45,2127100886,1.981017
+dependencies,training_reproduction_or_records,model restoration and native training,14,1214006652,1.130632
+noisy-kisa/sensor-positive,outside_current_evaluation,outside current EER scripts and designated reference set,31,1060681432,0.987837
+augmentation,outside_current_evaluation,separate workflows outside EER goal,5934,999994422,0.931317
+noisy-kisa/id-study,outside_current_evaluation,outside current EER scripts and designated reference set,261,895115440,0.833641
+noisy-kisa/coherence-exposure,outside_current_evaluation,outside current EER scripts and designated reference set,193,853395389,0.794786
+noisy-kisa/fvc-eer-goal,current_evaluation,current experiment folder,21,838000676,0.780449
+noisy-kisa/gate-finetune,outside_current_evaluation,outside current EER scripts and designated reference set,114,814774554,0.758818
+noisy-kisa/sanity,outside_current_evaluation,outside current EER scripts and designated reference set,338,813747311,0.757861
+noisy-kisa/build,outside_current_evaluation,outside current EER scripts and designated reference set,132,810542790,0.754877
+noisy-kisa/refinement,outside_current_evaluation,outside current EER scripts and designated reference set,52,805199636,0.749901
+noisy-kisa/fvc2002-sensor-adapter,outside_current_evaluation,outside current EER scripts and designated reference set,5,562220594,0.523609
+noisy-kisa/fvc-pair-preprocessing-trial,outside_current_evaluation,outside current EER scripts and designated reference set,7,558602256,0.520239
+noisy-kisa/fvc2002-preprocessing-ablation,outside_current_evaluation,outside current EER scripts and designated reference set,6,558577174,0.520216
+noisy-kisa/gaussian-mining,outside_current_evaluation,outside current EER scripts and designated reference set,33,533326702,0.496699
+noisy-kisa/research,training_reproduction_or_records,research toolchain and training dependencies,498,346291668,0.322509
+release-id-b,outside_current_evaluation,separate workflows outside EER goal,28,285559825,0.265948
+noisy-kisa/dll/geometry,outside_current_evaluation,outside current EER scripts and designated reference set,2,284226510,0.264707
+noisy-kisa/all-sensor-60,outside_current_evaluation,outside current EER scripts and designated reference set,3,283284203,0.263829
+noisy-kisa/dll/baseline,outside_current_evaluation,outside current EER scripts and designated reference set,4,283072366,0.263632
+noisy-kisa/(root files),outside_current_evaluation,outside current EER scripts and designated reference set,9,280085610,0.260850
+noisy-kisa/fvc-pair-median-control,outside_current_evaluation,outside current EER scripts and designated reference set,3,279295361,0.260114
+noisy-kisa/dll/fvc-benchmark-adapters,outside_current_evaluation,outside current EER scripts and designated reference set,2,279267395,0.260088
+noisy-kisa/dll/fvc-benchmark-adapters-held-0,current_evaluation,held-out comparison DLL package,2,279267395,0.260088
+noisy-kisa/dll/fvc-benchmark-adapters-held-1,current_evaluation,held-out comparison DLL package,2,279267395,0.260088
+noisy-kisa/dll/lowfar-center,outside_current_evaluation,outside current EER scripts and designated reference set,2,279136648,0.259966
+noisy-kisa/dll/lowfar-center-roll,outside_current_evaluation,outside current EER scripts and designated reference set,2,279136648,0.259966
+noisy-kisa/dll/adapter-holdout-0-20,outside_current_evaluation,outside current EER scripts and designated reference set,2,279136136,0.259966
+noisy-kisa/dll/adapter-holdout-0-60,current_evaluation,held-out comparison DLL package,2,279136136,0.259966
+noisy-kisa/dll/adapter-holdout-1-20,outside_current_evaluation,outside current EER scripts and designated reference set,2,279136136,0.259966
+noisy-kisa/dll/adapter-holdout-1-60,current_evaluation,held-out comparison DLL package,2,279136136,0.259966
+noisy-kisa/dll/adapter60-continued,outside_current_evaluation,outside current EER scripts and designated reference set,2,279136136,0.259966
+noisy-kisa/dll/adapter60-held-control,outside_current_evaluation,outside current EER scripts and designated reference set,2,279136136,0.259966
+noisy-kisa/dll/adapter60-reverse-control,outside_current_evaluation,outside current EER scripts and designated reference set,2,279136136,0.259966
+noisy-kisa/dll/fvc2002-adapter-clean,outside_current_evaluation,outside current EER scripts and designated reference set,2,279136136,0.259966
+noisy-kisa/dll/fvc2002-adapter-mixed,outside_current_evaluation,outside current EER scripts and designated reference set,2,279136136,0.259966
+noisy-kisa/dll/coherence-018-exposure-20-gate,outside_current_evaluation,outside current EER scripts and designated reference set,2,279067654,0.259902
+noisy-kisa/dll/ft-ordinary-gate,outside_current_evaluation,outside current EER scripts and designated reference set,2,279067650,0.259902
+noisy-kisa/dll/sensor-hard-gate,outside_current_evaluation,outside current EER scripts and designated reference set,2,279067650,0.259902
+noisy-kisa/dll/clean-tuning-frozen,outside_current_evaluation,outside current EER scripts and designated reference set,2,279067258,0.259902
+noisy-kisa/dll/clean-tuning-hard-0,outside_current_evaluation,outside current EER scripts and designated reference set,2,279067258,0.259902
+noisy-kisa/dll/clean-tuning-hard-1,outside_current_evaluation,outside current EER scripts and designated reference set,2,279067258,0.259902
+noisy-kisa/dll/sensor-hard,outside_current_evaluation,outside current EER scripts and designated reference set,2,279064698,0.259899
+noisy-kisa/dll/held-fixed-3-independent,outside_current_evaluation,outside current EER scripts and designated reference set,2,279064186,0.259899
+noisy-kisa/dll/id-a,outside_current_evaluation,outside current EER scripts and designated reference set,2,279064186,0.259899
+noisy-kisa/dll/id-b,outside_current_evaluation,outside current EER scripts and designated reference set,2,279064186,0.259899
+noisy-kisa/dll/refined-hard,outside_current_evaluation,outside current EER scripts and designated reference set,2,279064186,0.259899
+noisy-kisa/dll/trained,outside_current_evaluation,outside current EER scripts and designated reference set,2,279064186,0.259899
+noisy-kisa/dll/fixed,outside_current_evaluation,outside current EER scripts and designated reference set,2,279064170,0.259899
+noisy-kisa/dll/held-fixed-1-independent,outside_current_evaluation,outside current EER scripts and designated reference set,2,279063162,0.259898
+noisy-kisa/dll/held-fixed-2-independent,outside_current_evaluation,outside current EER scripts and designated reference set,2,279063162,0.259898
+noisy-kisa/dll/median,outside_current_evaluation,outside current EER scripts and designated reference set,2,279063146,0.259898
+noisy-kisa/dll/center,outside_current_evaluation,outside current EER scripts and designated reference set,2,279062028,0.259897
+noisy-kisa/dll/held-baseline-0-independent,outside_current_evaluation,outside current EER scripts and designated reference set,2,279061532,0.259896
+noisy-kisa/dll/held-baseline-0-old,outside_current_evaluation,outside current EER scripts and designated reference set,2,279061532,0.259896
+noisy-kisa/dll/held-baseline-1-old,outside_current_evaluation,outside current EER scripts and designated reference set,2,279061532,0.259896
+noisy-kisa/dll/held-baseline-2-old,outside_current_evaluation,outside current EER scripts and designated reference set,2,279061532,0.259896
+noisy-kisa/dll/held-baseline-3-old,outside_current_evaluation,outside current EER scripts and designated reference set,2,279061532,0.259896
+noisy-kisa/dll/held-fixed-0-independent,outside_current_evaluation,outside current EER scripts and designated reference set,2,279061532,0.259896
+noisy-kisa/dll/trained-only,outside_current_evaluation,outside current EER scripts and designated reference set,2,279061532,0.259896
+noisy-kisa/dll/none,outside_current_evaluation,outside current EER scripts and designated reference set,2,279061516,0.259896
+noisy-kisa/dll/weight,outside_current_evaluation,outside current EER scripts and designated reference set,2,279061516,0.259896
+noisy-kisa/fvc2002-sensor-adapter,training_reproduction_or_records,adapter training inputs or records,43,268128523,0.249714
+noisy-kisa/held-median,outside_current_evaluation,outside current EER scripts and designated reference set,197,265984180,0.247717
+evaluator,outside_current_evaluation,separate workflows outside EER goal,189,265345031,0.247122
+eer-preprocessing-review,outside_current_evaluation,separate workflows outside EER goal,14,265226300,0.247011
+cpp-validation,outside_current_evaluation,separate workflows outside EER goal,4,265170254,0.246959
+evaluation,outside_current_evaluation,separate workflows outside EER goal,1387,261047339,0.243119
+noisy-kisa/exhaustive,outside_current_evaluation,outside current EER scripts and designated reference set,756,195939226,0.182483
+noisy-kisa/geometry,outside_current_evaluation,outside current EER scripts and designated reference set,856,73806150,0.068737
+noisy-kisa/scores/id-b,training_reproduction_or_records,historical measurements or inventory,248,61235058,0.057030
+noisy-kisa/scores/id-reference,training_reproduction_or_records,historical measurements or inventory,248,61233395,0.057028
+noisy-kisa/scores/baseline,training_reproduction_or_records,historical measurements or inventory,216,53135725,0.049487
+noisy-kisa/scores/refinement-refined-hard,training_reproduction_or_records,historical measurements or inventory,214,52352218,0.048757
+noisy-kisa/images/g40-10531,current_evaluation,protocol evaluation images,240,50573912,0.047101
+noisy-kisa/images/g40-10501,current_evaluation,protocol evaluation images,240,50567952,0.047095
+noisy-kisa/images/g40-10529,current_evaluation,protocol evaluation images,240,50567168,0.047094
+noisy-kisa/images/g40-13567,outside_current_evaluation,outside current EER scripts and designated reference set,240,50565914,0.047093
+noisy-kisa/images/g40-13513,training_reproduction_or_records,adapter training inputs,240,50565624,0.047093
+noisy-kisa/images/g40-13537,outside_current_evaluation,outside current EER scripts and designated reference set,240,50565412,0.047093
+noisy-kisa/images/g40-13219,current_evaluation,protocol evaluation images,240,50564500,0.047092
+noisy-kisa/images/g40-10513,current_evaluation,protocol evaluation images,240,50562886,0.047090
+noisy-kisa/images/g40-10559,current_evaluation,protocol evaluation images,240,50562510,0.047090
+noisy-kisa/images/g40-13553,outside_current_evaluation,outside current EER scripts and designated reference set,240,50562426,0.047090
+noisy-kisa/images/g40-13217,current_evaluation,protocol evaluation images,240,50560232,0.047088
+noisy-kisa/images/g40-13523,outside_current_evaluation,outside current EER scripts and designated reference set,240,50560028,0.047088
+noisy-kisa/images/speckle-13537,outside_current_evaluation,outside current EER scripts and designated reference set,240,49101090,0.045729
+noisy-kisa/images/speckle-13219,current_evaluation,protocol evaluation images,240,49100730,0.045729
+noisy-kisa/images/speckle-10559,current_evaluation,protocol evaluation images,240,49097184,0.045725
+noisy-kisa/images/speckle-13513,training_reproduction_or_records,adapter training inputs,240,49095466,0.045724
+noisy-kisa/images/speckle-10501,current_evaluation,protocol evaluation images,240,49094292,0.045723
+noisy-kisa/images/speckle-13523,outside_current_evaluation,outside current EER scripts and designated reference set,240,49094068,0.045722
+noisy-kisa/images/speckle-13217,current_evaluation,protocol evaluation images,240,49093610,0.045722
+noisy-kisa/images/speckle-10529,current_evaluation,protocol evaluation images,240,49093550,0.045722
+noisy-kisa/images/speckle-10531,current_evaluation,protocol evaluation images,240,49093196,0.045722
+noisy-kisa/images/speckle-10513,current_evaluation,protocol evaluation images,240,49092598,0.045721
+noisy-kisa/images/speckle-13567,outside_current_evaluation,outside current EER scripts and designated reference set,240,49089698,0.045718
+noisy-kisa/images/speckle-13553,outside_current_evaluation,outside current EER scripts and designated reference set,240,49089644,0.045718
+noisy-kisa/images/g20-13553,outside_current_evaluation,outside current EER scripts and designated reference set,240,48581550,0.045245
+noisy-kisa/images/g20-13537,outside_current_evaluation,outside current EER scripts and designated reference set,240,48580240,0.045244
+noisy-kisa/images/g20-13513,training_reproduction_or_records,adapter training inputs,240,48576098,0.045240
+noisy-kisa/images/g20-10529,current_evaluation,protocol evaluation images,240,48575648,0.045240
+noisy-kisa/images/g20-13567,outside_current_evaluation,outside current EER scripts and designated reference set,240,48575592,0.045240
+noisy-kisa/images/g20-13219,current_evaluation,protocol evaluation images,240,48574862,0.045239
+noisy-kisa/images/g20-10513,current_evaluation,protocol evaluation images,240,48574588,0.045239
+noisy-kisa/images/g20-13217,current_evaluation,protocol evaluation images,240,48573586,0.045238
+noisy-kisa/images/g20-13523,outside_current_evaluation,outside current EER scripts and designated reference set,240,48572994,0.045237
+noisy-kisa/images/g20-10501,current_evaluation,protocol evaluation images,240,48572922,0.045237
+noisy-kisa/images/g20-10531,current_evaluation,protocol evaluation images,240,48572910,0.045237
+noisy-kisa/images/g20-10559,current_evaluation,protocol evaluation images,240,48572172,0.045236
+noisy-kisa/scores/ft-check-ft-ordinary-gate,training_reproduction_or_records,historical measurements or inventory,190,46371327,0.043187
+noisy-kisa/scores/gaussian-check-gaussian-mined-gate,training_reproduction_or_records,historical measurements or inventory,190,46370264,0.043186
+noisy-kisa/scores/gaussian-check-sensor-hard-gate,training_reproduction_or_records,historical measurements or inventory,190,46368970,0.043184
+noisy-kisa/scores/refinement-id-b,training_reproduction_or_records,historical measurements or inventory,188,45886888,0.042735
+noisy-kisa/scores/all-fvc-noise-pair-review,training_reproduction_or_records,historical measurements or inventory,186,45414502,0.042296
+noisy-kisa/scores/coherence-exposure-coherence-018-exposure-20-gate,training_reproduction_or_records,historical measurements or inventory,186,45413448,0.042295
+noisy-kisa/scores/coherence-exposure-ft-ordinary-gate,training_reproduction_or_records,historical measurements or inventory,186,45413278,0.042294
+noisy-kisa/scores/ft-check-sensor-hard-gate,training_reproduction_or_records,historical measurements or inventory,186,45408807,0.042290
+noisy-kisa/scores/sensor-final-sensor-hard-gate,training_reproduction_or_records,historical measurements or inventory,186,45406392,0.042288
+noisy-kisa/scores/sensor-final-refined-hard,training_reproduction_or_records,historical measurements or inventory,186,45405537,0.042287
+noisy-kisa/images/mixed-13553,outside_current_evaluation,outside current EER scripts and designated reference set,240,44296060,0.041254
+noisy-kisa/images/mixed-13513,training_reproduction_or_records,adapter training inputs,240,44291688,0.041250
+noisy-kisa/images/mixed-13523,outside_current_evaluation,outside current EER scripts and designated reference set,240,44290854,0.041249
+noisy-kisa/images/mixed-13537,outside_current_evaluation,outside current EER scripts and designated reference set,240,44288004,0.041246
+noisy-kisa/images/mixed-10513,current_evaluation,protocol evaluation images,240,44285494,0.041244
+noisy-kisa/images/mixed-13217,current_evaluation,protocol evaluation images,240,44285352,0.041244
+noisy-kisa/images/mixed-13567,outside_current_evaluation,outside current EER scripts and designated reference set,240,44283156,0.041242
+noisy-kisa/images/mixed-10531,current_evaluation,protocol evaluation images,240,44272518,0.041232
+noisy-kisa/images/mixed-10501,current_evaluation,protocol evaluation images,240,44269476,0.041229
+noisy-kisa/images/mixed-13219,current_evaluation,protocol evaluation images,240,44235868,0.041198
+noisy-kisa/images/mixed-10529,current_evaluation,protocol evaluation images,240,44231750,0.041194
+noisy-kisa/images/mixed-10559,current_evaluation,protocol evaluation images,240,44229962,0.041192
+noisy-kisa/images/g5-10531,current_evaluation,protocol evaluation images,240,41407392,0.038564
+noisy-kisa/images/g5-13523,outside_current_evaluation,outside current EER scripts and designated reference set,240,41406242,0.038563
+noisy-kisa/images/g5-13219,current_evaluation,protocol evaluation images,240,41406174,0.038563
+noisy-kisa/images/g5-13567,outside_current_evaluation,outside current EER scripts and designated reference set,240,41405952,0.038562
+noisy-kisa/images/g5-10559,current_evaluation,protocol evaluation images,240,41405750,0.038562
+noisy-kisa/images/g5-10529,current_evaluation,protocol evaluation images,240,41405132,0.038562
+noisy-kisa/images/g5-13513,training_reproduction_or_records,adapter training inputs,240,41404808,0.038561
+noisy-kisa/images/g5-10501,current_evaluation,protocol evaluation images,240,41403658,0.038560
+noisy-kisa/images/g5-13217,current_evaluation,protocol evaluation images,240,41403608,0.038560
+noisy-kisa/images/g5-13553,outside_current_evaluation,outside current EER scripts and designated reference set,240,41403034,0.038560
+noisy-kisa/images/g5-13537,outside_current_evaluation,outside current EER scripts and designated reference set,240,41403032,0.038560
+noisy-kisa/images/g5-10513,current_evaluation,protocol evaluation images,240,41399750,0.038557
+noisy-kisa/flx-source,outside_current_evaluation,outside current EER scripts and designated reference set,336,36622620,0.034107
+noisy-kisa/scores/trained,training_reproduction_or_records,historical measurements or inventory,144,35175867,0.032760
+noisy-kisa/scores/fixed,training_reproduction_or_records,historical measurements or inventory,144,35174058,0.032758
+noisy-kisa/images/impulse-10501,current_evaluation,protocol evaluation images,240,31745328,0.029565
+noisy-kisa/images/impulse-13537,outside_current_evaluation,outside current EER scripts and designated reference set,240,31745240,0.029565
+noisy-kisa/images/impulse-13567,outside_current_evaluation,outside current EER scripts and designated reference set,240,31745104,0.029565
+noisy-kisa/images/impulse-10559,current_evaluation,protocol evaluation images,240,31744806,0.029565
+noisy-kisa/images/impulse-10531,current_evaluation,protocol evaluation images,240,31744798,0.029565
+noisy-kisa/images/impulse-13219,current_evaluation,protocol evaluation images,240,31744346,0.029564
+noisy-kisa/images/impulse-13553,outside_current_evaluation,outside current EER scripts and designated reference set,240,31743766,0.029564
+noisy-kisa/images/impulse-13523,outside_current_evaluation,outside current EER scripts and designated reference set,240,31743280,0.029563
+noisy-kisa/images/impulse-13513,training_reproduction_or_records,adapter training inputs,240,31743004,0.029563
+noisy-kisa/images/impulse-10529,current_evaluation,protocol evaluation images,240,31742656,0.029563
+noisy-kisa/images/impulse-13217,current_evaluation,protocol evaluation images,240,31742414,0.029562
+noisy-kisa/images/impulse-10513,current_evaluation,protocol evaluation images,240,31741842,0.029562
+noisy-kisa/scores/gaussian-monitor-sensor-hard-gate,training_reproduction_or_records,historical measurements or inventory,108,26942755,0.025092
+noisy-kisa/scores/weight,training_reproduction_or_records,historical measurements or inventory,108,26195305,0.024396
+noisy-kisa/cache/all-fvc-noise-pair-review,outside_current_evaluation,outside current EER scripts and designated reference set,156,25875408,0.024098
+noisy-kisa/cache/pair-preprocessing-sensor-specific,outside_current_evaluation,outside current EER scripts and designated reference set,136,22558048,0.021009
+noisy-kisa/scores/geometry,training_reproduction_or_records,historical measurements or inventory,78,18465497,0.017197
+noisy-kisa/scores/trained-only,training_reproduction_or_records,historical measurements or inventory,78,18465478,0.017197
+noisy-kisa/research,current_evaluation,native evaluation programs and runtime,3,18118310,0.016874
+noisy-kisa/scores/pair-preprocessing-sensor-specific-full,training_reproduction_or_records,historical measurements or inventory,66,16559149,0.015422
+noisy-kisa/scores/pair-preprocessing-sensor-specific-0,training_reproduction_or_records,historical measurements or inventory,66,16559058,0.015422
+noisy-kisa/scores/pair-preprocessing-sensor-specific-1,training_reproduction_or_records,historical measurements or inventory,66,16559033,0.015422
+noisy-kisa/scores/pair-preproc-baseline-held-0,training_reproduction_or_records,historical measurements or inventory,66,15665851,0.014590
+noisy-kisa/scores/pair-preproc-baseline-held-1,training_reproduction_or_records,historical measurements or inventory,66,15665626,0.014590
+noisy-kisa/scores/eer-goal-current-1,current_evaluation,current cache or pair scores,62,14794529,0.013778
+noisy-kisa/cache/eer-goal-current,current_evaluation,current cache or pair scores,77,12798064,0.011919
+noisy-kisa/scores/center,training_reproduction_or_records,historical measurements or inventory,52,12062538,0.011234
+noisy-kisa/scores/median,training_reproduction_or_records,historical measurements or inventory,48,11726065,0.010921
+noisy-kisa/scores/none,training_reproduction_or_records,historical measurements or inventory,48,11725821,0.010921
+noisy-kisa/fvc-pair-preprocessing-trial,training_reproduction_or_records,"previous baseline results, coefficients or code",30,10698964,0.009964
+noisy-kisa/pdf-reader,outside_current_evaluation,outside current EER scripts and designated reference set,185,10546972,0.009823
+noisy-kisa/scores/pair-regression-sensor-specific-1,training_reproduction_or_records,historical measurements or inventory,42,10276697,0.009571
+noisy-kisa/scores/pair-regression-sensor-specific-full,training_reproduction_or_records,historical measurements or inventory,42,10276593,0.009571
+noisy-kisa/scores/pair-regression-sensor-specific-0,training_reproduction_or_records,historical measurements or inventory,42,10276482,0.009571
+noisy-kisa/scores/pair-regression-baseline-held-1,training_reproduction_or_records,historical measurements or inventory,42,9831298,0.009156
+noisy-kisa/scores/pair-regression-baseline-held-0,training_reproduction_or_records,historical measurements or inventory,42,9831127,0.009156
+noisy-kisa/legacy,outside_current_evaluation,outside current EER scripts and designated reference set,109,9554532,0.008898
+noisy-kisa/(root files),training_reproduction_or_records,historical measurements or inventory,35,9377891,0.008734
+app-results,outside_current_evaluation,separate workflows outside EER goal,2829,9347962,0.008706
+noisy-kisa/all-sensor-60,training_reproduction_or_records,adapter training inputs or historical results,118,7637309,0.007113
+noisy-kisa/scores/pair-preprocessing-second-median-0,training_reproduction_or_records,historical measurements or inventory,22,5542861,0.005162
+noisy-kisa/scores/pair-preprocessing-second-median-full,training_reproduction_or_records,historical measurements or inventory,22,5542801,0.005162
+noisy-kisa/scores/pair-preprocessing-second-median-1,training_reproduction_or_records,historical measurements or inventory,22,5542795,0.005162
+noisy-kisa/scores/pair-preprocessing-no-center-full,training_reproduction_or_records,historical measurements or inventory,22,5479302,0.005103
+noisy-kisa/scores/pair-preprocessing-no-center-1,training_reproduction_or_records,historical measurements or inventory,22,5479179,0.005103
+noisy-kisa/scores/pair-preprocessing-no-center-0,training_reproduction_or_records,historical measurements or inventory,22,5479085,0.005103
+noisy-kisa/cache/pair-preprocessing-second-median,outside_current_evaluation,outside current EER scripts and designated reference set,32,5307776,0.004943
+noisy-kisa/scores/pair-median-baseline-held-1,training_reproduction_or_records,historical measurements or inventory,22,5094991,0.004745
+noisy-kisa/scores/pair-median-baseline-held-0,training_reproduction_or_records,historical measurements or inventory,22,5094905,0.004745
+noisy-kisa/all-fvc-noise-pair-review,training_reproduction_or_records,historical measurements or inventory,12,5068465,0.004720
+noisy-kisa/fvc-pair-preprocessing-regression,training_reproduction_or_records,"previous baseline results, coefficients or code",5,5034189,0.004688
+noisy-kisa/scores/fvc2002-ablation-release,training_reproduction_or_records,historical measurements or inventory,22,4967368,0.004626
+noisy-kisa/scores/fvc2002-ablation-no-foreground,training_reproduction_or_records,historical measurements or inventory,22,4966604,0.004626
+noisy-kisa/scores/fvc2002-ablation-no-median,training_reproduction_or_records,historical measurements or inventory,22,4966358,0.004625
+noisy-kisa/cache/fvc2002-ablation-no-foreground,outside_current_evaluation,outside current EER scripts and designated reference set,22,3649096,0.003398
+noisy-kisa/cache/fvc2002-ablation-no-median,outside_current_evaluation,outside current EER scripts and designated reference set,22,3649096,0.003398
+noisy-kisa/cache/fvc2002-ablation-release,outside_current_evaluation,outside current EER scripts and designated reference set,22,3649096,0.003398
+noisy-kisa/cache/pair-preprocessing-no-center,outside_current_evaluation,outside current EER scripts and designated reference set,22,3649096,0.003398
+noisy-kisa/formatter,outside_current_evaluation,outside current EER scripts and designated reference set,18,3546892,0.003303
+noisy-kisa/scores/gaussian-check-gaussian-exposure-gate,training_reproduction_or_records,historical measurements or inventory,16,3527008,0.003285
+noisy-kisa/fvc2002-exposure-split-check,training_reproduction_or_records,"previous baseline results, coefficients or code",30,3178739,0.002960
+noisy-kisa/(root files),current_evaluation,capture manifest,8,3143019,0.002927
+report-reference,outside_current_evaluation,separate workflows outside EER goal,20,2698204,0.002513
+noisy-kisa/fvc-pair-median-control,training_reproduction_or_records,"previous baseline results, coefficients or code",5,2591061,0.002413
+noisy-kisa/scores/split-g40-1-exposure,training_reproduction_or_records,historical measurements or inventory,12,2567865,0.002392
+noisy-kisa/scores/held-g40-0-exposure,training_reproduction_or_records,historical measurements or inventory,12,2567850,0.002391
+noisy-kisa/scores/split-g40-1-baseline,training_reproduction_or_records,historical measurements or inventory,12,2567836,0.002391
+noisy-kisa/scores/held-g40-1-exposure,training_reproduction_or_records,historical measurements or inventory,12,2567833,0.002391
+noisy-kisa/scores/split-g40-2-exposure,training_reproduction_or_records,historical measurements or inventory,12,2567820,0.002391
+noisy-kisa/scores/split-g40-0-baseline,training_reproduction_or_records,historical measurements or inventory,12,2567807,0.002391
+noisy-kisa/scores/held-g40-1-mined,training_reproduction_or_records,historical measurements or inventory,12,2567805,0.002391
+noisy-kisa/scores/split-g40-2-baseline,training_reproduction_or_records,historical measurements or inventory,12,2567798,0.002391
+noisy-kisa/scores/split-g40-3-baseline,training_reproduction_or_records,historical measurements or inventory,12,2567790,0.002391
+noisy-kisa/scores/held-g40-0-mined,training_reproduction_or_records,historical measurements or inventory,12,2567786,0.002391
+noisy-kisa/scores/held-g40-0-baseline,training_reproduction_or_records,historical measurements or inventory,12,2567773,0.002391
+noisy-kisa/scores/split-g40-3-exposure,training_reproduction_or_records,historical measurements or inventory,12,2567753,0.002391
+noisy-kisa/scores/split-g40-0-exposure,training_reproduction_or_records,historical measurements or inventory,12,2567751,0.002391
+noisy-kisa/scores/held-g40-1-baseline,training_reproduction_or_records,historical measurements or inventory,12,2567741,0.002391
+noisy-kisa/scores/gaussian-target-sensor-hard-gate,training_reproduction_or_records,historical measurements or inventory,10,2399253,0.002234
+noisy-kisa/scores/gaussian-target-gaussian-mined-gate,training_reproduction_or_records,historical measurements or inventory,10,2399080,0.002234
+noisy-kisa/fvc2002-adapter-60,training_reproduction_or_records,"previous baseline results, coefficients or code",40,1722149,0.001604
+noisy-kisa/all-sensor-60,current_evaluation,imported evaluation code or adapter coefficients,2,1467574,0.001367
+noisy-kisa/fvc2002-held-strong-mining,training_reproduction_or_records,"previous baseline results, coefficients or code",9,1465908,0.001365
+noisy-kisa/scores/sensor-development-sensor-hard-gate,training_reproduction_or_records,historical measurements or inventory,10,1465227,0.001365
+noisy-kisa/cache/eer-goal-narrower-direction,current_evaluation,current cache or pair scores,8,1326944,0.001236
+noisy-kisa/cache/eer-goal-release,current_evaluation,current cache or pair scores,8,1326944,0.001236
+noisy-kisa/cache/eer-goal-roi,current_evaluation,current cache or pair scores,8,1326944,0.001236
+noisy-kisa/cache/eer-goal-weaker-direction,current_evaluation,current cache or pair scores,8,1326944,0.001236
+noisy-kisa/scores/eer-goal-roi-1,current_evaluation,current cache or pair scores,6,1294132,0.001205
+noisy-kisa/scores/eer-goal-narrower-direction-1,current_evaluation,current cache or pair scores,6,1243185,0.001158
+noisy-kisa/scores/eer-goal-weaker-direction-1,current_evaluation,current cache or pair scores,6,1243134,0.001158
+noisy-kisa/cache/fvc-noise-candidate-parity,outside_current_evaluation,outside current EER scripts and designated reference set,6,995208,0.000927
+noisy-kisa/scores/id-a,training_reproduction_or_records,historical measurements or inventory,8,985331,0.000918
+noisy-kisa/scores/eer-goal-release-1,current_evaluation,current cache or pair scores,4,699498,0.000651
+noisy-kisa/scores/eer-goal-less-center-1,current_evaluation,current cache or pair scores,4,699471,0.000651
+noisy-kisa/cache/benchmark-release-clean,outside_current_evaluation,outside current EER scripts and designated reference set,4,663472,0.000618
+noisy-kisa/cache/eer-goal-less-center,current_evaluation,current cache or pair scores,4,663472,0.000618
+noisy-kisa/cache/lowfar-release,outside_current_evaluation,outside current EER scripts and designated reference set,4,663472,0.000618
+noisy-kisa/scores/lowfar-release,training_reproduction_or_records,historical measurements or inventory,4,635539,0.000592
+noisy-kisa/lowfar-study,outside_current_evaluation,outside current EER scripts and designated reference set,4,591172,0.000551
+noisy-kisa/scores/benchmark-release,training_reproduction_or_records,historical measurements or inventory,6,505605,0.000471
+noisy-kisa/scores/benchmark-build,training_reproduction_or_records,historical measurements or inventory,6,505599,0.000471
+noisy-kisa/scores/rebuilt-id-b,training_reproduction_or_records,historical measurements or inventory,6,505546,0.000471
+noisy-kisa/scores/presentation-ft-ordinary-gate,training_reproduction_or_records,historical measurements or inventory,6,505533,0.000471
+noisy-kisa/scores/eer-goal-current-full,current_evaluation,current cache or pair scores,6,505497,0.000471
+noisy-kisa/scores/sensor-probe,training_reproduction_or_records,historical measurements or inventory,6,505493,0.000471
+noisy-kisa/scores/eer-goal-release-full,current_evaluation,current cache or pair scores,6,505461,0.000471
+noisy-kisa/fvc2002-adapter-60,current_evaluation,imported evaluation code or adapter coefficients,2,487323,0.000454
+noisy-kisa/scores/coherence-role-parity,training_reproduction_or_records,historical measurements or inventory,2,467064,0.000435
+noisy-kisa/cache/lowfar-center,outside_current_evaluation,outside current EER scripts and designated reference set,2,331736,0.000309
+noisy-kisa/cache/lowfar-center-roll,outside_current_evaluation,outside current EER scripts and designated reference set,2,331736,0.000309
+noisy-kisa/fvc2002-exposure-split-check,outside_current_evaluation,outside current EER scripts and designated reference set,1,229376,0.000214
+noisy-kisa/scores/benchmark-prior-60,training_reproduction_or_records,historical measurements or inventory,2,168633,0.000157
+noisy-kisa/scores/adapter60-baseline,training_reproduction_or_records,historical measurements or inventory,2,168606,0.000157
+noisy-kisa/scores/adapter60-continued,training_reproduction_or_records,historical measurements or inventory,2,168597,0.000157
+noisy-kisa/scores/adapter60-held-control,training_reproduction_or_records,historical measurements or inventory,2,168592,0.000157
+noisy-kisa/scores/adapter60-reverse-control,training_reproduction_or_records,historical measurements or inventory,2,168592,0.000157
+noisy-kisa/scores/lowfar-center-roll,training_reproduction_or_records,historical measurements or inventory,2,168580,0.000157
+noisy-kisa/scores/lowfar-center,training_reproduction_or_records,historical measurements or inventory,2,168575,0.000157
+noisy-kisa/fvc2002-exposure-split-check,current_evaluation,imported evaluation code or adapter coefficients,1,53102,0.000049
+noisy-kisa/fvc2002-preprocessing-ablation,training_reproduction_or_records,"previous baseline results, coefficients or code",6,29103,0.000027
+noisy-kisa/timing,outside_current_evaluation,outside current EER scripts and designated reference set,13,10318,0.000010
+noisy-kisa/fvc-pair-preprocessing-trial,current_evaluation,imported evaluation code or adapter coefficients,1,7575,0.000007
+visualizations,outside_current_evaluation,separate workflows outside EER goal,1,1536,0.000001
+release-verification-20261127,outside_current_evaluation,separate workflows outside EER goal,2,784,0.000001

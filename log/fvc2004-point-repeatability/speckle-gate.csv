@@ -1,0 +1,11 @@
+hold_a,hold_b,bin,branch,klass,reference,passed,why
+102,104,0,texture,genuine,73.13498205311731,0,held-dev replication failed
+102,106,0,texture,genuine,73.3962228598372,1,both seeds
+102,108,,,,,0,no qualifying training hypothesis
+102,110,0,texture,genuine,79.12150340275105,0,held-dev replication failed
+104,106,2,texture,impostor,95.5604547633563,1,both seeds
+104,108,2,texture,impostor,99.87651007409691,0,held-dev replication failed
+104,110,2,texture,impostor,96.71240311247347,1,both seeds
+106,108,2,texture,impostor,100.528332998439,0,held-dev replication failed
+106,110,2,texture,impostor,97.04831794758763,0,held-dev replication failed
+108,110,2,texture,impostor,100.43077486065444,0,held-dev replication failed

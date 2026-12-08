@@ -1,0 +1,65 @@
+﻿path,before_bytes,delete_bytes,retained_files,reason,record
+C:\Users\hajaemin\Desktop\Advanced_OOP\experiments\noisy-kisa\dll\adapter-holdout-0-20,279136136,279136136,0,"Inactive in current EER program; score, decision and exact replay verified",cleanup-manifest.csv
+C:\Users\hajaemin\Desktop\Advanced_OOP\experiments\noisy-kisa\dll\adapter-holdout-1-20,279136136,279136136,0,"Inactive in current EER program; score, decision and exact replay verified",cleanup-manifest.csv
+C:\Users\hajaemin\Desktop\Advanced_OOP\experiments\noisy-kisa\dll\adapter60-continued,279136136,279136136,0,"Inactive in current EER program; score, decision and exact replay verified",cleanup-manifest.csv
+C:\Users\hajaemin\Desktop\Advanced_OOP\experiments\noisy-kisa\dll\adapter60-held-control,279136136,279136136,0,"Inactive in current EER program; score, decision and exact replay verified",cleanup-manifest.csv
+C:\Users\hajaemin\Desktop\Advanced_OOP\experiments\noisy-kisa\dll\adapter60-reverse-control,279136136,279136136,0,"Inactive in current EER program; score, decision and exact replay verified",cleanup-manifest.csv
+C:\Users\hajaemin\Desktop\Advanced_OOP\experiments\noisy-kisa\dll\baseline,283072366,279055269,2,"Inactive in current EER program; score, decision and exact replay verified",cleanup-manifest.csv
+C:\Users\hajaemin\Desktop\Advanced_OOP\experiments\noisy-kisa\dll\center,279062028,279062028,0,"Inactive in current EER program; score, decision and exact replay verified",cleanup-manifest.csv
+C:\Users\hajaemin\Desktop\Advanced_OOP\experiments\noisy-kisa\dll\clean-tuning-frozen,279067258,279067258,0,"Inactive in current EER program; score, decision and exact replay verified",cleanup-manifest.csv
+C:\Users\hajaemin\Desktop\Advanced_OOP\experiments\noisy-kisa\dll\clean-tuning-hard-0,279067258,279067258,0,"Inactive in current EER program; score, decision and exact replay verified",cleanup-manifest.csv
+C:\Users\hajaemin\Desktop\Advanced_OOP\experiments\noisy-kisa\dll\clean-tuning-hard-1,279067258,279067258,0,"Inactive in current EER program; score, decision and exact replay verified",cleanup-manifest.csv
+C:\Users\hajaemin\Desktop\Advanced_OOP\experiments\noisy-kisa\dll\coherence-018-exposure-20-gate,279067654,279067654,0,"Inactive in current EER program; score, decision and exact replay verified",cleanup-manifest.csv
+C:\Users\hajaemin\Desktop\Advanced_OOP\experiments\noisy-kisa\dll\fixed,279064170,279064170,0,"Inactive in current EER program; score, decision and exact replay verified",cleanup-manifest.csv
+C:\Users\hajaemin\Desktop\Advanced_OOP\experiments\noisy-kisa\dll\ft-ordinary-gate,279067650,279067650,0,"Inactive in current EER program; score, decision and exact replay verified",cleanup-manifest.csv
+C:\Users\hajaemin\Desktop\Advanced_OOP\experiments\noisy-kisa\dll\fvc-benchmark-adapters,279267395,279267395,0,"Inactive in current EER program; score, decision and exact replay verified",cleanup-manifest.csv
+C:\Users\hajaemin\Desktop\Advanced_OOP\experiments\noisy-kisa\dll\fvc2002-adapter-clean,279136136,279136136,0,"Inactive in current EER program; score, decision and exact replay verified",cleanup-manifest.csv
+C:\Users\hajaemin\Desktop\Advanced_OOP\experiments\noisy-kisa\dll\fvc2002-adapter-mixed,279136136,279136136,0,"Inactive in current EER program; score, decision and exact replay verified",cleanup-manifest.csv
+C:\Users\hajaemin\Desktop\Advanced_OOP\experiments\noisy-kisa\dll\geometry,284226510,284226510,0,"Inactive in current EER program; score, decision and exact replay verified",cleanup-manifest.csv
+C:\Users\hajaemin\Desktop\Advanced_OOP\experiments\noisy-kisa\dll\held-baseline-0-independent,279061532,279061532,0,"Inactive in current EER program; score, decision and exact replay verified",cleanup-manifest.csv
+C:\Users\hajaemin\Desktop\Advanced_OOP\experiments\noisy-kisa\dll\held-baseline-0-old,279061532,279061532,0,"Inactive in current EER program; score, decision and exact replay verified",cleanup-manifest.csv
+C:\Users\hajaemin\Desktop\Advanced_OOP\experiments\noisy-kisa\dll\held-baseline-1-old,279061532,279061532,0,"Inactive in current EER program; score, decision and exact replay verified",cleanup-manifest.csv
+C:\Users\hajaemin\Desktop\Advanced_OOP\experiments\noisy-kisa\dll\held-baseline-2-old,279061532,279061532,0,"Inactive in current EER program; score, decision and exact replay verified",cleanup-manifest.csv
+C:\Users\hajaemin\Desktop\Advanced_OOP\experiments\noisy-kisa\dll\held-baseline-3-old,279061532,279061532,0,"Inactive in current EER program; score, decision and exact replay verified",cleanup-manifest.csv
+C:\Users\hajaemin\Desktop\Advanced_OOP\experiments\noisy-kisa\dll\held-fixed-0-independent,279061532,279061532,0,"Inactive in current EER program; score, decision and exact replay verified",cleanup-manifest.csv
+C:\Users\hajaemin\Desktop\Advanced_OOP\experiments\noisy-kisa\dll\held-fixed-1-independent,279063162,279063162,0,"Inactive in current EER program; score, decision and exact replay verified",cleanup-manifest.csv
+C:\Users\hajaemin\Desktop\Advanced_OOP\experiments\noisy-kisa\dll\held-fixed-2-independent,279063162,279063162,0,"Inactive in current EER program; score, decision and exact replay verified",cleanup-manifest.csv
+C:\Users\hajaemin\Desktop\Advanced_OOP\experiments\noisy-kisa\dll\held-fixed-3-independent,279064186,279064186,0,"Inactive in current EER program; score, decision and exact replay verified",cleanup-manifest.csv
+C:\Users\hajaemin\Desktop\Advanced_OOP\experiments\noisy-kisa\dll\id-a,279064186,279064186,0,"Inactive in current EER program; score, decision and exact replay verified",cleanup-manifest.csv
+C:\Users\hajaemin\Desktop\Advanced_OOP\experiments\noisy-kisa\dll\id-b,279064186,279064186,0,"Inactive in current EER program; score, decision and exact replay verified",cleanup-manifest.csv
+C:\Users\hajaemin\Desktop\Advanced_OOP\experiments\noisy-kisa\dll\lowfar-center,279136648,279136648,0,"Inactive in current EER program; score, decision and exact replay verified",cleanup-manifest.csv
+C:\Users\hajaemin\Desktop\Advanced_OOP\experiments\noisy-kisa\dll\lowfar-center-roll,279136648,279136648,0,"Inactive in current EER program; score, decision and exact replay verified",cleanup-manifest.csv
+C:\Users\hajaemin\Desktop\Advanced_OOP\experiments\noisy-kisa\dll\median,279063146,279063146,0,"Inactive in current EER program; score, decision and exact replay verified",cleanup-manifest.csv
+C:\Users\hajaemin\Desktop\Advanced_OOP\experiments\noisy-kisa\dll\none,279061516,279061516,0,"Inactive in current EER program; score, decision and exact replay verified",cleanup-manifest.csv
+C:\Users\hajaemin\Desktop\Advanced_OOP\experiments\noisy-kisa\dll\refined-hard,279064186,279064186,0,"Inactive in current EER program; score, decision and exact replay verified",cleanup-manifest.csv
+C:\Users\hajaemin\Desktop\Advanced_OOP\experiments\noisy-kisa\dll\sensor-hard,279064698,279064698,0,"Inactive in current EER program; score, decision and exact replay verified",cleanup-manifest.csv
+C:\Users\hajaemin\Desktop\Advanced_OOP\experiments\noisy-kisa\dll\sensor-hard-gate,279067650,279067650,0,"Inactive in current EER program; score, decision and exact replay verified",cleanup-manifest.csv
+C:\Users\hajaemin\Desktop\Advanced_OOP\experiments\noisy-kisa\dll\trained,279064186,279064186,0,"Inactive in current EER program; score, decision and exact replay verified",cleanup-manifest.csv
+C:\Users\hajaemin\Desktop\Advanced_OOP\experiments\noisy-kisa\dll\trained-only,279061532,279061532,0,"Inactive in current EER program; score, decision and exact replay verified",cleanup-manifest.csv
+C:\Users\hajaemin\Desktop\Advanced_OOP\experiments\noisy-kisa\dll\weight,279061516,279061516,0,"Inactive in current EER program; score, decision and exact replay verified",cleanup-manifest.csv
+C:\Users\hajaemin\Desktop\Advanced_OOP\experiments\noisy-kisa\images\g20-13523,48572994,48572994,0,Native generator and seed manifest verified; retired seed,cleanup-manifest.csv
+C:\Users\hajaemin\Desktop\Advanced_OOP\experiments\noisy-kisa\images\g40-13523,50560028,50560028,0,Native generator and seed manifest verified; retired seed,cleanup-manifest.csv
+C:\Users\hajaemin\Desktop\Advanced_OOP\experiments\noisy-kisa\images\g5-13523,41406242,41406242,0,Native generator and seed manifest verified; retired seed,cleanup-manifest.csv
+C:\Users\hajaemin\Desktop\Advanced_OOP\experiments\noisy-kisa\images\impulse-13523,31743280,31743280,0,Native generator and seed manifest verified; retired seed,cleanup-manifest.csv
+C:\Users\hajaemin\Desktop\Advanced_OOP\experiments\noisy-kisa\images\mixed-13523,44290854,44290854,0,Native generator and seed manifest verified; retired seed,cleanup-manifest.csv
+C:\Users\hajaemin\Desktop\Advanced_OOP\experiments\noisy-kisa\images\speckle-13523,49094068,49094068,0,Native generator and seed manifest verified; retired seed,cleanup-manifest.csv
+C:\Users\hajaemin\Desktop\Advanced_OOP\experiments\noisy-kisa\images\g20-13537,48580240,48580240,0,Native generator and seed manifest verified; retired seed,cleanup-manifest.csv
+C:\Users\hajaemin\Desktop\Advanced_OOP\experiments\noisy-kisa\images\g40-13537,50565412,50565412,0,Native generator and seed manifest verified; retired seed,cleanup-manifest.csv
+C:\Users\hajaemin\Desktop\Advanced_OOP\experiments\noisy-kisa\images\g5-13537,41403032,41403032,0,Native generator and seed manifest verified; retired seed,cleanup-manifest.csv
+C:\Users\hajaemin\Desktop\Advanced_OOP\experiments\noisy-kisa\images\impulse-13537,31745240,31745240,0,Native generator and seed manifest verified; retired seed,cleanup-manifest.csv
+C:\Users\hajaemin\Desktop\Advanced_OOP\experiments\noisy-kisa\images\mixed-13537,44288004,44288004,0,Native generator and seed manifest verified; retired seed,cleanup-manifest.csv
+C:\Users\hajaemin\Desktop\Advanced_OOP\experiments\noisy-kisa\images\speckle-13537,49101090,49101090,0,Native generator and seed manifest verified; retired seed,cleanup-manifest.csv
+C:\Users\hajaemin\Desktop\Advanced_OOP\experiments\noisy-kisa\images\g20-13553,48581550,48581550,0,Native generator and seed manifest verified; retired seed,cleanup-manifest.csv
+C:\Users\hajaemin\Desktop\Advanced_OOP\experiments\noisy-kisa\images\g40-13553,50562426,50562426,0,Native generator and seed manifest verified; retired seed,cleanup-manifest.csv
+C:\Users\hajaemin\Desktop\Advanced_OOP\experiments\noisy-kisa\images\g5-13553,41403034,41403034,0,Native generator and seed manifest verified; retired seed,cleanup-manifest.csv
+C:\Users\hajaemin\Desktop\Advanced_OOP\experiments\noisy-kisa\images\impulse-13553,31743766,31743766,0,Native generator and seed manifest verified; retired seed,cleanup-manifest.csv
+C:\Users\hajaemin\Desktop\Advanced_OOP\experiments\noisy-kisa\images\mixed-13553,44296060,44296060,0,Native generator and seed manifest verified; retired seed,cleanup-manifest.csv
+C:\Users\hajaemin\Desktop\Advanced_OOP\experiments\noisy-kisa\images\speckle-13553,49089644,49089644,0,Native generator and seed manifest verified; retired seed,cleanup-manifest.csv
+C:\Users\hajaemin\Desktop\Advanced_OOP\experiments\noisy-kisa\images\g20-13567,48575592,48575592,0,Native generator and seed manifest verified; retired seed,cleanup-manifest.csv
+C:\Users\hajaemin\Desktop\Advanced_OOP\experiments\noisy-kisa\images\g40-13567,50565914,50565914,0,Native generator and seed manifest verified; retired seed,cleanup-manifest.csv
+C:\Users\hajaemin\Desktop\Advanced_OOP\experiments\noisy-kisa\images\g5-13567,41405952,41405952,0,Native generator and seed manifest verified; retired seed,cleanup-manifest.csv
+C:\Users\hajaemin\Desktop\Advanced_OOP\experiments\noisy-kisa\images\impulse-13567,31745104,31745104,0,Native generator and seed manifest verified; retired seed,cleanup-manifest.csv
+C:\Users\hajaemin\Desktop\Advanced_OOP\experiments\noisy-kisa\images\mixed-13567,44283156,44283156,0,Native generator and seed manifest verified; retired seed,cleanup-manifest.csv
+C:\Users\hajaemin\Desktop\Advanced_OOP\experiments\noisy-kisa\images\speckle-13567,49089698,49089698,0,Native generator and seed manifest verified; retired seed,cleanup-manifest.csv
+C:\Users\hajaemin\Desktop\Advanced_OOP\experiments\noisy-kisa\training,3447899043,3182030604,22,Historical intermediate with verified exact replay,cleanup-manifest.csv
+C:\Users\hajaemin\Desktop\Advanced_OOP\experiments\noisy-kisa\fvc2002-clean-tuning,2127100886,2121354457,37,Historical intermediate with verified exact replay,cleanup-manifest.csv

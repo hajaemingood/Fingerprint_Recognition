@@ -1,0 +1,27 @@
+db,split,arm,mode,seed,direction,measure,eer_pct,eer_threshold,genuine,impostor,fa,fr,far_pct,frr_pct,extract_failures,compare_failures
+FVC2004_DB1_B,development 10 held-two folds pooled,dist,clean,0,both,offline from deployed branch scores,2.8348214285714284,0.855,560,640,26,23,4.0625,4.107142857142857,0,0
+FVC2004_DB1_B,development 10 held-two folds pooled,50-50,clean,0,both,offline from deployed branch scores,3.7388392857142856,0.86,560,640,36,20,5.625,3.5714285714285716,0,0
+FVC2004_DB1_B,development 10 held-two folds pooled,dist,g5,13217,both,offline from deployed branch scores,2.399553571428571,0.855,560,640,26,21,4.0625,3.75,0,0
+FVC2004_DB1_B,development 10 held-two folds pooled,50-50,g5,13217,both,offline from deployed branch scores,3.7388392857142856,0.861,560,640,39,20,6.09375,3.5714285714285716,0,0
+FVC2004_DB1_B,development 10 held-two folds pooled,dist,g20,13217,both,offline from deployed branch scores,2.9910714285714284,0.851,560,640,27,29,4.21875,5.178571428571429,0,0
+FVC2004_DB1_B,development 10 held-two folds pooled,50-50,g20,13217,both,offline from deployed branch scores,4.129464285714286,0.853,560,640,38,25,5.9375,4.464285714285714,0,0
+FVC2004_DB1_B,development 10 held-two folds pooled,dist,g40,13217,both,offline from deployed branch scores,4.252232142857143,0.815,560,640,15,67,2.34375,11.964285714285714,0,0
+FVC2004_DB1_B,development 10 held-two folds pooled,50-50,g40,13217,both,offline from deployed branch scores,6.060267857142857,0.821,560,640,26,54,4.0625,9.642857142857142,0,0
+FVC2004_DB1_B,development 10 held-two folds pooled,dist,impulse,13217,both,offline from deployed branch scores,3.5825892857142856,0.83,560,640,20,39,3.125,6.964285714285714,0,0
+FVC2004_DB1_B,development 10 held-two folds pooled,50-50,impulse,13217,both,offline from deployed branch scores,3.7388392857142856,0.854,560,640,32,27,5.0,4.821428571428571,0,0
+FVC2004_DB1_B,development 10 held-two folds pooled,dist,speckle,13217,both,offline from deployed branch scores,3.7388392857142856,0.814,560,640,14,57,2.1875,10.178571428571429,0,0
+FVC2004_DB1_B,development 10 held-two folds pooled,50-50,speckle,13217,both,offline from deployed branch scores,5.0,0.83,560,640,26,45,4.0625,8.035714285714286,0,0
+FVC2004_DB1_B,development 10 held-two folds pooled,dist,mixed,13217,both,offline from deployed branch scores,3.3816964285714284,0.815,560,640,11,54,1.71875,9.642857142857142,0,0
+FVC2004_DB1_B,development 10 held-two folds pooled,50-50,mixed,13217,both,offline from deployed branch scores,4.174107142857143,0.833,560,640,23,49,3.59375,8.75,0,0
+FVC2004_DB1_B,development 10 held-two folds pooled,dist,g5,13219,both,offline from deployed branch scores,2.8348214285714284,0.856,560,640,26,21,4.0625,3.75,0,0
+FVC2004_DB1_B,development 10 held-two folds pooled,50-50,g5,13219,both,offline from deployed branch scores,3.2254464285714284,0.859,560,640,37,20,5.78125,3.5714285714285716,0,0
+FVC2004_DB1_B,development 10 held-two folds pooled,dist,g20,13219,both,offline from deployed branch scores,2.912946428571429,0.846,560,640,22,27,3.4375,4.821428571428571,0,0
+FVC2004_DB1_B,development 10 held-two folds pooled,50-50,g20,13219,both,offline from deployed branch scores,3.5825892857142856,0.857,560,640,38,27,5.9375,4.821428571428571,0,0
+FVC2004_DB1_B,development 10 held-two folds pooled,dist,g40,13219,both,offline from deployed branch scores,5.0,0.814,560,640,18,67,2.8125,11.964285714285714,0,0
+FVC2004_DB1_B,development 10 held-two folds pooled,50-50,g40,13219,both,offline from deployed branch scores,6.060267857142857,0.829,560,640,24,48,3.75,8.571428571428571,0,0
+FVC2004_DB1_B,development 10 held-two folds pooled,dist,impulse,13219,both,offline from deployed branch scores,2.3214285714285716,0.826,560,640,13,42,2.03125,7.5,0,0
+FVC2004_DB1_B,development 10 held-two folds pooled,50-50,impulse,13219,both,offline from deployed branch scores,2.9910714285714284,0.847,560,640,26,30,4.0625,5.357142857142857,0,0
+FVC2004_DB1_B,development 10 held-two folds pooled,dist,speckle,13219,both,offline from deployed branch scores,4.564732142857143,0.816,560,640,17,57,2.65625,10.178571428571429,0,0
+FVC2004_DB1_B,development 10 held-two folds pooled,50-50,speckle,13219,both,offline from deployed branch scores,5.825892857142858,0.836,560,640,35,41,5.46875,7.321428571428571,0,0
+FVC2004_DB1_B,development 10 held-two folds pooled,dist,mixed,13219,both,offline from deployed branch scores,3.660714285714285,0.831,560,640,21,56,3.28125,10.0,0,0
+FVC2004_DB1_B,development 10 held-two folds pooled,50-50,mixed,13219,both,offline from deployed branch scores,4.564732142857143,0.845,560,640,32,28,5.0,5.0,0,0

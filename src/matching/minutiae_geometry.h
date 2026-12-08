@@ -102,8 +102,18 @@ struct MatchEvidence {
     double foregroundOverlap = 0;
     bool aligned = false;
 };
-inline Match directed(const Map &a, const Map &b, MatchEvidence* evidence = nullptr) {
+struct AlignmentTrace {
+    size_t sourceAnchor = 0, targetAnchor = 0;
+    std::array<bool, 36> matchedTargets{};
+};
+inline Match directed(const Map &a, const Map &b, MatchEvidence* evidence = nullptr,
+                      AlignmentTrace* trace = nullptr) {
     Match best;
+    MatchEvidence scratch;
+    if (trace) {
+        *trace = {};
+        if (!evidence) evidence = &scratch;
+    }
     if (evidence) *evidence = {};
     double bestEvidence = -1;
     if (a.points.size() < 6 || b.points.size() < 6)
@@ -160,6 +170,7 @@ inline Match directed(const Map &a, const Map &b, MatchEvidence* evidence = null
                     overlap += b.inside(q.x+c*dx-s*dy, q.y+s*dx+c*dy);
                 }
                 *evidence = {support, agreeingTypes, active ? double(overlap)/active : 0., true};
+                if (trace) *trace = {i, j, used};
             }
         }
     return best;

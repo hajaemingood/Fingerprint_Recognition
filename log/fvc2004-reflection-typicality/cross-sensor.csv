@@ -1,0 +1,5 @@
+mode,seed,sensor_a,sensor_b,directed_pairs,score_differences
+clean,0,FVC2000_DB3_B,FVC2004_DB1_B,50,0
+clean,0,FVC2002_DB2_B,FVC2004_DB1_B,50,0
+impulse,13217,FVC2000_DB3_B,FVC2004_DB1_B,50,0
+impulse,13217,FVC2002_DB2_B,FVC2004_DB1_B,50,0

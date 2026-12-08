@@ -1,0 +1,9 @@
+{
+  "winner": "half",
+  "protocol": "e04d99bb3fa56d6db3b1551784dcee2375638a9e63e50158ec5c752bcd757d70",
+  "selection": "edbe66138f0444f00608675bbc097d4749477b17795714a4ff08b7a1632b0281",
+  "controls": "c55bf187500c4561431c97c3ed09a4f2bb16c1f47623fdca2c509e36d365ca3d",
+  "development_dll": "eacddcfb450d03ca04fdc4dd80f8d9fcf71ce6e25bd854a39a3d752afd635863",
+  "native_checks": 115200,
+  "pair_archive": "bd06460763a10b26dc6f2c3b17df05b9d07f1595b06c3076721181fb1e20a538"
+}

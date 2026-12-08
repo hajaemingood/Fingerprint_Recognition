@@ -1,0 +1,18 @@
+{
+  "experiments_bytes": 19547804020,
+  "drive_free_bytes": 48669982720,
+  "folders": {
+    "app-results": 9347962,
+    "augmentation": 999994422,
+    "cpp-validation": 265170254,
+    "dependencies": 1214006652,
+    "eer-preprocessing-review": 265226300,
+    "evaluation": 261047339,
+    "evaluator": 265345031,
+    "noisy-kisa": 15979405711,
+    "release-id-b": 285559825,
+    "release-verification-20261127": 784,
+    "report-reference": 2698204,
+    "visualizations": 1536
+  }
+}

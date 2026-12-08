@@ -1,0 +1,931 @@
+arm,split,db,mode,seed,cutoff,eer_pct,eer_threshold,genuine,impostor,fa,fr,far_pct,frr_pct,extract_failures,compare_failures,score_differences,source
+dist,held-5,FVC2000_DB3_B,clean,0,833,0.078125,0.829,140,640,0,2,0.0,1.4285714285714286,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,held-5,FVC2000_DB3_B,clean,0,833,0.078125,0.829,140,640,0,2,0.0,1.4285714285714286,0,0,0,direct KISA_Compare with verified archived templates
+dist,all-10,FVC2000_DB3_B,clean,0,833,0.8258928571428572,0.832,280,2880,26,3,0.9027777777777778,1.0714285714285714,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,all-10,FVC2000_DB3_B,clean,0,833,0.8258928571428572,0.832,280,2880,26,3,0.9027777777777778,1.0714285714285714,0,0,0,direct KISA_Compare with verified archived templates
+dist,held-5,FVC2000_DB3_B,g5,10501,833,0.15625,0.821,140,640,0,4,0.0,2.857142857142857,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,held-5,FVC2000_DB3_B,g5,10501,833,0.15625,0.821,140,640,0,4,0.0,2.857142857142857,0,0,0,direct KISA_Compare with verified archived templates
+dist,all-10,FVC2000_DB3_B,g5,10501,833,0.8779761904761905,0.828,280,2880,26,7,0.9027777777777778,2.5,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,all-10,FVC2000_DB3_B,g5,10501,833,0.8779761904761905,0.828,280,2880,26,7,0.9027777777777778,2.5,0,0,0,direct KISA_Compare with verified archived templates
+dist,held-5,FVC2000_DB3_B,g5,10513,833,0.15625,0.824,140,640,1,2,0.15625,1.4285714285714286,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,held-5,FVC2000_DB3_B,g5,10513,833,0.15625,0.824,140,640,1,2,0.15625,1.4285714285714286,0,0,0,direct KISA_Compare with verified archived templates
+dist,all-10,FVC2000_DB3_B,g5,10513,833,0.8779761904761905,0.83,280,2880,29,3,1.0069444444444444,1.0714285714285714,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,all-10,FVC2000_DB3_B,g5,10513,833,0.8779761904761905,0.83,280,2880,29,3,1.0069444444444444,1.0714285714285714,0,0,0,direct KISA_Compare with verified archived templates
+dist,held-5,FVC2000_DB3_B,g5,10529,833,0.0,0.832,140,640,0,1,0.0,0.7142857142857143,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,held-5,FVC2000_DB3_B,g5,10529,833,0.0,0.832,140,640,0,1,0.0,0.7142857142857143,0,0,0,direct KISA_Compare with verified archived templates
+dist,all-10,FVC2000_DB3_B,g5,10529,833,0.8606150793650794,0.832,280,2880,27,3,0.9375,1.0714285714285714,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,all-10,FVC2000_DB3_B,g5,10529,833,0.8606150793650794,0.832,280,2880,27,3,0.9375,1.0714285714285714,0,0,0,direct KISA_Compare with verified archived templates
+dist,held-5,FVC2000_DB3_B,g5,10531,833,0.6696428571428572,0.821,140,640,0,4,0.0,2.857142857142857,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,held-5,FVC2000_DB3_B,g5,10531,833,0.6696428571428572,0.821,140,640,0,4,0.0,2.857142857142857,0,0,0,direct KISA_Compare with verified archived templates
+dist,all-10,FVC2000_DB3_B,g5,10531,833,1.0739087301587302,0.829,280,2880,27,5,0.9375,1.7857142857142858,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,all-10,FVC2000_DB3_B,g5,10531,833,1.0739087301587302,0.829,280,2880,27,5,0.9375,1.7857142857142858,0,0,0,direct KISA_Compare with verified archived templates
+dist,held-5,FVC2000_DB3_B,g5,10559,833,0.0,0.826,140,640,0,4,0.0,2.857142857142857,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,held-5,FVC2000_DB3_B,g5,10559,833,0.0,0.826,140,640,0,4,0.0,2.857142857142857,0,0,0,direct KISA_Compare with verified archived templates
+dist,all-10,FVC2000_DB3_B,g5,10559,833,0.8779761904761905,0.828,280,2880,26,5,0.9027777777777778,1.7857142857142858,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,all-10,FVC2000_DB3_B,g5,10559,833,0.8779761904761905,0.828,280,2880,26,5,0.9027777777777778,1.7857142857142858,0,0,0,direct KISA_Compare with verified archived templates
+dist,held-5,FVC2000_DB3_B,g20,10501,833,0.6696428571428572,0.823,140,640,1,2,0.15625,1.4285714285714286,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,held-5,FVC2000_DB3_B,g20,10501,833,0.6696428571428572,0.823,140,640,1,2,0.15625,1.4285714285714286,0,0,0,direct KISA_Compare with verified archived templates
+dist,all-10,FVC2000_DB3_B,g20,10501,833,1.5649801587301586,0.823,280,2880,35,6,1.2152777777777777,2.142857142857143,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,all-10,FVC2000_DB3_B,g20,10501,833,1.5649801587301586,0.823,280,2880,35,6,1.2152777777777777,2.142857142857143,0,0,0,direct KISA_Compare with verified archived templates
+dist,held-5,FVC2000_DB3_B,g20,10513,833,1.4174107142857142,0.815,140,640,1,2,0.15625,1.4285714285714286,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,held-5,FVC2000_DB3_B,g20,10513,833,1.4174107142857142,0.815,140,640,1,2,0.15625,1.4285714285714286,0,0,0,direct KISA_Compare with verified archived templates
+dist,all-10,FVC2000_DB3_B,g20,10513,833,1.8129960317460316,0.819,280,2880,28,6,0.9722222222222222,2.142857142857143,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,all-10,FVC2000_DB3_B,g20,10513,833,1.8129960317460316,0.819,280,2880,28,6,0.9722222222222222,2.142857142857143,0,0,0,direct KISA_Compare with verified archived templates
+dist,held-5,FVC2000_DB3_B,g20,10529,833,1.4174107142857142,0.811,140,640,0,2,0.0,1.4285714285714286,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,held-5,FVC2000_DB3_B,g20,10529,833,1.4174107142857142,0.811,140,640,0,2,0.0,1.4285714285714286,0,0,0,direct KISA_Compare with verified archived templates
+dist,all-10,FVC2000_DB3_B,g20,10529,833,1.7609126984126984,0.817,280,2880,27,7,0.9375,2.5,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,all-10,FVC2000_DB3_B,g20,10529,833,1.7609126984126984,0.817,280,2880,27,7,0.9375,2.5,0,0,0,direct KISA_Compare with verified archived templates
+dist,held-5,FVC2000_DB3_B,g20,10531,833,1.0602678571428572,0.811,140,640,0,2,0.0,1.4285714285714286,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,held-5,FVC2000_DB3_B,g20,10531,833,1.0602678571428572,0.811,140,640,0,2,0.0,1.4285714285714286,0,0,0,direct KISA_Compare with verified archived templates
+dist,all-10,FVC2000_DB3_B,g20,10531,833,1.7609126984126984,0.818,280,2880,30,7,1.0416666666666667,2.5,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,all-10,FVC2000_DB3_B,g20,10531,833,1.7609126984126984,0.818,280,2880,30,7,1.0416666666666667,2.5,0,0,0,direct KISA_Compare with verified archived templates
+dist,held-5,FVC2000_DB3_B,g20,10559,833,1.3392857142857144,0.813,140,640,0,3,0.0,2.142857142857143,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,held-5,FVC2000_DB3_B,g20,10559,833,1.3392857142857144,0.813,140,640,0,3,0.0,2.142857142857143,0,0,0,direct KISA_Compare with verified archived templates
+dist,all-10,FVC2000_DB3_B,g20,10559,833,1.7782738095238095,0.816,280,2880,25,8,0.8680555555555556,2.857142857142857,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,all-10,FVC2000_DB3_B,g20,10559,833,1.7782738095238095,0.816,280,2880,25,8,0.8680555555555556,2.857142857142857,0,0,0,direct KISA_Compare with verified archived templates
+dist,held-5,FVC2000_DB3_B,g40,10501,833,0.078125,0.83,140,640,1,1,0.15625,0.7142857142857143,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,held-5,FVC2000_DB3_B,g40,10501,833,0.078125,0.83,140,640,1,1,0.15625,0.7142857142857143,0,0,0,direct KISA_Compare with verified archived templates
+dist,all-10,FVC2000_DB3_B,g40,10501,833,0.8432539682539683,0.841,280,2880,33,2,1.1458333333333333,0.7142857142857143,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,all-10,FVC2000_DB3_B,g40,10501,833,0.8432539682539683,0.841,280,2880,33,2,1.1458333333333333,0.7142857142857143,0,0,0,direct KISA_Compare with verified archived templates
+dist,held-5,FVC2000_DB3_B,g40,10513,833,0.0,0.855,140,640,1,0,0.15625,0.0,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,held-5,FVC2000_DB3_B,g40,10513,833,0.0,0.855,140,640,1,0,0.15625,0.0,0,0,0,direct KISA_Compare with verified archived templates
+dist,all-10,FVC2000_DB3_B,g40,10513,833,0.7911706349206349,0.853,280,2880,37,0,1.2847222222222223,0.0,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,all-10,FVC2000_DB3_B,g40,10513,833,0.7911706349206349,0.853,280,2880,37,0,1.2847222222222223,0.0,0,0,0,direct KISA_Compare with verified archived templates
+dist,held-5,FVC2000_DB3_B,g40,10529,833,0.0,0.842,140,640,1,0,0.15625,0.0,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,held-5,FVC2000_DB3_B,g40,10529,833,0.0,0.842,140,640,1,0,0.15625,0.0,0,0,0,direct KISA_Compare with verified archived templates
+dist,all-10,FVC2000_DB3_B,g40,10529,833,0.8258928571428572,0.849,280,2880,33,0,1.1458333333333333,0.0,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,all-10,FVC2000_DB3_B,g40,10529,833,0.8258928571428572,0.849,280,2880,33,0,1.1458333333333333,0.0,0,0,0,direct KISA_Compare with verified archived templates
+dist,held-5,FVC2000_DB3_B,g40,10531,833,0.0,0.873,140,640,3,0,0.46875,0.0,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,held-5,FVC2000_DB3_B,g40,10531,833,0.0,0.873,140,640,3,0,0.46875,0.0,0,0,0,direct KISA_Compare with verified archived templates
+dist,all-10,FVC2000_DB3_B,g40,10531,833,0.8779761904761905,0.847,280,2880,38,0,1.3194444444444444,0.0,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,all-10,FVC2000_DB3_B,g40,10531,833,0.8779761904761905,0.847,280,2880,38,0,1.3194444444444444,0.0,0,0,0,direct KISA_Compare with verified archived templates
+dist,held-5,FVC2000_DB3_B,g40,10559,833,0.0,0.873,140,640,3,0,0.46875,0.0,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,held-5,FVC2000_DB3_B,g40,10559,833,0.0,0.873,140,640,3,0,0.46875,0.0,0,0,0,direct KISA_Compare with verified archived templates
+dist,all-10,FVC2000_DB3_B,g40,10559,833,0.8779761904761905,0.841,280,2880,38,1,1.3194444444444444,0.35714285714285715,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,all-10,FVC2000_DB3_B,g40,10559,833,0.8779761904761905,0.841,280,2880,38,1,1.3194444444444444,0.35714285714285715,0,0,0,direct KISA_Compare with verified archived templates
+dist,held-5,FVC2000_DB3_B,impulse,10501,833,0.9040178571428571,0.827,140,640,4,3,0.625,2.142857142857143,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,held-5,FVC2000_DB3_B,impulse,10501,833,0.9040178571428571,0.827,140,640,4,3,0.625,2.142857142857143,0,0,0,direct KISA_Compare with verified archived templates
+dist,all-10,FVC2000_DB3_B,impulse,10501,833,1.195436507936508,0.83,280,2880,34,4,1.1805555555555556,1.4285714285714286,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,all-10,FVC2000_DB3_B,impulse,10501,833,1.195436507936508,0.83,280,2880,34,4,1.1805555555555556,1.4285714285714286,0,0,0,direct KISA_Compare with verified archived templates
+dist,held-5,FVC2000_DB3_B,impulse,10513,833,2.0870535714285716,0.816,140,640,3,4,0.46875,2.857142857142857,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,held-5,FVC2000_DB3_B,impulse,10513,833,2.0870535714285716,0.816,140,640,3,4,0.46875,2.857142857142857,0,0,0,direct KISA_Compare with verified archived templates
+dist,all-10,FVC2000_DB3_B,impulse,10513,833,1.1433531746031746,0.832,280,2880,35,4,1.2152777777777777,1.4285714285714286,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,all-10,FVC2000_DB3_B,impulse,10513,833,1.1433531746031746,0.832,280,2880,35,4,1.2152777777777777,1.4285714285714286,0,0,0,direct KISA_Compare with verified archived templates
+dist,held-5,FVC2000_DB3_B,impulse,10529,833,0.6696428571428572,0.833,140,640,4,1,0.625,0.7142857142857143,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,held-5,FVC2000_DB3_B,impulse,10529,833,0.6696428571428572,0.833,140,640,4,1,0.625,0.7142857142857143,0,0,0,direct KISA_Compare with verified archived templates
+dist,all-10,FVC2000_DB3_B,impulse,10529,833,1.1259920634920635,0.831,280,2880,34,4,1.1805555555555556,1.4285714285714286,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,all-10,FVC2000_DB3_B,impulse,10529,833,1.1259920634920635,0.831,280,2880,34,4,1.1805555555555556,1.4285714285714286,0,0,0,direct KISA_Compare with verified archived templates
+dist,held-5,FVC2000_DB3_B,impulse,10531,833,0.3125,0.831,140,640,3,1,0.46875,0.7142857142857143,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,held-5,FVC2000_DB3_B,impulse,10531,833,0.3125,0.831,140,640,3,1,0.46875,0.7142857142857143,0,0,0,direct KISA_Compare with verified archived templates
+dist,all-10,FVC2000_DB3_B,impulse,10531,833,1.1433531746031746,0.833,280,2880,35,3,1.2152777777777777,1.0714285714285714,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,all-10,FVC2000_DB3_B,impulse,10531,833,1.1433531746031746,0.833,280,2880,35,3,1.2152777777777777,1.0714285714285714,0,0,0,direct KISA_Compare with verified archived templates
+dist,held-5,FVC2000_DB3_B,impulse,10559,833,1.4174107142857142,0.818,140,640,0,3,0.0,2.142857142857143,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,held-5,FVC2000_DB3_B,impulse,10559,833,1.4174107142857142,0.818,140,640,0,3,0.0,2.142857142857143,0,0,0,direct KISA_Compare with verified archived templates
+dist,all-10,FVC2000_DB3_B,impulse,10559,833,1.2648809523809523,0.827,280,2880,35,5,1.2152777777777777,1.7857142857142858,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,all-10,FVC2000_DB3_B,impulse,10559,833,1.2648809523809523,0.827,280,2880,35,5,1.2152777777777777,1.7857142857142858,0,0,0,direct KISA_Compare with verified archived templates
+dist,held-5,FVC2000_DB3_B,speckle,10501,833,1.9308035714285716,0.812,140,640,1,3,0.15625,2.142857142857143,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,held-5,FVC2000_DB3_B,speckle,10501,833,1.9308035714285716,0.812,140,640,1,3,0.15625,2.142857142857143,0,0,0,direct KISA_Compare with verified archived templates
+dist,all-10,FVC2000_DB3_B,speckle,10501,833,1.056547619047619,0.835,280,2880,32,3,1.1111111111111112,1.0714285714285714,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,all-10,FVC2000_DB3_B,speckle,10501,833,1.056547619047619,0.835,280,2880,32,3,1.1111111111111112,1.0714285714285714,0,0,0,direct KISA_Compare with verified archived templates
+dist,held-5,FVC2000_DB3_B,speckle,10513,833,2.0870535714285716,0.814,140,640,3,4,0.46875,2.857142857142857,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,held-5,FVC2000_DB3_B,speckle,10513,833,2.0870535714285716,0.814,140,640,3,4,0.46875,2.857142857142857,0,0,0,direct KISA_Compare with verified archived templates
+dist,all-10,FVC2000_DB3_B,speckle,10513,833,1.2475198412698414,0.826,280,2880,34,4,1.1805555555555556,1.4285714285714286,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,all-10,FVC2000_DB3_B,speckle,10513,833,1.2475198412698414,0.826,280,2880,34,4,1.1805555555555556,1.4285714285714286,0,0,0,direct KISA_Compare with verified archived templates
+dist,held-5,FVC2000_DB3_B,speckle,10529,833,1.4174107142857142,0.815,140,640,0,4,0.0,2.857142857142857,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,held-5,FVC2000_DB3_B,speckle,10529,833,1.4174107142857142,0.815,140,640,0,4,0.0,2.857142857142857,0,0,0,direct KISA_Compare with verified archived templates
+dist,all-10,FVC2000_DB3_B,speckle,10529,833,1.1780753968253967,0.826,280,2880,32,5,1.1111111111111112,1.7857142857142858,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,all-10,FVC2000_DB3_B,speckle,10529,833,1.1780753968253967,0.826,280,2880,32,5,1.1111111111111112,1.7857142857142858,0,0,0,direct KISA_Compare with verified archived templates
+dist,held-5,FVC2000_DB3_B,speckle,10531,833,0.5915178571428571,0.821,140,640,0,1,0.0,0.7142857142857143,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,held-5,FVC2000_DB3_B,speckle,10531,833,0.5915178571428571,0.821,140,640,0,1,0.0,0.7142857142857143,0,0,0,direct KISA_Compare with verified archived templates
+dist,all-10,FVC2000_DB3_B,speckle,10531,833,0.8606150793650794,0.838,280,2880,31,1,1.0763888888888888,0.35714285714285715,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,all-10,FVC2000_DB3_B,speckle,10531,833,0.8606150793650794,0.838,280,2880,31,1,1.0763888888888888,0.35714285714285715,0,0,0,direct KISA_Compare with verified archived templates
+dist,held-5,FVC2000_DB3_B,speckle,10559,833,1.4174107142857142,0.812,140,640,2,4,0.3125,2.857142857142857,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,held-5,FVC2000_DB3_B,speckle,10559,833,1.4174107142857142,0.812,140,640,2,4,0.3125,2.857142857142857,0,0,0,direct KISA_Compare with verified archived templates
+dist,all-10,FVC2000_DB3_B,speckle,10559,833,1.1086309523809523,0.832,280,2880,33,4,1.1458333333333333,1.4285714285714286,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,all-10,FVC2000_DB3_B,speckle,10559,833,1.1086309523809523,0.832,280,2880,33,4,1.1458333333333333,1.4285714285714286,0,0,0,direct KISA_Compare with verified archived templates
+dist,held-5,FVC2000_DB3_B,mixed,10501,833,2.008928571428571,0.814,140,640,1,5,0.15625,3.5714285714285716,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,held-5,FVC2000_DB3_B,mixed,10501,833,2.008928571428571,0.814,140,640,1,5,0.15625,3.5714285714285716,0,0,0,direct KISA_Compare with verified archived templates
+dist,all-10,FVC2000_DB3_B,mixed,10501,833,2.095734126984127,0.815,280,2880,31,10,1.0763888888888888,3.5714285714285716,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,all-10,FVC2000_DB3_B,mixed,10501,833,2.095734126984127,0.815,280,2880,31,10,1.0763888888888888,3.5714285714285716,0,0,0,direct KISA_Compare with verified archived templates
+dist,held-5,FVC2000_DB3_B,mixed,10513,833,2.8348214285714284,0.796,140,640,1,7,0.15625,5.0,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,held-5,FVC2000_DB3_B,mixed,10513,833,2.8348214285714284,0.796,140,640,1,7,0.15625,5.0,0,0,0,direct KISA_Compare with verified archived templates
+dist,all-10,FVC2000_DB3_B,mixed,10513,833,2.5,0.808,280,2880,40,11,1.3888888888888888,3.9285714285714284,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,all-10,FVC2000_DB3_B,mixed,10513,833,2.5,0.808,280,2880,40,11,1.3888888888888888,3.9285714285714284,0,0,0,direct KISA_Compare with verified archived templates
+dist,held-5,FVC2000_DB3_B,mixed,10529,833,2.8348214285714284,0.801,140,640,1,5,0.15625,3.5714285714285716,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,held-5,FVC2000_DB3_B,mixed,10529,833,2.8348214285714284,0.801,140,640,1,5,0.15625,3.5714285714285716,0,0,0,direct KISA_Compare with verified archived templates
+dist,all-10,FVC2000_DB3_B,mixed,10529,833,2.0783730158730163,0.811,280,2880,31,7,1.0763888888888888,2.5,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,all-10,FVC2000_DB3_B,mixed,10529,833,2.0783730158730163,0.811,280,2880,31,7,1.0763888888888888,2.5,0,0,0,direct KISA_Compare with verified archived templates
+dist,held-5,FVC2000_DB3_B,mixed,10531,833,1.4174107142857142,0.812,140,640,0,5,0.0,3.5714285714285716,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,held-5,FVC2000_DB3_B,mixed,10531,833,1.4174107142857142,0.812,140,640,0,5,0.0,3.5714285714285716,0,0,0,direct KISA_Compare with verified archived templates
+dist,all-10,FVC2000_DB3_B,mixed,10531,833,1.8129960317460316,0.813,280,2880,27,11,0.9375,3.9285714285714284,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,all-10,FVC2000_DB3_B,mixed,10531,833,1.8129960317460316,0.813,280,2880,27,11,0.9375,3.9285714285714284,0,0,0,direct KISA_Compare with verified archived templates
+dist,held-5,FVC2000_DB3_B,mixed,10559,833,2.0870535714285716,0.804,140,640,1,6,0.15625,4.285714285714286,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,held-5,FVC2000_DB3_B,mixed,10559,833,2.0870535714285716,0.804,140,640,1,6,0.15625,4.285714285714286,0,0,0,direct KISA_Compare with verified archived templates
+dist,all-10,FVC2000_DB3_B,mixed,10559,833,2.095734126984127,0.813,280,2880,33,9,1.1458333333333333,3.2142857142857144,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,all-10,FVC2000_DB3_B,mixed,10559,833,2.095734126984127,0.813,280,2880,33,9,1.1458333333333333,3.2142857142857144,0,0,0,direct KISA_Compare with verified archived templates
+dist,held-5,FVC2002_DB2_B,clean,0,743,0.15625,0.771,140,640,8,0,1.25,0.0,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,held-5,FVC2002_DB2_B,clean,0,743,0.15625,0.771,140,640,8,0,1.25,0.0,0,0,0,direct KISA_Compare with verified archived templates
+dist,all-10,FVC2002_DB2_B,clean,0,743,0.6870039682539683,0.767,280,2880,61,0,2.1180555555555554,0.0,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,all-10,FVC2002_DB2_B,clean,0,743,0.6870039682539683,0.767,280,2880,61,0,2.1180555555555554,0.0,0,0,0,direct KISA_Compare with verified archived templates
+dist,held-5,FVC2002_DB2_B,g5,10501,743,0.15625,0.77,140,640,9,0,1.40625,0.0,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,held-5,FVC2002_DB2_B,g5,10501,743,0.15625,0.77,140,640,9,0,1.40625,0.0,0,0,0,direct KISA_Compare with verified archived templates
+dist,all-10,FVC2002_DB2_B,g5,10501,743,1.195436507936508,0.758,280,2880,60,1,2.0833333333333335,0.35714285714285715,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,all-10,FVC2002_DB2_B,g5,10501,743,1.195436507936508,0.758,280,2880,60,1,2.0833333333333335,0.35714285714285715,0,0,0,direct KISA_Compare with verified archived templates
+dist,held-5,FVC2002_DB2_B,g5,10513,743,0.6696428571428572,0.762,140,640,7,0,1.09375,0.0,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,held-5,FVC2002_DB2_B,g5,10513,743,0.6696428571428572,0.762,140,640,7,0,1.09375,0.0,0,0,0,direct KISA_Compare with verified archived templates
+dist,all-10,FVC2002_DB2_B,g5,10513,743,1.0739087301587302,0.762,280,2880,65,0,2.2569444444444446,0.0,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,all-10,FVC2002_DB2_B,g5,10513,743,1.0739087301587302,0.762,280,2880,65,0,2.2569444444444446,0.0,0,0,0,direct KISA_Compare with verified archived templates
+dist,held-5,FVC2002_DB2_B,g5,10529,743,0.15625,0.765,140,640,6,0,0.9375,0.0,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,held-5,FVC2002_DB2_B,g5,10529,743,0.15625,0.765,140,640,6,0,0.9375,0.0,0,0,0,direct KISA_Compare with verified archived templates
+dist,all-10,FVC2002_DB2_B,g5,10529,743,1.4260912698412698,0.756,280,2880,68,2,2.361111111111111,0.7142857142857143,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,all-10,FVC2002_DB2_B,g5,10529,743,1.4260912698412698,0.756,280,2880,68,2,2.361111111111111,0.7142857142857143,0,0,0,direct KISA_Compare with verified archived templates
+dist,held-5,FVC2002_DB2_B,g5,10531,743,0.7477678571428571,0.76,140,640,8,0,1.25,0.0,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,held-5,FVC2002_DB2_B,g5,10531,743,0.7477678571428571,0.76,140,640,8,0,1.25,0.0,0,0,0,direct KISA_Compare with verified archived templates
+dist,all-10,FVC2002_DB2_B,g5,10531,743,1.7782738095238095,0.75,280,2880,61,2,2.1180555555555554,0.7142857142857143,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,all-10,FVC2002_DB2_B,g5,10531,743,1.7782738095238095,0.75,280,2880,61,2,2.1180555555555554,0.7142857142857143,0,0,0,direct KISA_Compare with verified archived templates
+dist,held-5,FVC2002_DB2_B,g5,10559,743,0.15625,0.769,140,640,7,0,1.09375,0.0,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,held-5,FVC2002_DB2_B,g5,10559,743,0.15625,0.769,140,640,7,0,1.09375,0.0,0,0,0,direct KISA_Compare with verified archived templates
+dist,all-10,FVC2002_DB2_B,g5,10559,743,1.056547619047619,0.765,280,2880,59,2,2.048611111111111,0.7142857142857143,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,all-10,FVC2002_DB2_B,g5,10559,743,1.056547619047619,0.765,280,2880,59,2,2.048611111111111,0.7142857142857143,0,0,0,direct KISA_Compare with verified archived templates
+dist,held-5,FVC2002_DB2_B,g20,10501,743,1.0602678571428572,0.771,140,640,25,1,3.90625,0.7142857142857143,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,held-5,FVC2002_DB2_B,g20,10501,743,1.0602678571428572,0.771,140,640,25,1,3.90625,0.7142857142857143,0,0,0,direct KISA_Compare with verified archived templates
+dist,all-10,FVC2002_DB2_B,g20,10501,743,2.5,0.766,280,2880,138,5,4.791666666666667,1.7857142857142858,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,all-10,FVC2002_DB2_B,g20,10501,743,2.5,0.766,280,2880,138,5,4.791666666666667,1.7857142857142858,0,0,0,direct KISA_Compare with verified archived templates
+dist,held-5,FVC2002_DB2_B,g20,10513,743,1.4174107142857142,0.774,140,640,23,0,3.59375,0.0,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,held-5,FVC2002_DB2_B,g20,10513,743,1.4174107142857142,0.774,140,640,23,0,3.59375,0.0,0,0,0,direct KISA_Compare with verified archived templates
+dist,all-10,FVC2002_DB2_B,g20,10513,743,2.4826388888888893,0.761,280,2880,120,4,4.166666666666667,1.4285714285714286,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,all-10,FVC2002_DB2_B,g20,10513,743,2.4826388888888893,0.761,280,2880,120,4,4.166666666666667,1.4285714285714286,0,0,0,direct KISA_Compare with verified archived templates
+dist,held-5,FVC2002_DB2_B,g20,10529,743,0.078125,0.794,140,640,19,0,2.96875,0.0,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,held-5,FVC2002_DB2_B,g20,10529,743,0.078125,0.794,140,640,19,0,2.96875,0.0,0,0,0,direct KISA_Compare with verified archived templates
+dist,all-10,FVC2002_DB2_B,g20,10529,743,1.7782738095238095,0.765,280,2880,116,2,4.027777777777778,0.7142857142857143,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,all-10,FVC2002_DB2_B,g20,10529,743,1.7782738095238095,0.765,280,2880,116,2,4.027777777777778,0.7142857142857143,0,0,0,direct KISA_Compare with verified archived templates
+dist,held-5,FVC2002_DB2_B,g20,10531,743,2.0870535714285716,0.762,140,640,25,2,3.90625,1.4285714285714286,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,held-5,FVC2002_DB2_B,g20,10531,743,2.0870535714285716,0.762,140,640,25,2,3.90625,1.4285714285714286,0,0,0,direct KISA_Compare with verified archived templates
+dist,all-10,FVC2002_DB2_B,g20,10531,743,3.325892857142857,0.757,280,2880,137,6,4.756944444444445,2.142857142857143,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,all-10,FVC2002_DB2_B,g20,10531,743,3.325892857142857,0.757,280,2880,137,6,4.756944444444445,2.142857142857143,0,0,0,direct KISA_Compare with verified archived templates
+dist,held-5,FVC2002_DB2_B,g20,10559,743,0.6696428571428572,0.779,140,640,22,1,3.4375,0.7142857142857143,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,held-5,FVC2002_DB2_B,g20,10559,743,0.6696428571428572,0.779,140,640,22,1,3.4375,0.7142857142857143,0,0,0,direct KISA_Compare with verified archived templates
+dist,all-10,FVC2002_DB2_B,g20,10559,743,2.234623015873016,0.765,280,2880,137,4,4.756944444444445,1.4285714285714286,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,all-10,FVC2002_DB2_B,g20,10559,743,2.234623015873016,0.765,280,2880,137,4,4.756944444444445,1.4285714285714286,0,0,0,direct KISA_Compare with verified archived templates
+dist,held-5,FVC2002_DB2_B,g40,10501,743,5.982142857142857,0.762,140,640,60,4,9.375,2.857142857142857,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,held-5,FVC2002_DB2_B,g40,10501,743,5.982142857142857,0.762,140,640,60,4,9.375,2.857142857142857,0,0,0,direct KISA_Compare with verified archived templates
+dist,all-10,FVC2002_DB2_B,g40,10501,743,6.79563492063492,0.759,280,2880,292,10,10.13888888888889,3.5714285714285716,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,all-10,FVC2002_DB2_B,g40,10501,743,6.79563492063492,0.759,280,2880,292,10,10.13888888888889,3.5714285714285716,0,0,0,direct KISA_Compare with verified archived templates
+dist,held-5,FVC2002_DB2_B,g40,10513,743,8.816964285714285,0.752,140,640,75,9,11.71875,6.428571428571429,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,held-5,FVC2002_DB2_B,g40,10513,743,8.816964285714285,0.752,140,640,75,9,11.71875,6.428571428571429,0,0,0,direct KISA_Compare with verified archived templates
+dist,all-10,FVC2002_DB2_B,g40,10513,743,8.573908730158731,0.76,280,2880,361,15,12.534722222222221,5.357142857142857,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,all-10,FVC2002_DB2_B,g40,10513,743,8.573908730158731,0.76,280,2880,361,15,12.534722222222221,5.357142857142857,0,0,0,direct KISA_Compare with verified archived templates
+dist,held-5,FVC2002_DB2_B,g40,10529,743,5.904017857142857,0.763,140,640,64,3,10.0,2.142857142857143,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,held-5,FVC2002_DB2_B,g40,10529,743,5.904017857142857,0.763,140,640,64,3,10.0,2.142857142857143,0,0,0,direct KISA_Compare with verified archived templates
+dist,all-10,FVC2002_DB2_B,g40,10529,743,8.92609126984127,0.761,280,2880,357,17,12.395833333333334,6.071428571428571,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,all-10,FVC2002_DB2_B,g40,10529,743,8.92609126984127,0.761,280,2880,357,17,12.395833333333334,6.071428571428571,0,0,0,direct KISA_Compare with verified archived templates
+dist,held-5,FVC2002_DB2_B,g40,10531,743,3.5044642857142856,0.782,140,640,58,0,9.0625,0.0,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,held-5,FVC2002_DB2_B,g40,10531,743,3.5044642857142856,0.782,140,640,58,0,9.0625,0.0,0,0,0,direct KISA_Compare with verified archived templates
+dist,all-10,FVC2002_DB2_B,g40,10531,743,5.4042658730158735,0.776,280,2880,320,5,11.11111111111111,1.7857142857142858,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,all-10,FVC2002_DB2_B,g40,10531,743,5.4042658730158735,0.776,280,2880,320,5,11.11111111111111,1.7857142857142858,0,0,0,direct KISA_Compare with verified archived templates
+dist,held-5,FVC2002_DB2_B,g40,10559,743,6.138392857142858,0.764,140,640,66,7,10.3125,5.0,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,held-5,FVC2002_DB2_B,g40,10559,743,6.138392857142858,0.764,140,640,66,7,10.3125,5.0,0,0,0,direct KISA_Compare with verified archived templates
+dist,all-10,FVC2002_DB2_B,g40,10559,743,7.008928571428571,0.767,280,2880,336,12,11.666666666666666,4.285714285714286,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,all-10,FVC2002_DB2_B,g40,10559,743,7.008928571428571,0.767,280,2880,336,12,11.666666666666666,4.285714285714286,0,0,0,direct KISA_Compare with verified archived templates
+dist,held-5,FVC2002_DB2_B,impulse,10501,743,0.234375,0.764,140,640,6,0,0.9375,0.0,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,held-5,FVC2002_DB2_B,impulse,10501,743,0.234375,0.764,140,640,6,0,0.9375,0.0,0,0,0,direct KISA_Compare with verified archived templates
+dist,all-10,FVC2002_DB2_B,impulse,10501,743,1.0391865079365081,0.761,280,2880,62,0,2.1527777777777777,0.0,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,all-10,FVC2002_DB2_B,impulse,10501,743,1.0391865079365081,0.761,280,2880,62,0,2.1527777777777777,0.0,0,0,0,direct KISA_Compare with verified archived templates
+dist,held-5,FVC2002_DB2_B,impulse,10513,743,0.6696428571428572,0.759,140,640,7,0,1.09375,0.0,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,held-5,FVC2002_DB2_B,impulse,10513,743,0.6696428571428572,0.759,140,640,7,0,1.09375,0.0,0,0,0,direct KISA_Compare with verified archived templates
+dist,all-10,FVC2002_DB2_B,impulse,10513,743,1.056547619047619,0.764,280,2880,70,0,2.4305555555555554,0.0,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,all-10,FVC2002_DB2_B,impulse,10513,743,1.056547619047619,0.764,280,2880,70,0,2.4305555555555554,0.0,0,0,0,direct KISA_Compare with verified archived templates
+dist,held-5,FVC2002_DB2_B,impulse,10529,743,0.8258928571428572,0.751,140,640,8,0,1.25,0.0,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,held-5,FVC2002_DB2_B,impulse,10529,743,0.8258928571428572,0.751,140,640,8,0,1.25,0.0,0,0,0,direct KISA_Compare with verified archived templates
+dist,all-10,FVC2002_DB2_B,impulse,10529,743,1.4260912698412698,0.753,280,2880,61,0,2.1180555555555554,0.0,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,all-10,FVC2002_DB2_B,impulse,10529,743,1.4260912698412698,0.753,280,2880,61,0,2.1180555555555554,0.0,0,0,0,direct KISA_Compare with verified archived templates
+dist,held-5,FVC2002_DB2_B,impulse,10531,743,0.15625,0.772,140,640,6,0,0.9375,0.0,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,held-5,FVC2002_DB2_B,impulse,10531,743,0.15625,0.772,140,640,6,0,0.9375,0.0,0,0,0,direct KISA_Compare with verified archived templates
+dist,all-10,FVC2002_DB2_B,impulse,10531,743,0.7043650793650793,0.768,280,2880,65,2,2.2569444444444446,0.7142857142857143,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,all-10,FVC2002_DB2_B,impulse,10531,743,0.7043650793650793,0.768,280,2880,65,2,2.2569444444444446,0.7142857142857143,0,0,0,direct KISA_Compare with verified archived templates
+dist,held-5,FVC2002_DB2_B,impulse,10559,743,0.3125,0.759,140,640,7,0,1.09375,0.0,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,held-5,FVC2002_DB2_B,impulse,10559,743,0.3125,0.759,140,640,7,0,1.09375,0.0,0,0,0,direct KISA_Compare with verified archived templates
+dist,all-10,FVC2002_DB2_B,impulse,10559,743,1.1780753968253967,0.759,280,2880,75,2,2.6041666666666665,0.7142857142857143,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,all-10,FVC2002_DB2_B,impulse,10559,743,1.1780753968253967,0.759,280,2880,75,2,2.6041666666666665,0.7142857142857143,0,0,0,direct KISA_Compare with verified archived templates
+dist,held-5,FVC2002_DB2_B,speckle,10501,743,0.390625,0.783,140,640,25,0,3.90625,0.0,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,held-5,FVC2002_DB2_B,speckle,10501,743,0.390625,0.783,140,640,25,0,3.90625,0.0,0,0,0,direct KISA_Compare with verified archived templates
+dist,all-10,FVC2002_DB2_B,speckle,10501,743,1.7782738095238095,0.774,280,2880,133,2,4.618055555555555,0.7142857142857143,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,all-10,FVC2002_DB2_B,speckle,10501,743,1.7782738095238095,0.774,280,2880,133,2,4.618055555555555,0.7142857142857143,0,0,0,direct KISA_Compare with verified archived templates
+dist,held-5,FVC2002_DB2_B,speckle,10513,743,0.9821428571428571,0.776,140,640,18,0,2.8125,0.0,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,held-5,FVC2002_DB2_B,speckle,10513,743,0.9821428571428571,0.776,140,640,18,0,2.8125,0.0,0,0,0,direct KISA_Compare with verified archived templates
+dist,all-10,FVC2002_DB2_B,speckle,10513,743,2.095734126984127,0.767,280,2880,138,4,4.791666666666667,1.4285714285714286,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,all-10,FVC2002_DB2_B,speckle,10513,743,2.095734126984127,0.767,280,2880,138,4,4.791666666666667,1.4285714285714286,0,0,0,direct KISA_Compare with verified archived templates
+dist,held-5,FVC2002_DB2_B,speckle,10529,743,0.9040178571428571,0.778,140,640,24,0,3.75,0.0,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,held-5,FVC2002_DB2_B,speckle,10529,743,0.9040178571428571,0.778,140,640,24,0,3.75,0.0,0,0,0,direct KISA_Compare with verified archived templates
+dist,all-10,FVC2002_DB2_B,speckle,10529,743,2.113095238095238,0.766,280,2880,128,4,4.444444444444445,1.4285714285714286,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,all-10,FVC2002_DB2_B,speckle,10529,743,2.113095238095238,0.766,280,2880,128,4,4.444444444444445,1.4285714285714286,0,0,0,direct KISA_Compare with verified archived templates
+dist,held-5,FVC2002_DB2_B,speckle,10531,743,1.0602678571428572,0.788,140,640,27,0,4.21875,0.0,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,held-5,FVC2002_DB2_B,speckle,10531,743,1.0602678571428572,0.788,140,640,27,0,4.21875,0.0,0,0,0,direct KISA_Compare with verified archived templates
+dist,all-10,FVC2002_DB2_B,speckle,10531,743,1.8129960317460316,0.771,280,2880,115,2,3.9930555555555554,0.7142857142857143,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,all-10,FVC2002_DB2_B,speckle,10531,743,1.8129960317460316,0.771,280,2880,115,2,3.9930555555555554,0.7142857142857143,0,0,0,direct KISA_Compare with verified archived templates
+dist,held-5,FVC2002_DB2_B,speckle,10559,743,1.4174107142857142,0.782,140,640,23,0,3.59375,0.0,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,held-5,FVC2002_DB2_B,speckle,10559,743,1.4174107142857142,0.782,140,640,23,0,3.59375,0.0,0,0,0,direct KISA_Compare with verified archived templates
+dist,all-10,FVC2002_DB2_B,speckle,10559,743,1.8998015873015874,0.77,280,2880,140,1,4.861111111111111,0.35714285714285715,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,all-10,FVC2002_DB2_B,speckle,10559,743,1.8998015873015874,0.77,280,2880,140,1,4.861111111111111,0.35714285714285715,0,0,0,direct KISA_Compare with verified archived templates
+dist,held-5,FVC2002_DB2_B,mixed,10501,743,5.0,0.717,140,640,16,11,2.5,7.857142857142857,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,held-5,FVC2002_DB2_B,mixed,10501,743,5.0,0.717,140,640,16,11,2.5,7.857142857142857,0,0,0,direct KISA_Compare with verified archived templates
+dist,all-10,FVC2002_DB2_B,mixed,10501,743,6.03422619047619,0.726,280,2880,129,23,4.479166666666667,8.214285714285714,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,all-10,FVC2002_DB2_B,mixed,10501,743,6.03422619047619,0.726,280,2880,129,23,4.479166666666667,8.214285714285714,0,0,0,direct KISA_Compare with verified archived templates
+dist,held-5,FVC2002_DB2_B,mixed,10513,743,2.7566964285714284,0.756,140,640,23,3,3.59375,2.142857142857143,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,held-5,FVC2002_DB2_B,mixed,10513,743,2.7566964285714284,0.756,140,640,23,3,3.59375,2.142857142857143,0,0,0,direct KISA_Compare with verified archived templates
+dist,all-10,FVC2002_DB2_B,mixed,10513,743,2.8521825396825395,0.751,280,2880,101,7,3.5069444444444446,2.5,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,all-10,FVC2002_DB2_B,mixed,10513,743,2.8521825396825395,0.751,280,2880,101,7,3.5069444444444446,2.5,0,0,0,direct KISA_Compare with verified archived templates
+dist,held-5,FVC2002_DB2_B,mixed,10529,743,1.5736607142857142,0.743,140,640,11,2,1.71875,1.4285714285714286,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,held-5,FVC2002_DB2_B,mixed,10529,743,1.5736607142857142,0.743,140,640,11,2,1.71875,1.4285714285714286,0,0,0,direct KISA_Compare with verified archived templates
+dist,all-10,FVC2002_DB2_B,mixed,10529,743,3.0952380952380953,0.743,280,2880,96,8,3.3333333333333335,2.857142857142857,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,all-10,FVC2002_DB2_B,mixed,10529,743,3.0952380952380953,0.743,280,2880,96,8,3.3333333333333335,2.857142857142857,0,0,0,direct KISA_Compare with verified archived templates
+dist,held-5,FVC2002_DB2_B,mixed,10531,743,4.408482142857142,0.723,140,640,14,9,2.1875,6.428571428571429,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,held-5,FVC2002_DB2_B,mixed,10531,743,4.408482142857142,0.723,140,640,14,9,2.1875,6.428571428571429,0,0,0,direct KISA_Compare with verified archived templates
+dist,all-10,FVC2002_DB2_B,mixed,10531,743,5.052083333333333,0.731,280,2880,107,17,3.7152777777777777,6.071428571428571,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,all-10,FVC2002_DB2_B,mixed,10531,743,5.052083333333333,0.731,280,2880,107,17,3.7152777777777777,6.071428571428571,0,0,0,direct KISA_Compare with verified archived templates
+dist,held-5,FVC2002_DB2_B,mixed,10559,743,2.8348214285714284,0.738,140,640,16,4,2.5,2.857142857142857,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,held-5,FVC2002_DB2_B,mixed,10559,743,2.8348214285714284,0.738,140,640,16,4,2.5,2.857142857142857,0,0,0,direct KISA_Compare with verified archived templates
+dist,all-10,FVC2002_DB2_B,mixed,10559,743,4.417162698412698,0.732,280,2880,99,16,3.4375,5.714285714285714,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,all-10,FVC2002_DB2_B,mixed,10559,743,4.417162698412698,0.732,280,2880,99,16,3.4375,5.714285714285714,0,0,0,direct KISA_Compare with verified archived templates
+dist,held-5,FVC2004_DB1_B,clean,0,855,2.0870535714285716,0.826,140,640,5,12,0.78125,8.571428571428571,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,held-5,FVC2004_DB1_B,clean,0,855,2.0870535714285716,0.826,140,640,5,12,0.78125,8.571428571428571,0,0,0,direct KISA_Compare with verified archived templates
+dist,all-10,FVC2004_DB1_B,clean,0,855,1.5823412698412698,0.827,280,2880,26,16,0.9027777777777778,5.714285714285714,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,all-10,FVC2004_DB1_B,clean,0,855,1.5823412698412698,0.827,280,2880,26,16,0.9027777777777778,5.714285714285714,0,0,0,direct KISA_Compare with verified archived templates
+dist,held-5,FVC2004_DB1_B,g5,10501,855,2.912946428571429,0.811,140,640,5,13,0.78125,9.285714285714286,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,held-5,FVC2004_DB1_B,g5,10501,855,2.912946428571429,0.811,140,640,5,13,0.78125,9.285714285714286,0,0,2,direct KISA_Compare with verified archived templates
+dist,all-10,FVC2004_DB1_B,g5,10501,855,2.1304563492063493,0.817,280,2880,26,18,0.9027777777777778,6.428571428571429,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,all-10,FVC2004_DB1_B,g5,10501,855,2.1304563492063493,0.817,280,2880,26,18,0.9027777777777778,6.428571428571429,0,0,4,direct KISA_Compare with verified archived templates
+dist,held-5,FVC2004_DB1_B,g5,10513,855,2.0870535714285716,0.824,140,640,5,10,0.78125,7.142857142857143,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,held-5,FVC2004_DB1_B,g5,10513,855,2.0870535714285716,0.824,140,640,5,10,0.78125,7.142857142857143,0,0,0,direct KISA_Compare with verified archived templates
+dist,all-10,FVC2004_DB1_B,g5,10513,855,1.599702380952381,0.827,280,2880,27,14,0.9375,5.0,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,all-10,FVC2004_DB1_B,g5,10513,855,1.599702380952381,0.827,280,2880,27,14,0.9375,5.0,0,0,19,direct KISA_Compare with verified archived templates
+dist,held-5,FVC2004_DB1_B,g5,10529,855,2.2433035714285716,0.817,140,640,5,13,0.78125,9.285714285714286,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,held-5,FVC2004_DB1_B,g5,10529,855,2.2433035714285716,0.817,140,640,5,13,0.78125,9.285714285714286,0,0,17,direct KISA_Compare with verified archived templates
+dist,all-10,FVC2004_DB1_B,g5,10529,855,1.8998015873015874,0.821,280,2880,26,17,0.9027777777777778,6.071428571428571,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,all-10,FVC2004_DB1_B,g5,10529,855,1.8998015873015874,0.821,280,2880,26,17,0.9027777777777778,6.071428571428571,0,0,36,direct KISA_Compare with verified archived templates
+dist,held-5,FVC2004_DB1_B,g5,10531,855,2.912946428571429,0.816,140,640,5,12,0.78125,8.571428571428571,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,held-5,FVC2004_DB1_B,g5,10531,855,2.912946428571429,0.816,140,640,5,12,0.78125,8.571428571428571,0,0,23,direct KISA_Compare with verified archived templates
+dist,all-10,FVC2004_DB1_B,g5,10531,855,2.1304563492063493,0.821,280,2880,23,15,0.7986111111111112,5.357142857142857,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,all-10,FVC2004_DB1_B,g5,10531,855,2.1304563492063493,0.821,280,2880,23,15,0.7986111111111112,5.357142857142857,0,0,48,direct KISA_Compare with verified archived templates
+dist,held-5,FVC2004_DB1_B,g5,10559,855,2.912946428571429,0.811,140,640,5,13,0.78125,9.285714285714286,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,held-5,FVC2004_DB1_B,g5,10559,855,2.912946428571429,0.811,140,640,5,13,0.78125,9.285714285714286,0,0,9,direct KISA_Compare with verified archived templates
+dist,all-10,FVC2004_DB1_B,g5,10559,855,2.1825396825396823,0.817,280,2880,26,17,0.9027777777777778,6.071428571428571,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,all-10,FVC2004_DB1_B,g5,10559,855,2.1825396825396823,0.817,280,2880,26,17,0.9027777777777778,6.071428571428571,0,0,16,direct KISA_Compare with verified archived templates
+dist,held-5,FVC2004_DB1_B,g20,10501,855,2.912946428571429,0.809,140,640,5,13,0.78125,9.285714285714286,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,held-5,FVC2004_DB1_B,g20,10501,855,2.912946428571429,0.809,140,640,5,13,0.78125,9.285714285714286,0,0,433,direct KISA_Compare with verified archived templates
+dist,all-10,FVC2004_DB1_B,g20,10501,855,1.882440476190476,0.818,280,2880,29,17,1.0069444444444444,6.071428571428571,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,all-10,FVC2004_DB1_B,g20,10501,855,1.847718253968254,0.82,280,2880,29,17,1.0069444444444444,6.071428571428571,0,0,1970,direct KISA_Compare with verified archived templates
+dist,held-5,FVC2004_DB1_B,g20,10513,855,3.426339285714286,0.804,140,640,5,17,0.78125,12.142857142857142,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,held-5,FVC2004_DB1_B,g20,10513,855,3.1473214285714284,0.802,140,640,5,15,0.78125,10.714285714285714,0,0,475,direct KISA_Compare with verified archived templates
+dist,all-10,FVC2004_DB1_B,g20,10513,855,2.1999007936507935,0.814,280,2880,29,23,1.0069444444444444,8.214285714285714,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,all-10,FVC2004_DB1_B,g20,10513,855,2.2172619047619047,0.814,280,2880,30,21,1.0416666666666667,7.5,0,0,2145,direct KISA_Compare with verified archived templates
+dist,held-5,FVC2004_DB1_B,g20,10529,855,3.5044642857142856,0.806,140,640,5,13,0.78125,9.285714285714286,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,held-5,FVC2004_DB1_B,g20,10529,855,3.5044642857142856,0.807,140,640,5,13,0.78125,9.285714285714286,0,0,448,direct KISA_Compare with verified archived templates
+dist,all-10,FVC2004_DB1_B,g20,10529,855,2.517361111111111,0.812,280,2880,30,20,1.0416666666666667,7.142857142857143,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,all-10,FVC2004_DB1_B,g20,10529,855,2.5,0.812,280,2880,30,20,1.0416666666666667,7.142857142857143,0,0,2003,direct KISA_Compare with verified archived templates
+dist,held-5,FVC2004_DB1_B,g20,10531,855,3.5044642857142856,0.806,140,640,5,15,0.78125,10.714285714285714,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,held-5,FVC2004_DB1_B,g20,10531,855,3.5825892857142856,0.806,140,640,5,15,0.78125,10.714285714285714,0,0,471,direct KISA_Compare with verified archived templates
+dist,all-10,FVC2004_DB1_B,g20,10531,855,2.165178571428571,0.813,280,2880,28,21,0.9722222222222222,7.5,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,all-10,FVC2004_DB1_B,g20,10531,855,2.165178571428571,0.812,280,2880,28,22,0.9722222222222222,7.857142857142857,0,0,2101,direct KISA_Compare with verified archived templates
+dist,held-5,FVC2004_DB1_B,g20,10559,855,3.5044642857142856,0.806,140,640,5,11,0.78125,7.857142857142857,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,held-5,FVC2004_DB1_B,g20,10559,855,3.5044642857142856,0.808,140,640,5,10,0.78125,7.142857142857143,0,0,470,direct KISA_Compare with verified archived templates
+dist,all-10,FVC2004_DB1_B,g20,10559,855,2.165178571428571,0.815,280,2880,31,14,1.0763888888888888,5.0,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,all-10,FVC2004_DB1_B,g20,10559,855,2.1478174603174605,0.814,280,2880,31,13,1.0763888888888888,4.642857142857143,0,0,1952,direct KISA_Compare with verified archived templates
+dist,held-5,FVC2004_DB1_B,g40,10501,855,4.252232142857143,0.79,140,640,5,21,0.78125,15.0,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,held-5,FVC2004_DB1_B,g40,10501,855,4.252232142857143,0.792,140,640,5,20,0.78125,14.285714285714286,0,0,703,direct KISA_Compare with verified archived templates
+dist,all-10,FVC2004_DB1_B,g40,10501,855,3.430059523809524,0.794,280,2880,18,45,0.625,16.071428571428573,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,all-10,FVC2004_DB1_B,g40,10501,855,3.360615079365079,0.795,280,2880,17,44,0.5902777777777778,15.714285714285714,0,0,2892,direct KISA_Compare with verified archived templates
+dist,held-5,FVC2004_DB1_B,g40,10513,855,3.7388392857142856,0.793,140,640,5,22,0.78125,15.714285714285714,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,held-5,FVC2004_DB1_B,g40,10513,855,3.8950892857142856,0.788,140,640,5,22,0.78125,15.714285714285714,0,0,708,direct KISA_Compare with verified archived templates
+dist,all-10,FVC2004_DB1_B,g40,10513,855,3.539186507936508,0.798,280,2880,22,44,0.7638888888888888,15.714285714285714,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,all-10,FVC2004_DB1_B,g40,10513,855,3.556547619047619,0.799,280,2880,22,44,0.7638888888888888,15.714285714285714,0,0,2842,direct KISA_Compare with verified archived templates
+dist,held-5,FVC2004_DB1_B,g40,10529,855,4.564732142857143,0.791,140,640,5,24,0.78125,17.142857142857142,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,held-5,FVC2004_DB1_B,g40,10529,855,3.8950892857142856,0.793,140,640,5,24,0.78125,17.142857142857142,0,0,709,direct KISA_Compare with verified archived templates
+dist,all-10,FVC2004_DB1_B,g40,10529,855,3.360615079365079,0.797,280,2880,16,45,0.5555555555555556,16.071428571428573,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,all-10,FVC2004_DB1_B,g40,10529,855,3.2911706349206344,0.799,280,2880,17,43,0.5902777777777778,15.357142857142858,0,0,2881,direct KISA_Compare with verified archived templates
+dist,held-5,FVC2004_DB1_B,g40,10531,855,4.252232142857143,0.788,140,640,5,23,0.78125,16.428571428571427,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,held-5,FVC2004_DB1_B,g40,10531,855,3.7388392857142856,0.791,140,640,5,24,0.78125,17.142857142857142,0,0,706,direct KISA_Compare with verified archived templates
+dist,all-10,FVC2004_DB1_B,g40,10531,855,2.8521825396825395,0.801,280,2880,19,43,0.6597222222222222,15.357142857142858,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,all-10,FVC2004_DB1_B,g40,10531,855,3.134920634920635,0.801,280,2880,20,43,0.6944444444444444,15.357142857142858,0,0,2885,direct KISA_Compare with verified archived templates
+dist,held-5,FVC2004_DB1_B,g40,10559,855,3.069196428571429,0.79,140,640,5,20,0.78125,14.285714285714286,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,held-5,FVC2004_DB1_B,g40,10559,855,3.426339285714286,0.791,140,640,6,18,0.9375,12.857142857142858,0,0,716,direct KISA_Compare with verified archived templates
+dist,all-10,FVC2004_DB1_B,g40,10559,855,3.0431547619047623,0.799,280,2880,23,41,0.7986111111111112,14.642857142857142,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,all-10,FVC2004_DB1_B,g40,10559,855,2.9389880952380953,0.803,280,2880,25,38,0.8680555555555556,13.571428571428571,0,0,2929,direct KISA_Compare with verified archived templates
+dist,held-5,FVC2004_DB1_B,impulse,10501,855,4.252232142857143,0.79,140,640,5,20,0.78125,14.285714285714286,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,held-5,FVC2004_DB1_B,impulse,10501,855,2.2433035714285716,0.822,140,640,5,12,0.78125,8.571428571428571,0,0,767,direct KISA_Compare with verified archived templates
+dist,all-10,FVC2004_DB1_B,impulse,10501,855,3.3779761904761902,0.796,280,2880,22,33,0.7638888888888888,11.785714285714286,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,all-10,FVC2004_DB1_B,impulse,10501,855,1.7609126984126984,0.829,280,2880,23,15,0.7986111111111112,5.357142857142857,0,0,3106,direct KISA_Compare with verified archived templates
+dist,held-5,FVC2004_DB1_B,impulse,10513,855,4.174107142857143,0.793,140,640,5,19,0.78125,13.571428571428571,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,held-5,FVC2004_DB1_B,impulse,10513,855,2.2433035714285716,0.82,140,640,5,12,0.78125,8.571428571428571,0,0,770,direct KISA_Compare with verified archived templates
+dist,all-10,FVC2004_DB1_B,impulse,10513,855,3.152281746031746,0.804,280,2880,22,36,0.7638888888888888,12.857142857142858,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,all-10,FVC2004_DB1_B,impulse,10513,855,1.7212301587301588,0.82,280,2880,28,16,0.9722222222222222,5.714285714285714,0,0,3126,direct KISA_Compare with verified archived templates
+dist,held-5,FVC2004_DB1_B,impulse,10529,855,5.078125,0.787,140,640,5,21,0.78125,15.0,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,held-5,FVC2004_DB1_B,impulse,10529,855,2.4776785714285716,0.819,140,640,5,12,0.78125,8.571428571428571,0,0,764,direct KISA_Compare with verified archived templates
+dist,all-10,FVC2004_DB1_B,impulse,10529,855,3.6259920634920633,0.794,280,2880,22,34,0.7638888888888888,12.142857142857142,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,all-10,FVC2004_DB1_B,impulse,10529,855,1.847718253968254,0.826,280,2880,25,17,0.8680555555555556,6.071428571428571,0,0,3117,direct KISA_Compare with verified archived templates
+dist,held-5,FVC2004_DB1_B,impulse,10531,855,3.069196428571429,0.797,140,640,5,21,0.78125,15.0,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,held-5,FVC2004_DB1_B,impulse,10531,855,2.0870535714285716,0.826,140,640,5,11,0.78125,7.857142857142857,0,0,767,direct KISA_Compare with verified archived templates
+dist,all-10,FVC2004_DB1_B,impulse,10531,855,2.817460317460317,0.803,280,2880,18,35,0.625,12.5,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,all-10,FVC2004_DB1_B,impulse,10531,855,1.8303571428571426,0.827,280,2880,27,15,0.9375,5.357142857142857,0,0,3120,direct KISA_Compare with verified archived templates
+dist,held-5,FVC2004_DB1_B,impulse,10559,855,4.252232142857143,0.787,140,640,5,21,0.78125,15.0,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,held-5,FVC2004_DB1_B,impulse,10559,855,2.399553571428571,0.813,140,640,5,12,0.78125,8.571428571428571,0,0,769,direct KISA_Compare with verified archived templates
+dist,all-10,FVC2004_DB1_B,impulse,10559,855,3.1696428571428568,0.8,280,2880,18,33,0.625,11.785714285714286,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,all-10,FVC2004_DB1_B,impulse,10559,855,1.847718253968254,0.824,280,2880,26,16,0.9027777777777778,5.714285714285714,0,0,3124,direct KISA_Compare with verified archived templates
+dist,held-5,FVC2004_DB1_B,speckle,10501,855,5.0,0.795,140,640,5,20,0.78125,14.285714285714286,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,held-5,FVC2004_DB1_B,speckle,10501,855,4.921875000000001,0.795,140,640,5,20,0.78125,14.285714285714286,0,0,608,direct KISA_Compare with verified archived templates
+dist,all-10,FVC2004_DB1_B,speckle,10501,855,3.5044642857142856,0.801,280,2880,21,36,0.7291666666666666,12.857142857142858,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,all-10,FVC2004_DB1_B,speckle,10501,855,3.5218253968253967,0.8,280,2880,22,36,0.7638888888888888,12.857142857142858,0,0,2459,direct KISA_Compare with verified archived templates
+dist,held-5,FVC2004_DB1_B,speckle,10513,855,5.0,0.795,140,640,5,21,0.78125,15.0,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,held-5,FVC2004_DB1_B,speckle,10513,855,5.0,0.794,140,640,5,21,0.78125,15.0,0,0,641,direct KISA_Compare with verified archived templates
+dist,all-10,FVC2004_DB1_B,speckle,10513,855,3.4126984126984126,0.798,280,2880,19,35,0.6597222222222222,12.5,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,all-10,FVC2004_DB1_B,speckle,10513,855,3.464781746031746,0.797,280,2880,19,36,0.6597222222222222,12.857142857142858,0,0,2501,direct KISA_Compare with verified archived templates
+dist,held-5,FVC2004_DB1_B,speckle,10529,855,3.8950892857142856,0.793,140,640,5,18,0.78125,12.857142857142858,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,held-5,FVC2004_DB1_B,speckle,10529,855,3.660714285714285,0.796,140,640,5,18,0.78125,12.857142857142858,0,0,600,direct KISA_Compare with verified archived templates
+dist,all-10,FVC2004_DB1_B,speckle,10529,855,3.5218253968253967,0.797,280,2880,24,36,0.8333333333333334,12.857142857142858,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,all-10,FVC2004_DB1_B,speckle,10529,855,3.256448412698412,0.798,280,2880,24,35,0.8333333333333334,12.5,0,0,2494,direct KISA_Compare with verified archived templates
+dist,held-5,FVC2004_DB1_B,speckle,10531,855,3.5044642857142856,0.805,140,640,5,19,0.78125,13.571428571428571,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,held-5,FVC2004_DB1_B,speckle,10531,855,3.426339285714286,0.807,140,640,5,19,0.78125,13.571428571428571,0,0,622,direct KISA_Compare with verified archived templates
+dist,all-10,FVC2004_DB1_B,speckle,10531,855,2.7256944444444446,0.804,280,2880,19,41,0.6597222222222222,14.642857142857142,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,all-10,FVC2004_DB1_B,speckle,10531,855,2.800099206349206,0.805,280,2880,20,39,0.6944444444444444,13.928571428571429,0,0,2584,direct KISA_Compare with verified archived templates
+dist,held-5,FVC2004_DB1_B,speckle,10559,855,3.5044642857142856,0.803,140,640,5,21,0.78125,15.0,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,held-5,FVC2004_DB1_B,speckle,10559,855,3.8950892857142856,0.802,140,640,5,20,0.78125,14.285714285714286,0,0,626,direct KISA_Compare with verified archived templates
+dist,all-10,FVC2004_DB1_B,speckle,10559,855,3.2911706349206344,0.804,280,2880,24,37,0.8333333333333334,13.214285714285714,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,all-10,FVC2004_DB1_B,speckle,10559,855,3.3432539682539684,0.804,280,2880,23,37,0.7986111111111112,13.214285714285714,0,0,2496,direct KISA_Compare with verified archived templates
+dist,held-5,FVC2004_DB1_B,mixed,10501,855,4.252232142857143,0.79,140,640,5,23,0.78125,16.428571428571427,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,held-5,FVC2004_DB1_B,mixed,10501,855,2.912946428571429,0.806,140,640,5,17,0.78125,12.142857142857142,0,0,630,direct KISA_Compare with verified archived templates
+dist,all-10,FVC2004_DB1_B,mixed,10501,855,3.204365079365079,0.792,280,2880,14,44,0.4861111111111111,15.714285714285714,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,all-10,FVC2004_DB1_B,mixed,10501,855,2.6909722222222223,0.798,280,2880,17,36,0.5902777777777778,12.857142857142858,0,0,2553,direct KISA_Compare with verified archived templates
+dist,held-5,FVC2004_DB1_B,mixed,10513,855,2.399553571428571,0.806,140,640,5,21,0.78125,15.0,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,held-5,FVC2004_DB1_B,mixed,10513,855,2.3214285714285716,0.806,140,640,5,20,0.78125,14.285714285714286,0,0,622,direct KISA_Compare with verified archived templates
+dist,all-10,FVC2004_DB1_B,mixed,10513,855,2.251984126984127,0.808,280,2880,17,42,0.5902777777777778,15.0,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,all-10,FVC2004_DB1_B,mixed,10513,855,2.5,0.806,280,2880,25,40,0.8680555555555556,14.285714285714286,0,0,2539,direct KISA_Compare with verified archived templates
+dist,held-5,FVC2004_DB1_B,mixed,10529,855,4.174107142857143,0.794,140,640,5,21,0.78125,15.0,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,held-5,FVC2004_DB1_B,mixed,10529,855,3.816964285714286,0.797,140,640,4,19,0.625,13.571428571428571,0,0,616,direct KISA_Compare with verified archived templates
+dist,all-10,FVC2004_DB1_B,mixed,10529,855,2.869543650793651,0.799,280,2880,23,37,0.7986111111111112,13.214285714285714,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,all-10,FVC2004_DB1_B,mixed,10529,855,2.8521825396825395,0.804,280,2880,20,33,0.6944444444444444,11.785714285714286,0,0,2503,direct KISA_Compare with verified archived templates
+dist,held-5,FVC2004_DB1_B,mixed,10531,855,3.5044642857142856,0.796,140,640,5,26,0.78125,18.571428571428573,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,held-5,FVC2004_DB1_B,mixed,10531,855,2.8348214285714284,0.806,140,640,5,18,0.78125,12.857142857142858,0,0,618,direct KISA_Compare with verified archived templates
+dist,all-10,FVC2004_DB1_B,mixed,10531,855,3.204365079365079,0.792,280,2880,12,42,0.4166666666666667,15.0,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,all-10,FVC2004_DB1_B,mixed,10531,855,2.5520833333333335,0.8,280,2880,17,36,0.5902777777777778,12.857142857142858,0,0,2592,direct KISA_Compare with verified archived templates
+dist,held-5,FVC2004_DB1_B,mixed,10559,855,3.660714285714285,0.789,140,640,5,21,0.78125,15.0,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,held-5,FVC2004_DB1_B,mixed,10559,855,3.426339285714286,0.796,140,640,4,20,0.625,14.285714285714286,0,0,622,direct KISA_Compare with verified archived templates
+dist,all-10,FVC2004_DB1_B,mixed,10559,855,2.638888888888889,0.8,280,2880,25,35,0.8680555555555556,12.5,0,0,0,direct KISA_Compare with verified archived templates
+fvc-noise-candidate,all-10,FVC2004_DB1_B,mixed,10559,855,2.160218253968254,0.806,280,2880,25,31,0.8680555555555556,11.071428571428571,0,0,2550,direct KISA_Compare with verified archived templates
+50pct,held-5,FVC2000_DB3_B,clean,0,833,0.078125,0.829,140.0,640.0,0.0,2.0,0.0,1.4285714285714286,0.0,0.0,,archived frozen DLL final-cells
+50pct,all-10,FVC2000_DB3_B,clean,0,833,0.8258928571428572,0.832,280.0,2880.0,26.0,3.0,0.9027777777777778,1.0714285714285714,0.0,0.0,,archived frozen DLL final-cells
+50pct,held-5,FVC2000_DB3_B,g5,10501,833,0.15625,0.821,140.0,640.0,0.0,4.0,0.0,2.857142857142857,0.0,0.0,,archived frozen DLL final-cells
+50pct,all-10,FVC2000_DB3_B,g5,10501,833,0.8779761904761905,0.828,280.0,2880.0,26.0,7.0,0.9027777777777778,2.5,0.0,0.0,,archived frozen DLL final-cells
+50pct,held-5,FVC2000_DB3_B,g20,10501,833,0.6696428571428572,0.823,140.0,640.0,1.0,2.0,0.15625,1.4285714285714286,0.0,0.0,,archived frozen DLL final-cells
+50pct,all-10,FVC2000_DB3_B,g20,10501,833,1.5649801587301586,0.823,280.0,2880.0,35.0,6.0,1.2152777777777777,2.142857142857143,0.0,0.0,,archived frozen DLL final-cells
+50pct,held-5,FVC2000_DB3_B,g40,10501,833,0.078125,0.83,140.0,640.0,1.0,1.0,0.15625,0.7142857142857143,0.0,0.0,,archived frozen DLL final-cells
+50pct,all-10,FVC2000_DB3_B,g40,10501,833,0.8432539682539683,0.841,280.0,2880.0,33.0,2.0,1.1458333333333333,0.7142857142857143,0.0,0.0,,archived frozen DLL final-cells
+50pct,held-5,FVC2000_DB3_B,impulse,10501,833,0.9040178571428571,0.827,140.0,640.0,4.0,3.0,0.625,2.142857142857143,0.0,0.0,,archived frozen DLL final-cells
+50pct,all-10,FVC2000_DB3_B,impulse,10501,833,1.195436507936508,0.83,280.0,2880.0,34.0,4.0,1.1805555555555556,1.4285714285714286,0.0,0.0,,archived frozen DLL final-cells
+50pct,held-5,FVC2000_DB3_B,speckle,10501,833,1.9308035714285716,0.812,140.0,640.0,1.0,3.0,0.15625,2.142857142857143,0.0,0.0,,archived frozen DLL final-cells
+50pct,all-10,FVC2000_DB3_B,speckle,10501,833,1.056547619047619,0.835,280.0,2880.0,32.0,3.0,1.1111111111111112,1.0714285714285714,0.0,0.0,,archived frozen DLL final-cells
+50pct,held-5,FVC2000_DB3_B,mixed,10501,833,2.008928571428571,0.814,140.0,640.0,1.0,5.0,0.15625,3.5714285714285716,0.0,0.0,,archived frozen DLL final-cells
+50pct,all-10,FVC2000_DB3_B,mixed,10501,833,2.095734126984127,0.815,280.0,2880.0,31.0,10.0,1.0763888888888888,3.5714285714285716,0.0,0.0,,archived frozen DLL final-cells
+50pct,held-5,FVC2000_DB3_B,g5,10513,833,0.15625,0.824,140.0,640.0,1.0,2.0,0.15625,1.4285714285714286,0.0,0.0,,archived frozen DLL final-cells
+50pct,all-10,FVC2000_DB3_B,g5,10513,833,0.8779761904761905,0.83,280.0,2880.0,29.0,3.0,1.0069444444444444,1.0714285714285714,0.0,0.0,,archived frozen DLL final-cells
+50pct,held-5,FVC2000_DB3_B,g20,10513,833,1.4174107142857142,0.815,140.0,640.0,1.0,2.0,0.15625,1.4285714285714286,0.0,0.0,,archived frozen DLL final-cells
+50pct,all-10,FVC2000_DB3_B,g20,10513,833,1.8129960317460316,0.819,280.0,2880.0,28.0,6.0,0.9722222222222222,2.142857142857143,0.0,0.0,,archived frozen DLL final-cells
+50pct,held-5,FVC2000_DB3_B,g40,10513,833,0.0,0.855,140.0,640.0,1.0,0.0,0.15625,0.0,0.0,0.0,,archived frozen DLL final-cells
+50pct,all-10,FVC2000_DB3_B,g40,10513,833,0.7911706349206349,0.853,280.0,2880.0,37.0,0.0,1.2847222222222223,0.0,0.0,0.0,,archived frozen DLL final-cells
+50pct,held-5,FVC2000_DB3_B,impulse,10513,833,2.0870535714285716,0.816,140.0,640.0,3.0,4.0,0.46875,2.857142857142857,0.0,0.0,,archived frozen DLL final-cells
+50pct,all-10,FVC2000_DB3_B,impulse,10513,833,1.1433531746031746,0.832,280.0,2880.0,35.0,4.0,1.2152777777777777,1.4285714285714286,0.0,0.0,,archived frozen DLL final-cells
+50pct,held-5,FVC2000_DB3_B,speckle,10513,833,2.0870535714285716,0.814,140.0,640.0,3.0,4.0,0.46875,2.857142857142857,0.0,0.0,,archived frozen DLL final-cells
+50pct,all-10,FVC2000_DB3_B,speckle,10513,833,1.2475198412698414,0.826,280.0,2880.0,34.0,4.0,1.1805555555555556,1.4285714285714286,0.0,0.0,,archived frozen DLL final-cells
+50pct,held-5,FVC2000_DB3_B,mixed,10513,833,2.8348214285714284,0.796,140.0,640.0,1.0,7.0,0.15625,5.0,0.0,0.0,,archived frozen DLL final-cells
+50pct,all-10,FVC2000_DB3_B,mixed,10513,833,2.5,0.808,280.0,2880.0,40.0,11.0,1.3888888888888888,3.9285714285714284,0.0,0.0,,archived frozen DLL final-cells
+50pct,held-5,FVC2000_DB3_B,g5,10529,833,0.0,0.832,140.0,640.0,0.0,1.0,0.0,0.7142857142857143,0.0,0.0,,archived frozen DLL final-cells
+50pct,all-10,FVC2000_DB3_B,g5,10529,833,0.8606150793650794,0.832,280.0,2880.0,27.0,3.0,0.9375,1.0714285714285714,0.0,0.0,,archived frozen DLL final-cells
+50pct,held-5,FVC2000_DB3_B,g20,10529,833,1.4174107142857142,0.811,140.0,640.0,0.0,2.0,0.0,1.4285714285714286,0.0,0.0,,archived frozen DLL final-cells
+50pct,all-10,FVC2000_DB3_B,g20,10529,833,1.7609126984126984,0.817,280.0,2880.0,27.0,7.0,0.9375,2.5,0.0,0.0,,archived frozen DLL final-cells
+50pct,held-5,FVC2000_DB3_B,g40,10529,833,0.0,0.842,140.0,640.0,1.0,0.0,0.15625,0.0,0.0,0.0,,archived frozen DLL final-cells
+50pct,all-10,FVC2000_DB3_B,g40,10529,833,0.8258928571428572,0.849,280.0,2880.0,33.0,0.0,1.1458333333333333,0.0,0.0,0.0,,archived frozen DLL final-cells
+50pct,held-5,FVC2000_DB3_B,impulse,10529,833,0.6696428571428572,0.833,140.0,640.0,4.0,1.0,0.625,0.7142857142857143,0.0,0.0,,archived frozen DLL final-cells
+50pct,all-10,FVC2000_DB3_B,impulse,10529,833,1.1259920634920635,0.831,280.0,2880.0,34.0,4.0,1.1805555555555556,1.4285714285714286,0.0,0.0,,archived frozen DLL final-cells
+50pct,held-5,FVC2000_DB3_B,speckle,10529,833,1.4174107142857142,0.815,140.0,640.0,0.0,4.0,0.0,2.857142857142857,0.0,0.0,,archived frozen DLL final-cells
+50pct,all-10,FVC2000_DB3_B,speckle,10529,833,1.1780753968253967,0.826,280.0,2880.0,32.0,5.0,1.1111111111111112,1.7857142857142858,0.0,0.0,,archived frozen DLL final-cells
+50pct,held-5,FVC2000_DB3_B,mixed,10529,833,2.8348214285714284,0.801,140.0,640.0,1.0,5.0,0.15625,3.5714285714285716,0.0,0.0,,archived frozen DLL final-cells
+50pct,all-10,FVC2000_DB3_B,mixed,10529,833,2.0783730158730163,0.811,280.0,2880.0,31.0,7.0,1.0763888888888888,2.5,0.0,0.0,,archived frozen DLL final-cells
+50pct,held-5,FVC2000_DB3_B,g5,10531,833,0.6696428571428572,0.821,140.0,640.0,0.0,4.0,0.0,2.857142857142857,0.0,0.0,,archived frozen DLL final-cells
+50pct,all-10,FVC2000_DB3_B,g5,10531,833,1.0739087301587302,0.829,280.0,2880.0,27.0,5.0,0.9375,1.7857142857142858,0.0,0.0,,archived frozen DLL final-cells
+50pct,held-5,FVC2000_DB3_B,g20,10531,833,1.0602678571428572,0.811,140.0,640.0,0.0,2.0,0.0,1.4285714285714286,0.0,0.0,,archived frozen DLL final-cells
+50pct,all-10,FVC2000_DB3_B,g20,10531,833,1.7609126984126984,0.818,280.0,2880.0,30.0,7.0,1.0416666666666667,2.5,0.0,0.0,,archived frozen DLL final-cells
+50pct,held-5,FVC2000_DB3_B,g40,10531,833,0.0,0.873,140.0,640.0,3.0,0.0,0.46875,0.0,0.0,0.0,,archived frozen DLL final-cells
+50pct,all-10,FVC2000_DB3_B,g40,10531,833,0.8779761904761905,0.847,280.0,2880.0,38.0,0.0,1.3194444444444444,0.0,0.0,0.0,,archived frozen DLL final-cells
+50pct,held-5,FVC2000_DB3_B,impulse,10531,833,0.3125,0.831,140.0,640.0,3.0,1.0,0.46875,0.7142857142857143,0.0,0.0,,archived frozen DLL final-cells
+50pct,all-10,FVC2000_DB3_B,impulse,10531,833,1.1433531746031746,0.833,280.0,2880.0,35.0,3.0,1.2152777777777777,1.0714285714285714,0.0,0.0,,archived frozen DLL final-cells
+50pct,held-5,FVC2000_DB3_B,speckle,10531,833,0.5915178571428571,0.821,140.0,640.0,0.0,1.0,0.0,0.7142857142857143,0.0,0.0,,archived frozen DLL final-cells
+50pct,all-10,FVC2000_DB3_B,speckle,10531,833,0.8606150793650794,0.838,280.0,2880.0,31.0,1.0,1.0763888888888888,0.35714285714285715,0.0,0.0,,archived frozen DLL final-cells
+50pct,held-5,FVC2000_DB3_B,mixed,10531,833,1.4174107142857142,0.812,140.0,640.0,0.0,5.0,0.0,3.5714285714285716,0.0,0.0,,archived frozen DLL final-cells
+50pct,all-10,FVC2000_DB3_B,mixed,10531,833,1.8129960317460316,0.813,280.0,2880.0,27.0,11.0,0.9375,3.9285714285714284,0.0,0.0,,archived frozen DLL final-cells
+50pct,held-5,FVC2000_DB3_B,g5,10559,833,0.0,0.826,140.0,640.0,0.0,4.0,0.0,2.857142857142857,0.0,0.0,,archived frozen DLL final-cells
+50pct,all-10,FVC2000_DB3_B,g5,10559,833,0.8779761904761905,0.828,280.0,2880.0,26.0,5.0,0.9027777777777778,1.7857142857142858,0.0,0.0,,archived frozen DLL final-cells
+50pct,held-5,FVC2000_DB3_B,g20,10559,833,1.3392857142857144,0.813,140.0,640.0,0.0,3.0,0.0,2.142857142857143,0.0,0.0,,archived frozen DLL final-cells
+50pct,all-10,FVC2000_DB3_B,g20,10559,833,1.7782738095238095,0.816,280.0,2880.0,25.0,8.0,0.8680555555555556,2.857142857142857,0.0,0.0,,archived frozen DLL final-cells
+50pct,held-5,FVC2000_DB3_B,g40,10559,833,0.0,0.873,140.0,640.0,3.0,0.0,0.46875,0.0,0.0,0.0,,archived frozen DLL final-cells
+50pct,all-10,FVC2000_DB3_B,g40,10559,833,0.8779761904761905,0.841,280.0,2880.0,38.0,1.0,1.3194444444444444,0.35714285714285715,0.0,0.0,,archived frozen DLL final-cells
+50pct,held-5,FVC2000_DB3_B,impulse,10559,833,1.4174107142857142,0.818,140.0,640.0,0.0,3.0,0.0,2.142857142857143,0.0,0.0,,archived frozen DLL final-cells
+50pct,all-10,FVC2000_DB3_B,impulse,10559,833,1.2648809523809523,0.827,280.0,2880.0,35.0,5.0,1.2152777777777777,1.7857142857142858,0.0,0.0,,archived frozen DLL final-cells
+50pct,held-5,FVC2000_DB3_B,speckle,10559,833,1.4174107142857142,0.812,140.0,640.0,2.0,4.0,0.3125,2.857142857142857,0.0,0.0,,archived frozen DLL final-cells
+50pct,all-10,FVC2000_DB3_B,speckle,10559,833,1.1086309523809523,0.832,280.0,2880.0,33.0,4.0,1.1458333333333333,1.4285714285714286,0.0,0.0,,archived frozen DLL final-cells
+50pct,held-5,FVC2000_DB3_B,mixed,10559,833,2.0870535714285716,0.804,140.0,640.0,1.0,6.0,0.15625,4.285714285714286,0.0,0.0,,archived frozen DLL final-cells
+50pct,all-10,FVC2000_DB3_B,mixed,10559,833,2.095734126984127,0.813,280.0,2880.0,33.0,9.0,1.1458333333333333,3.2142857142857144,0.0,0.0,,archived frozen DLL final-cells
+50pct,held-5,FVC2002_DB2_B,clean,0,743,0.15625,0.771,140.0,640.0,8.0,0.0,1.25,0.0,0.0,0.0,,archived frozen DLL final-cells
+50pct,all-10,FVC2002_DB2_B,clean,0,743,0.6870039682539683,0.767,280.0,2880.0,61.0,0.0,2.1180555555555554,0.0,0.0,0.0,,archived frozen DLL final-cells
+50pct,held-5,FVC2002_DB2_B,g5,10501,743,0.15625,0.77,140.0,640.0,9.0,0.0,1.40625,0.0,0.0,0.0,,archived frozen DLL final-cells
+50pct,all-10,FVC2002_DB2_B,g5,10501,743,1.195436507936508,0.758,280.0,2880.0,60.0,1.0,2.0833333333333335,0.35714285714285715,0.0,0.0,,archived frozen DLL final-cells
+50pct,held-5,FVC2002_DB2_B,g20,10501,743,1.0602678571428572,0.771,140.0,640.0,25.0,1.0,3.90625,0.7142857142857143,0.0,0.0,,archived frozen DLL final-cells
+50pct,all-10,FVC2002_DB2_B,g20,10501,743,2.5,0.766,280.0,2880.0,138.0,5.0,4.791666666666667,1.7857142857142858,0.0,0.0,,archived frozen DLL final-cells
+50pct,held-5,FVC2002_DB2_B,g40,10501,743,5.982142857142857,0.762,140.0,640.0,60.0,4.0,9.375,2.857142857142857,0.0,0.0,,archived frozen DLL final-cells
+50pct,all-10,FVC2002_DB2_B,g40,10501,743,6.79563492063492,0.759,280.0,2880.0,292.0,10.0,10.13888888888889,3.5714285714285716,0.0,0.0,,archived frozen DLL final-cells
+50pct,held-5,FVC2002_DB2_B,impulse,10501,743,0.234375,0.764,140.0,640.0,6.0,0.0,0.9375,0.0,0.0,0.0,,archived frozen DLL final-cells
+50pct,all-10,FVC2002_DB2_B,impulse,10501,743,1.0391865079365081,0.761,280.0,2880.0,62.0,0.0,2.1527777777777777,0.0,0.0,0.0,,archived frozen DLL final-cells
+50pct,held-5,FVC2002_DB2_B,speckle,10501,743,0.390625,0.783,140.0,640.0,25.0,0.0,3.90625,0.0,0.0,0.0,,archived frozen DLL final-cells
+50pct,all-10,FVC2002_DB2_B,speckle,10501,743,1.7782738095238095,0.774,280.0,2880.0,133.0,2.0,4.618055555555555,0.7142857142857143,0.0,0.0,,archived frozen DLL final-cells
+50pct,held-5,FVC2002_DB2_B,mixed,10501,743,5.0,0.717,140.0,640.0,16.0,11.0,2.5,7.857142857142857,0.0,0.0,,archived frozen DLL final-cells
+50pct,all-10,FVC2002_DB2_B,mixed,10501,743,6.03422619047619,0.726,280.0,2880.0,129.0,23.0,4.479166666666667,8.214285714285714,0.0,0.0,,archived frozen DLL final-cells
+50pct,held-5,FVC2002_DB2_B,g5,10513,743,0.6696428571428572,0.762,140.0,640.0,7.0,0.0,1.09375,0.0,0.0,0.0,,archived frozen DLL final-cells
+50pct,all-10,FVC2002_DB2_B,g5,10513,743,1.0739087301587302,0.762,280.0,2880.0,65.0,0.0,2.2569444444444446,0.0,0.0,0.0,,archived frozen DLL final-cells
+50pct,held-5,FVC2002_DB2_B,g20,10513,743,1.4174107142857142,0.774,140.0,640.0,23.0,0.0,3.59375,0.0,0.0,0.0,,archived frozen DLL final-cells
+50pct,all-10,FVC2002_DB2_B,g20,10513,743,2.4826388888888893,0.761,280.0,2880.0,120.0,4.0,4.166666666666667,1.4285714285714286,0.0,0.0,,archived frozen DLL final-cells
+50pct,held-5,FVC2002_DB2_B,g40,10513,743,8.816964285714285,0.752,140.0,640.0,75.0,9.0,11.71875,6.428571428571429,0.0,0.0,,archived frozen DLL final-cells
+50pct,all-10,FVC2002_DB2_B,g40,10513,743,8.573908730158731,0.76,280.0,2880.0,361.0,15.0,12.534722222222221,5.357142857142857,0.0,0.0,,archived frozen DLL final-cells
+50pct,held-5,FVC2002_DB2_B,impulse,10513,743,0.6696428571428572,0.759,140.0,640.0,7.0,0.0,1.09375,0.0,0.0,0.0,,archived frozen DLL final-cells
+50pct,all-10,FVC2002_DB2_B,impulse,10513,743,1.056547619047619,0.764,280.0,2880.0,70.0,0.0,2.4305555555555554,0.0,0.0,0.0,,archived frozen DLL final-cells
+50pct,held-5,FVC2002_DB2_B,speckle,10513,743,0.9821428571428571,0.776,140.0,640.0,18.0,0.0,2.8125,0.0,0.0,0.0,,archived frozen DLL final-cells
+50pct,all-10,FVC2002_DB2_B,speckle,10513,743,2.095734126984127,0.767,280.0,2880.0,138.0,4.0,4.791666666666667,1.4285714285714286,0.0,0.0,,archived frozen DLL final-cells
+50pct,held-5,FVC2002_DB2_B,mixed,10513,743,2.7566964285714284,0.756,140.0,640.0,23.0,3.0,3.59375,2.142857142857143,0.0,0.0,,archived frozen DLL final-cells
+50pct,all-10,FVC2002_DB2_B,mixed,10513,743,2.8521825396825395,0.751,280.0,2880.0,101.0,7.0,3.5069444444444446,2.5,0.0,0.0,,archived frozen DLL final-cells
+50pct,held-5,FVC2002_DB2_B,g5,10529,743,0.15625,0.765,140.0,640.0,6.0,0.0,0.9375,0.0,0.0,0.0,,archived frozen DLL final-cells
+50pct,all-10,FVC2002_DB2_B,g5,10529,743,1.4260912698412698,0.756,280.0,2880.0,68.0,2.0,2.361111111111111,0.7142857142857143,0.0,0.0,,archived frozen DLL final-cells
+50pct,held-5,FVC2002_DB2_B,g20,10529,743,0.078125,0.794,140.0,640.0,19.0,0.0,2.96875,0.0,0.0,0.0,,archived frozen DLL final-cells
+50pct,all-10,FVC2002_DB2_B,g20,10529,743,1.7782738095238095,0.765,280.0,2880.0,116.0,2.0,4.027777777777778,0.7142857142857143,0.0,0.0,,archived frozen DLL final-cells
+50pct,held-5,FVC2002_DB2_B,g40,10529,743,5.904017857142857,0.763,140.0,640.0,64.0,3.0,10.0,2.142857142857143,0.0,0.0,,archived frozen DLL final-cells
+50pct,all-10,FVC2002_DB2_B,g40,10529,743,8.92609126984127,0.761,280.0,2880.0,357.0,17.0,12.395833333333334,6.071428571428571,0.0,0.0,,archived frozen DLL final-cells
+50pct,held-5,FVC2002_DB2_B,impulse,10529,743,0.8258928571428572,0.751,140.0,640.0,8.0,0.0,1.25,0.0,0.0,0.0,,archived frozen DLL final-cells
+50pct,all-10,FVC2002_DB2_B,impulse,10529,743,1.4260912698412698,0.753,280.0,2880.0,61.0,0.0,2.1180555555555554,0.0,0.0,0.0,,archived frozen DLL final-cells
+50pct,held-5,FVC2002_DB2_B,speckle,10529,743,0.9040178571428571,0.778,140.0,640.0,24.0,0.0,3.75,0.0,0.0,0.0,,archived frozen DLL final-cells
+50pct,all-10,FVC2002_DB2_B,speckle,10529,743,2.113095238095238,0.766,280.0,2880.0,128.0,4.0,4.444444444444445,1.4285714285714286,0.0,0.0,,archived frozen DLL final-cells
+50pct,held-5,FVC2002_DB2_B,mixed,10529,743,1.5736607142857142,0.743,140.0,640.0,11.0,2.0,1.71875,1.4285714285714286,0.0,0.0,,archived frozen DLL final-cells
+50pct,all-10,FVC2002_DB2_B,mixed,10529,743,3.0952380952380953,0.743,280.0,2880.0,96.0,8.0,3.3333333333333335,2.857142857142857,0.0,0.0,,archived frozen DLL final-cells
+50pct,held-5,FVC2002_DB2_B,g5,10531,743,0.7477678571428571,0.76,140.0,640.0,8.0,0.0,1.25,0.0,0.0,0.0,,archived frozen DLL final-cells
+50pct,all-10,FVC2002_DB2_B,g5,10531,743,1.7782738095238095,0.75,280.0,2880.0,61.0,2.0,2.1180555555555554,0.7142857142857143,0.0,0.0,,archived frozen DLL final-cells
+50pct,held-5,FVC2002_DB2_B,g20,10531,743,2.0870535714285716,0.762,140.0,640.0,25.0,2.0,3.90625,1.4285714285714286,0.0,0.0,,archived frozen DLL final-cells
+50pct,all-10,FVC2002_DB2_B,g20,10531,743,3.325892857142857,0.757,280.0,2880.0,137.0,6.0,4.756944444444445,2.142857142857143,0.0,0.0,,archived frozen DLL final-cells
+50pct,held-5,FVC2002_DB2_B,g40,10531,743,3.5044642857142856,0.782,140.0,640.0,58.0,0.0,9.0625,0.0,0.0,0.0,,archived frozen DLL final-cells
+50pct,all-10,FVC2002_DB2_B,g40,10531,743,5.4042658730158735,0.776,280.0,2880.0,320.0,5.0,11.11111111111111,1.7857142857142858,0.0,0.0,,archived frozen DLL final-cells
+50pct,held-5,FVC2002_DB2_B,impulse,10531,743,0.15625,0.772,140.0,640.0,6.0,0.0,0.9375,0.0,0.0,0.0,,archived frozen DLL final-cells
+50pct,all-10,FVC2002_DB2_B,impulse,10531,743,0.7043650793650793,0.768,280.0,2880.0,65.0,2.0,2.2569444444444446,0.7142857142857143,0.0,0.0,,archived frozen DLL final-cells
+50pct,held-5,FVC2002_DB2_B,speckle,10531,743,1.0602678571428572,0.788,140.0,640.0,27.0,0.0,4.21875,0.0,0.0,0.0,,archived frozen DLL final-cells
+50pct,all-10,FVC2002_DB2_B,speckle,10531,743,1.8129960317460316,0.771,280.0,2880.0,115.0,2.0,3.9930555555555554,0.7142857142857143,0.0,0.0,,archived frozen DLL final-cells
+50pct,held-5,FVC2002_DB2_B,mixed,10531,743,4.408482142857142,0.723,140.0,640.0,14.0,9.0,2.1875,6.428571428571429,0.0,0.0,,archived frozen DLL final-cells
+50pct,all-10,FVC2002_DB2_B,mixed,10531,743,5.052083333333333,0.731,280.0,2880.0,107.0,17.0,3.7152777777777777,6.071428571428571,0.0,0.0,,archived frozen DLL final-cells
+50pct,held-5,FVC2002_DB2_B,g5,10559,743,0.15625,0.769,140.0,640.0,7.0,0.0,1.09375,0.0,0.0,0.0,,archived frozen DLL final-cells
+50pct,all-10,FVC2002_DB2_B,g5,10559,743,1.056547619047619,0.765,280.0,2880.0,59.0,2.0,2.048611111111111,0.7142857142857143,0.0,0.0,,archived frozen DLL final-cells
+50pct,held-5,FVC2002_DB2_B,g20,10559,743,0.6696428571428572,0.779,140.0,640.0,22.0,1.0,3.4375,0.7142857142857143,0.0,0.0,,archived frozen DLL final-cells
+50pct,all-10,FVC2002_DB2_B,g20,10559,743,2.234623015873016,0.765,280.0,2880.0,137.0,4.0,4.756944444444445,1.4285714285714286,0.0,0.0,,archived frozen DLL final-cells
+50pct,held-5,FVC2002_DB2_B,g40,10559,743,6.138392857142858,0.764,140.0,640.0,66.0,7.0,10.3125,5.0,0.0,0.0,,archived frozen DLL final-cells
+50pct,all-10,FVC2002_DB2_B,g40,10559,743,7.008928571428571,0.767,280.0,2880.0,336.0,12.0,11.666666666666666,4.285714285714286,0.0,0.0,,archived frozen DLL final-cells
+50pct,held-5,FVC2002_DB2_B,impulse,10559,743,0.3125,0.759,140.0,640.0,7.0,0.0,1.09375,0.0,0.0,0.0,,archived frozen DLL final-cells
+50pct,all-10,FVC2002_DB2_B,impulse,10559,743,1.1780753968253967,0.759,280.0,2880.0,75.0,2.0,2.6041666666666665,0.7142857142857143,0.0,0.0,,archived frozen DLL final-cells
+50pct,held-5,FVC2002_DB2_B,speckle,10559,743,1.4174107142857142,0.782,140.0,640.0,23.0,0.0,3.59375,0.0,0.0,0.0,,archived frozen DLL final-cells
+50pct,all-10,FVC2002_DB2_B,speckle,10559,743,1.8998015873015874,0.77,280.0,2880.0,140.0,1.0,4.861111111111111,0.35714285714285715,0.0,0.0,,archived frozen DLL final-cells
+50pct,held-5,FVC2002_DB2_B,mixed,10559,743,2.8348214285714284,0.738,140.0,640.0,16.0,4.0,2.5,2.857142857142857,0.0,0.0,,archived frozen DLL final-cells
+50pct,all-10,FVC2002_DB2_B,mixed,10559,743,4.417162698412698,0.732,280.0,2880.0,99.0,16.0,3.4375,5.714285714285714,0.0,0.0,,archived frozen DLL final-cells
+50pct,held-5,FVC2004_DB1_B,clean,0,855,2.0870535714285716,0.826,140.0,640.0,5.0,12.0,0.78125,8.571428571428571,0.0,0.0,,archived frozen DLL final-cells
+50pct,all-10,FVC2004_DB1_B,clean,0,855,1.5823412698412698,0.827,280.0,2880.0,26.0,16.0,0.9027777777777778,5.714285714285714,0.0,0.0,,archived frozen DLL final-cells
+50pct,held-5,FVC2004_DB1_B,g5,10501,855,2.912946428571429,0.811,140.0,640.0,5.0,13.0,0.78125,9.285714285714286,0.0,0.0,,archived frozen DLL final-cells
+50pct,all-10,FVC2004_DB1_B,g5,10501,855,2.1304563492063493,0.817,280.0,2880.0,26.0,18.0,0.9027777777777778,6.428571428571429,0.0,0.0,,archived frozen DLL final-cells
+50pct,held-5,FVC2004_DB1_B,g20,10501,855,2.912946428571429,0.809,140.0,640.0,5.0,13.0,0.78125,9.285714285714286,0.0,0.0,,archived frozen DLL final-cells
+50pct,all-10,FVC2004_DB1_B,g20,10501,855,1.882440476190476,0.818,280.0,2880.0,29.0,17.0,1.0069444444444444,6.071428571428571,0.0,0.0,,archived frozen DLL final-cells
+50pct,held-5,FVC2004_DB1_B,g40,10501,855,4.252232142857143,0.789,140.0,640.0,5.0,22.0,0.78125,15.714285714285714,0.0,0.0,,archived frozen DLL final-cells
+50pct,all-10,FVC2004_DB1_B,g40,10501,855,3.539186507936508,0.795,280.0,2880.0,17.0,43.0,0.5902777777777778,15.357142857142858,0.0,0.0,,archived frozen DLL final-cells
+50pct,held-5,FVC2004_DB1_B,impulse,10501,855,4.252232142857143,0.79,140.0,640.0,5.0,20.0,0.78125,14.285714285714286,0.0,0.0,,archived frozen DLL final-cells
+50pct,all-10,FVC2004_DB1_B,impulse,10501,855,3.3779761904761902,0.796,280.0,2880.0,22.0,33.0,0.7638888888888888,11.785714285714286,0.0,0.0,,archived frozen DLL final-cells
+50pct,held-5,FVC2004_DB1_B,speckle,10501,855,5.0,0.795,140.0,640.0,5.0,20.0,0.78125,14.285714285714286,0.0,0.0,,archived frozen DLL final-cells
+50pct,all-10,FVC2004_DB1_B,speckle,10501,855,3.5044642857142856,0.801,280.0,2880.0,21.0,36.0,0.7291666666666666,12.857142857142858,0.0,0.0,,archived frozen DLL final-cells
+50pct,held-5,FVC2004_DB1_B,mixed,10501,855,4.252232142857143,0.79,140.0,640.0,5.0,22.0,0.78125,15.714285714285714,0.0,0.0,,archived frozen DLL final-cells
+50pct,all-10,FVC2004_DB1_B,mixed,10501,855,2.817460317460317,0.799,280.0,2880.0,14.0,40.0,0.4861111111111111,14.285714285714286,0.0,0.0,,archived frozen DLL final-cells
+50pct,held-5,FVC2004_DB1_B,g5,10513,855,2.0870535714285716,0.824,140.0,640.0,5.0,10.0,0.78125,7.142857142857143,0.0,0.0,,archived frozen DLL final-cells
+50pct,all-10,FVC2004_DB1_B,g5,10513,855,1.599702380952381,0.827,280.0,2880.0,27.0,14.0,0.9375,5.0,0.0,0.0,,archived frozen DLL final-cells
+50pct,held-5,FVC2004_DB1_B,g20,10513,855,3.426339285714286,0.804,140.0,640.0,5.0,17.0,0.78125,12.142857142857142,0.0,0.0,,archived frozen DLL final-cells
+50pct,all-10,FVC2004_DB1_B,g20,10513,855,2.1999007936507935,0.814,280.0,2880.0,29.0,23.0,1.0069444444444444,8.214285714285714,0.0,0.0,,archived frozen DLL final-cells
+50pct,held-5,FVC2004_DB1_B,g40,10513,855,3.816964285714286,0.784,140.0,640.0,5.0,22.0,0.78125,15.714285714285714,0.0,0.0,,archived frozen DLL final-cells
+50pct,all-10,FVC2004_DB1_B,g40,10513,855,3.199404761904762,0.797,280.0,2880.0,23.0,40.0,0.7986111111111112,14.285714285714286,0.0,0.0,,archived frozen DLL final-cells
+50pct,held-5,FVC2004_DB1_B,impulse,10513,855,4.174107142857143,0.793,140.0,640.0,5.0,19.0,0.78125,13.571428571428571,0.0,0.0,,archived frozen DLL final-cells
+50pct,all-10,FVC2004_DB1_B,impulse,10513,855,3.152281746031746,0.804,280.0,2880.0,22.0,36.0,0.7638888888888888,12.857142857142858,0.0,0.0,,archived frozen DLL final-cells
+50pct,held-5,FVC2004_DB1_B,speckle,10513,855,5.0,0.795,140.0,640.0,5.0,21.0,0.78125,15.0,0.0,0.0,,archived frozen DLL final-cells
+50pct,all-10,FVC2004_DB1_B,speckle,10513,855,3.4126984126984126,0.798,280.0,2880.0,19.0,35.0,0.6597222222222222,12.5,0.0,0.0,,archived frozen DLL final-cells
+50pct,held-5,FVC2004_DB1_B,mixed,10513,855,2.399553571428571,0.806,140.0,640.0,5.0,23.0,0.78125,16.428571428571427,0.0,0.0,,archived frozen DLL final-cells
+50pct,all-10,FVC2004_DB1_B,mixed,10513,855,2.5,0.808,280.0,2880.0,17.0,43.0,0.5902777777777778,15.357142857142858,0.0,0.0,,archived frozen DLL final-cells
+50pct,held-5,FVC2004_DB1_B,g5,10529,855,2.2433035714285716,0.817,140.0,640.0,5.0,13.0,0.78125,9.285714285714286,0.0,0.0,,archived frozen DLL final-cells
+50pct,all-10,FVC2004_DB1_B,g5,10529,855,1.8998015873015874,0.821,280.0,2880.0,26.0,17.0,0.9027777777777778,6.071428571428571,0.0,0.0,,archived frozen DLL final-cells
+50pct,held-5,FVC2004_DB1_B,g20,10529,855,3.5044642857142856,0.806,140.0,640.0,5.0,13.0,0.78125,9.285714285714286,0.0,0.0,,archived frozen DLL final-cells
+50pct,all-10,FVC2004_DB1_B,g20,10529,855,2.517361111111111,0.812,280.0,2880.0,30.0,20.0,1.0416666666666667,7.142857142857143,0.0,0.0,,archived frozen DLL final-cells
+50pct,held-5,FVC2004_DB1_B,g40,10529,855,4.330357142857142,0.79,140.0,640.0,5.0,26.0,0.78125,18.571428571428573,0.0,0.0,,archived frozen DLL final-cells
+50pct,all-10,FVC2004_DB1_B,g40,10529,855,3.325892857142857,0.795,280.0,2880.0,17.0,42.0,0.5902777777777778,15.0,0.0,0.0,,archived frozen DLL final-cells
+50pct,held-5,FVC2004_DB1_B,impulse,10529,855,5.078125,0.787,140.0,640.0,5.0,21.0,0.78125,15.0,0.0,0.0,,archived frozen DLL final-cells
+50pct,all-10,FVC2004_DB1_B,impulse,10529,855,3.6259920634920633,0.794,280.0,2880.0,22.0,34.0,0.7638888888888888,12.142857142857142,0.0,0.0,,archived frozen DLL final-cells
+50pct,held-5,FVC2004_DB1_B,speckle,10529,855,3.8950892857142856,0.793,140.0,640.0,5.0,18.0,0.78125,12.857142857142858,0.0,0.0,,archived frozen DLL final-cells
+50pct,all-10,FVC2004_DB1_B,speckle,10529,855,3.5218253968253967,0.797,280.0,2880.0,24.0,36.0,0.8333333333333334,12.857142857142858,0.0,0.0,,archived frozen DLL final-cells
+50pct,held-5,FVC2004_DB1_B,mixed,10529,855,4.174107142857143,0.794,140.0,640.0,5.0,21.0,0.78125,15.0,0.0,0.0,,archived frozen DLL final-cells
+50pct,all-10,FVC2004_DB1_B,mixed,10529,855,2.8521825396825395,0.8,280.0,2880.0,23.0,34.0,0.7986111111111112,12.142857142857142,0.0,0.0,,archived frozen DLL final-cells
+50pct,held-5,FVC2004_DB1_B,g5,10531,855,2.912946428571429,0.816,140.0,640.0,5.0,12.0,0.78125,8.571428571428571,0.0,0.0,,archived frozen DLL final-cells
+50pct,all-10,FVC2004_DB1_B,g5,10531,855,2.1304563492063493,0.821,280.0,2880.0,23.0,15.0,0.7986111111111112,5.357142857142857,0.0,0.0,,archived frozen DLL final-cells
+50pct,held-5,FVC2004_DB1_B,g20,10531,855,3.5044642857142856,0.806,140.0,640.0,5.0,15.0,0.78125,10.714285714285714,0.0,0.0,,archived frozen DLL final-cells
+50pct,all-10,FVC2004_DB1_B,g20,10531,855,2.165178571428571,0.813,280.0,2880.0,28.0,21.0,0.9722222222222222,7.5,0.0,0.0,,archived frozen DLL final-cells
+50pct,held-5,FVC2004_DB1_B,g40,10531,855,3.8950892857142856,0.784,140.0,640.0,5.0,27.0,0.78125,19.285714285714285,0.0,0.0,,archived frozen DLL final-cells
+50pct,all-10,FVC2004_DB1_B,g40,10531,855,2.6562500000000004,0.801,280.0,2880.0,19.0,42.0,0.6597222222222222,15.0,0.0,0.0,,archived frozen DLL final-cells
+50pct,held-5,FVC2004_DB1_B,impulse,10531,855,3.069196428571429,0.797,140.0,640.0,5.0,21.0,0.78125,15.0,0.0,0.0,,archived frozen DLL final-cells
+50pct,all-10,FVC2004_DB1_B,impulse,10531,855,2.817460317460317,0.803,280.0,2880.0,18.0,35.0,0.625,12.5,0.0,0.0,,archived frozen DLL final-cells
+50pct,held-5,FVC2004_DB1_B,speckle,10531,855,3.5044642857142856,0.805,140.0,640.0,5.0,19.0,0.78125,13.571428571428571,0.0,0.0,,archived frozen DLL final-cells
+50pct,all-10,FVC2004_DB1_B,speckle,10531,855,2.7256944444444446,0.804,280.0,2880.0,19.0,41.0,0.6597222222222222,14.642857142857142,0.0,0.0,,archived frozen DLL final-cells
+50pct,held-5,FVC2004_DB1_B,mixed,10531,855,3.5044642857142856,0.799,140.0,640.0,5.0,26.0,0.78125,18.571428571428573,0.0,0.0,,archived frozen DLL final-cells
+50pct,all-10,FVC2004_DB1_B,mixed,10531,855,2.569444444444444,0.799,280.0,2880.0,12.0,39.0,0.4166666666666667,13.928571428571429,0.0,0.0,,archived frozen DLL final-cells
+50pct,held-5,FVC2004_DB1_B,g5,10559,855,2.912946428571429,0.811,140.0,640.0,5.0,13.0,0.78125,9.285714285714286,0.0,0.0,,archived frozen DLL final-cells
+50pct,all-10,FVC2004_DB1_B,g5,10559,855,2.1825396825396823,0.817,280.0,2880.0,26.0,17.0,0.9027777777777778,6.071428571428571,0.0,0.0,,archived frozen DLL final-cells
+50pct,held-5,FVC2004_DB1_B,g20,10559,855,3.5044642857142856,0.806,140.0,640.0,5.0,11.0,0.78125,7.857142857142857,0.0,0.0,,archived frozen DLL final-cells
+50pct,all-10,FVC2004_DB1_B,g20,10559,855,2.165178571428571,0.815,280.0,2880.0,31.0,14.0,1.0763888888888888,5.0,0.0,0.0,,archived frozen DLL final-cells
+50pct,held-5,FVC2004_DB1_B,g40,10559,855,2.7566964285714284,0.795,140.0,640.0,6.0,21.0,0.9375,15.0,0.0,0.0,,archived frozen DLL final-cells
+50pct,all-10,FVC2004_DB1_B,g40,10559,855,2.973710317460317,0.801,280.0,2880.0,23.0,39.0,0.7986111111111112,13.928571428571429,0.0,0.0,,archived frozen DLL final-cells
+50pct,held-5,FVC2004_DB1_B,impulse,10559,855,4.252232142857143,0.787,140.0,640.0,5.0,21.0,0.78125,15.0,0.0,0.0,,archived frozen DLL final-cells
+50pct,all-10,FVC2004_DB1_B,impulse,10559,855,3.1696428571428568,0.8,280.0,2880.0,18.0,33.0,0.625,11.785714285714286,0.0,0.0,,archived frozen DLL final-cells
+50pct,held-5,FVC2004_DB1_B,speckle,10559,855,3.5044642857142856,0.803,140.0,640.0,5.0,21.0,0.78125,15.0,0.0,0.0,,archived frozen DLL final-cells
+50pct,all-10,FVC2004_DB1_B,speckle,10559,855,3.2911706349206344,0.804,280.0,2880.0,24.0,37.0,0.8333333333333334,13.214285714285714,0.0,0.0,,archived frozen DLL final-cells
+50pct,held-5,FVC2004_DB1_B,mixed,10559,855,3.7388392857142856,0.789,140.0,640.0,5.0,21.0,0.78125,15.0,0.0,0.0,,archived frozen DLL final-cells
+50pct,all-10,FVC2004_DB1_B,mixed,10559,855,2.8521825396825395,0.802,280.0,2880.0,26.0,32.0,0.9027777777777778,11.428571428571429,0.0,0.0,,archived frozen DLL final-cells
+100pct,held-5,FVC2000_DB3_B,clean,0,833,0.078125,0.829,140.0,640.0,0.0,2.0,0.0,1.4285714285714286,0.0,0.0,,archived frozen DLL final-cells
+100pct,all-10,FVC2000_DB3_B,clean,0,833,0.8258928571428572,0.832,280.0,2880.0,26.0,3.0,0.9027777777777778,1.0714285714285714,0.0,0.0,,archived frozen DLL final-cells
+100pct,held-5,FVC2000_DB3_B,g5,10501,833,0.15625,0.821,140.0,640.0,0.0,4.0,0.0,2.857142857142857,0.0,0.0,,archived frozen DLL final-cells
+100pct,all-10,FVC2000_DB3_B,g5,10501,833,0.8779761904761905,0.828,280.0,2880.0,26.0,7.0,0.9027777777777778,2.5,0.0,0.0,,archived frozen DLL final-cells
+100pct,held-5,FVC2000_DB3_B,g20,10501,833,0.6696428571428572,0.823,140.0,640.0,1.0,2.0,0.15625,1.4285714285714286,0.0,0.0,,archived frozen DLL final-cells
+100pct,all-10,FVC2000_DB3_B,g20,10501,833,1.5649801587301586,0.823,280.0,2880.0,35.0,6.0,1.2152777777777777,2.142857142857143,0.0,0.0,,archived frozen DLL final-cells
+100pct,held-5,FVC2000_DB3_B,g40,10501,833,0.078125,0.83,140.0,640.0,1.0,1.0,0.15625,0.7142857142857143,0.0,0.0,,archived frozen DLL final-cells
+100pct,all-10,FVC2000_DB3_B,g40,10501,833,0.8432539682539683,0.841,280.0,2880.0,33.0,2.0,1.1458333333333333,0.7142857142857143,0.0,0.0,,archived frozen DLL final-cells
+100pct,held-5,FVC2000_DB3_B,impulse,10501,833,0.9040178571428571,0.827,140.0,640.0,4.0,3.0,0.625,2.142857142857143,0.0,0.0,,archived frozen DLL final-cells
+100pct,all-10,FVC2000_DB3_B,impulse,10501,833,1.195436507936508,0.83,280.0,2880.0,34.0,4.0,1.1805555555555556,1.4285714285714286,0.0,0.0,,archived frozen DLL final-cells
+100pct,held-5,FVC2000_DB3_B,speckle,10501,833,1.9308035714285716,0.812,140.0,640.0,1.0,3.0,0.15625,2.142857142857143,0.0,0.0,,archived frozen DLL final-cells
+100pct,all-10,FVC2000_DB3_B,speckle,10501,833,1.056547619047619,0.835,280.0,2880.0,32.0,3.0,1.1111111111111112,1.0714285714285714,0.0,0.0,,archived frozen DLL final-cells
+100pct,held-5,FVC2000_DB3_B,mixed,10501,833,2.008928571428571,0.814,140.0,640.0,1.0,5.0,0.15625,3.5714285714285716,0.0,0.0,,archived frozen DLL final-cells
+100pct,all-10,FVC2000_DB3_B,mixed,10501,833,2.095734126984127,0.815,280.0,2880.0,31.0,10.0,1.0763888888888888,3.5714285714285716,0.0,0.0,,archived frozen DLL final-cells
+100pct,held-5,FVC2000_DB3_B,g5,10513,833,0.15625,0.824,140.0,640.0,1.0,2.0,0.15625,1.4285714285714286,0.0,0.0,,archived frozen DLL final-cells
+100pct,all-10,FVC2000_DB3_B,g5,10513,833,0.8779761904761905,0.83,280.0,2880.0,29.0,3.0,1.0069444444444444,1.0714285714285714,0.0,0.0,,archived frozen DLL final-cells
+100pct,held-5,FVC2000_DB3_B,g20,10513,833,1.4174107142857142,0.815,140.0,640.0,1.0,2.0,0.15625,1.4285714285714286,0.0,0.0,,archived frozen DLL final-cells
+100pct,all-10,FVC2000_DB3_B,g20,10513,833,1.8129960317460316,0.819,280.0,2880.0,28.0,6.0,0.9722222222222222,2.142857142857143,0.0,0.0,,archived frozen DLL final-cells
+100pct,held-5,FVC2000_DB3_B,g40,10513,833,0.0,0.855,140.0,640.0,1.0,0.0,0.15625,0.0,0.0,0.0,,archived frozen DLL final-cells
+100pct,all-10,FVC2000_DB3_B,g40,10513,833,0.7911706349206349,0.853,280.0,2880.0,37.0,0.0,1.2847222222222223,0.0,0.0,0.0,,archived frozen DLL final-cells
+100pct,held-5,FVC2000_DB3_B,impulse,10513,833,2.0870535714285716,0.816,140.0,640.0,3.0,4.0,0.46875,2.857142857142857,0.0,0.0,,archived frozen DLL final-cells
+100pct,all-10,FVC2000_DB3_B,impulse,10513,833,1.1433531746031746,0.832,280.0,2880.0,35.0,4.0,1.2152777777777777,1.4285714285714286,0.0,0.0,,archived frozen DLL final-cells
+100pct,held-5,FVC2000_DB3_B,speckle,10513,833,2.0870535714285716,0.814,140.0,640.0,3.0,4.0,0.46875,2.857142857142857,0.0,0.0,,archived frozen DLL final-cells
+100pct,all-10,FVC2000_DB3_B,speckle,10513,833,1.2475198412698414,0.826,280.0,2880.0,34.0,4.0,1.1805555555555556,1.4285714285714286,0.0,0.0,,archived frozen DLL final-cells
+100pct,held-5,FVC2000_DB3_B,mixed,10513,833,2.8348214285714284,0.796,140.0,640.0,1.0,7.0,0.15625,5.0,0.0,0.0,,archived frozen DLL final-cells
+100pct,all-10,FVC2000_DB3_B,mixed,10513,833,2.5,0.808,280.0,2880.0,40.0,11.0,1.3888888888888888,3.9285714285714284,0.0,0.0,,archived frozen DLL final-cells
+100pct,held-5,FVC2000_DB3_B,g5,10529,833,0.0,0.832,140.0,640.0,0.0,1.0,0.0,0.7142857142857143,0.0,0.0,,archived frozen DLL final-cells
+100pct,all-10,FVC2000_DB3_B,g5,10529,833,0.8606150793650794,0.832,280.0,2880.0,27.0,3.0,0.9375,1.0714285714285714,0.0,0.0,,archived frozen DLL final-cells
+100pct,held-5,FVC2000_DB3_B,g20,10529,833,1.4174107142857142,0.811,140.0,640.0,0.0,2.0,0.0,1.4285714285714286,0.0,0.0,,archived frozen DLL final-cells
+100pct,all-10,FVC2000_DB3_B,g20,10529,833,1.7609126984126984,0.817,280.0,2880.0,27.0,7.0,0.9375,2.5,0.0,0.0,,archived frozen DLL final-cells
+100pct,held-5,FVC2000_DB3_B,g40,10529,833,0.0,0.842,140.0,640.0,1.0,0.0,0.15625,0.0,0.0,0.0,,archived frozen DLL final-cells
+100pct,all-10,FVC2000_DB3_B,g40,10529,833,0.8258928571428572,0.849,280.0,2880.0,33.0,0.0,1.1458333333333333,0.0,0.0,0.0,,archived frozen DLL final-cells
+100pct,held-5,FVC2000_DB3_B,impulse,10529,833,0.6696428571428572,0.833,140.0,640.0,4.0,1.0,0.625,0.7142857142857143,0.0,0.0,,archived frozen DLL final-cells
+100pct,all-10,FVC2000_DB3_B,impulse,10529,833,1.1259920634920635,0.831,280.0,2880.0,34.0,4.0,1.1805555555555556,1.4285714285714286,0.0,0.0,,archived frozen DLL final-cells
+100pct,held-5,FVC2000_DB3_B,speckle,10529,833,1.4174107142857142,0.815,140.0,640.0,0.0,4.0,0.0,2.857142857142857,0.0,0.0,,archived frozen DLL final-cells
+100pct,all-10,FVC2000_DB3_B,speckle,10529,833,1.1780753968253967,0.826,280.0,2880.0,32.0,5.0,1.1111111111111112,1.7857142857142858,0.0,0.0,,archived frozen DLL final-cells
+100pct,held-5,FVC2000_DB3_B,mixed,10529,833,2.8348214285714284,0.801,140.0,640.0,1.0,5.0,0.15625,3.5714285714285716,0.0,0.0,,archived frozen DLL final-cells
+100pct,all-10,FVC2000_DB3_B,mixed,10529,833,2.0783730158730163,0.811,280.0,2880.0,31.0,7.0,1.0763888888888888,2.5,0.0,0.0,,archived frozen DLL final-cells
+100pct,held-5,FVC2000_DB3_B,g5,10531,833,0.6696428571428572,0.821,140.0,640.0,0.0,4.0,0.0,2.857142857142857,0.0,0.0,,archived frozen DLL final-cells
+100pct,all-10,FVC2000_DB3_B,g5,10531,833,1.0739087301587302,0.829,280.0,2880.0,27.0,5.0,0.9375,1.7857142857142858,0.0,0.0,,archived frozen DLL final-cells
+100pct,held-5,FVC2000_DB3_B,g20,10531,833,1.0602678571428572,0.811,140.0,640.0,0.0,2.0,0.0,1.4285714285714286,0.0,0.0,,archived frozen DLL final-cells
+100pct,all-10,FVC2000_DB3_B,g20,10531,833,1.7609126984126984,0.818,280.0,2880.0,30.0,7.0,1.0416666666666667,2.5,0.0,0.0,,archived frozen DLL final-cells
+100pct,held-5,FVC2000_DB3_B,g40,10531,833,0.0,0.873,140.0,640.0,3.0,0.0,0.46875,0.0,0.0,0.0,,archived frozen DLL final-cells
+100pct,all-10,FVC2000_DB3_B,g40,10531,833,0.8779761904761905,0.847,280.0,2880.0,38.0,0.0,1.3194444444444444,0.0,0.0,0.0,,archived frozen DLL final-cells
+100pct,held-5,FVC2000_DB3_B,impulse,10531,833,0.3125,0.831,140.0,640.0,3.0,1.0,0.46875,0.7142857142857143,0.0,0.0,,archived frozen DLL final-cells
+100pct,all-10,FVC2000_DB3_B,impulse,10531,833,1.1433531746031746,0.833,280.0,2880.0,35.0,3.0,1.2152777777777777,1.0714285714285714,0.0,0.0,,archived frozen DLL final-cells
+100pct,held-5,FVC2000_DB3_B,speckle,10531,833,0.5915178571428571,0.821,140.0,640.0,0.0,1.0,0.0,0.7142857142857143,0.0,0.0,,archived frozen DLL final-cells
+100pct,all-10,FVC2000_DB3_B,speckle,10531,833,0.8606150793650794,0.838,280.0,2880.0,31.0,1.0,1.0763888888888888,0.35714285714285715,0.0,0.0,,archived frozen DLL final-cells
+100pct,held-5,FVC2000_DB3_B,mixed,10531,833,1.4174107142857142,0.812,140.0,640.0,0.0,5.0,0.0,3.5714285714285716,0.0,0.0,,archived frozen DLL final-cells
+100pct,all-10,FVC2000_DB3_B,mixed,10531,833,1.8129960317460316,0.813,280.0,2880.0,27.0,11.0,0.9375,3.9285714285714284,0.0,0.0,,archived frozen DLL final-cells
+100pct,held-5,FVC2000_DB3_B,g5,10559,833,0.0,0.826,140.0,640.0,0.0,4.0,0.0,2.857142857142857,0.0,0.0,,archived frozen DLL final-cells
+100pct,all-10,FVC2000_DB3_B,g5,10559,833,0.8779761904761905,0.828,280.0,2880.0,26.0,5.0,0.9027777777777778,1.7857142857142858,0.0,0.0,,archived frozen DLL final-cells
+100pct,held-5,FVC2000_DB3_B,g20,10559,833,1.3392857142857144,0.813,140.0,640.0,0.0,3.0,0.0,2.142857142857143,0.0,0.0,,archived frozen DLL final-cells
+100pct,all-10,FVC2000_DB3_B,g20,10559,833,1.7782738095238095,0.816,280.0,2880.0,25.0,8.0,0.8680555555555556,2.857142857142857,0.0,0.0,,archived frozen DLL final-cells
+100pct,held-5,FVC2000_DB3_B,g40,10559,833,0.0,0.873,140.0,640.0,3.0,0.0,0.46875,0.0,0.0,0.0,,archived frozen DLL final-cells
+100pct,all-10,FVC2000_DB3_B,g40,10559,833,0.8779761904761905,0.841,280.0,2880.0,38.0,1.0,1.3194444444444444,0.35714285714285715,0.0,0.0,,archived frozen DLL final-cells
+100pct,held-5,FVC2000_DB3_B,impulse,10559,833,1.4174107142857142,0.818,140.0,640.0,0.0,3.0,0.0,2.142857142857143,0.0,0.0,,archived frozen DLL final-cells
+100pct,all-10,FVC2000_DB3_B,impulse,10559,833,1.2648809523809523,0.827,280.0,2880.0,35.0,5.0,1.2152777777777777,1.7857142857142858,0.0,0.0,,archived frozen DLL final-cells
+100pct,held-5,FVC2000_DB3_B,speckle,10559,833,1.4174107142857142,0.812,140.0,640.0,2.0,4.0,0.3125,2.857142857142857,0.0,0.0,,archived frozen DLL final-cells
+100pct,all-10,FVC2000_DB3_B,speckle,10559,833,1.1086309523809523,0.832,280.0,2880.0,33.0,4.0,1.1458333333333333,1.4285714285714286,0.0,0.0,,archived frozen DLL final-cells
+100pct,held-5,FVC2000_DB3_B,mixed,10559,833,2.0870535714285716,0.804,140.0,640.0,1.0,6.0,0.15625,4.285714285714286,0.0,0.0,,archived frozen DLL final-cells
+100pct,all-10,FVC2000_DB3_B,mixed,10559,833,2.095734126984127,0.813,280.0,2880.0,33.0,9.0,1.1458333333333333,3.2142857142857144,0.0,0.0,,archived frozen DLL final-cells
+100pct,held-5,FVC2002_DB2_B,clean,0,743,0.15625,0.771,140.0,640.0,8.0,0.0,1.25,0.0,0.0,0.0,,archived frozen DLL final-cells
+100pct,all-10,FVC2002_DB2_B,clean,0,743,0.6870039682539683,0.767,280.0,2880.0,61.0,0.0,2.1180555555555554,0.0,0.0,0.0,,archived frozen DLL final-cells
+100pct,held-5,FVC2002_DB2_B,g5,10501,743,0.15625,0.77,140.0,640.0,9.0,0.0,1.40625,0.0,0.0,0.0,,archived frozen DLL final-cells
+100pct,all-10,FVC2002_DB2_B,g5,10501,743,1.195436507936508,0.758,280.0,2880.0,60.0,1.0,2.0833333333333335,0.35714285714285715,0.0,0.0,,archived frozen DLL final-cells
+100pct,held-5,FVC2002_DB2_B,g20,10501,743,1.0602678571428572,0.771,140.0,640.0,25.0,1.0,3.90625,0.7142857142857143,0.0,0.0,,archived frozen DLL final-cells
+100pct,all-10,FVC2002_DB2_B,g20,10501,743,2.5,0.766,280.0,2880.0,138.0,5.0,4.791666666666667,1.7857142857142858,0.0,0.0,,archived frozen DLL final-cells
+100pct,held-5,FVC2002_DB2_B,g40,10501,743,5.982142857142857,0.762,140.0,640.0,60.0,4.0,9.375,2.857142857142857,0.0,0.0,,archived frozen DLL final-cells
+100pct,all-10,FVC2002_DB2_B,g40,10501,743,6.79563492063492,0.759,280.0,2880.0,292.0,10.0,10.13888888888889,3.5714285714285716,0.0,0.0,,archived frozen DLL final-cells
+100pct,held-5,FVC2002_DB2_B,impulse,10501,743,0.234375,0.764,140.0,640.0,6.0,0.0,0.9375,0.0,0.0,0.0,,archived frozen DLL final-cells
+100pct,all-10,FVC2002_DB2_B,impulse,10501,743,1.0391865079365081,0.761,280.0,2880.0,62.0,0.0,2.1527777777777777,0.0,0.0,0.0,,archived frozen DLL final-cells
+100pct,held-5,FVC2002_DB2_B,speckle,10501,743,0.390625,0.783,140.0,640.0,25.0,0.0,3.90625,0.0,0.0,0.0,,archived frozen DLL final-cells
+100pct,all-10,FVC2002_DB2_B,speckle,10501,743,1.7782738095238095,0.774,280.0,2880.0,133.0,2.0,4.618055555555555,0.7142857142857143,0.0,0.0,,archived frozen DLL final-cells
+100pct,held-5,FVC2002_DB2_B,mixed,10501,743,5.0,0.717,140.0,640.0,16.0,11.0,2.5,7.857142857142857,0.0,0.0,,archived frozen DLL final-cells
+100pct,all-10,FVC2002_DB2_B,mixed,10501,743,6.03422619047619,0.726,280.0,2880.0,129.0,23.0,4.479166666666667,8.214285714285714,0.0,0.0,,archived frozen DLL final-cells
+100pct,held-5,FVC2002_DB2_B,g5,10513,743,0.6696428571428572,0.762,140.0,640.0,7.0,0.0,1.09375,0.0,0.0,0.0,,archived frozen DLL final-cells
+100pct,all-10,FVC2002_DB2_B,g5,10513,743,1.0739087301587302,0.762,280.0,2880.0,65.0,0.0,2.2569444444444446,0.0,0.0,0.0,,archived frozen DLL final-cells
+100pct,held-5,FVC2002_DB2_B,g20,10513,743,1.4174107142857142,0.774,140.0,640.0,23.0,0.0,3.59375,0.0,0.0,0.0,,archived frozen DLL final-cells
+100pct,all-10,FVC2002_DB2_B,g20,10513,743,2.4826388888888893,0.761,280.0,2880.0,120.0,4.0,4.166666666666667,1.4285714285714286,0.0,0.0,,archived frozen DLL final-cells
+100pct,held-5,FVC2002_DB2_B,g40,10513,743,8.816964285714285,0.752,140.0,640.0,75.0,9.0,11.71875,6.428571428571429,0.0,0.0,,archived frozen DLL final-cells
+100pct,all-10,FVC2002_DB2_B,g40,10513,743,8.573908730158731,0.76,280.0,2880.0,361.0,15.0,12.534722222222221,5.357142857142857,0.0,0.0,,archived frozen DLL final-cells
+100pct,held-5,FVC2002_DB2_B,impulse,10513,743,0.6696428571428572,0.759,140.0,640.0,7.0,0.0,1.09375,0.0,0.0,0.0,,archived frozen DLL final-cells
+100pct,all-10,FVC2002_DB2_B,impulse,10513,743,1.056547619047619,0.764,280.0,2880.0,70.0,0.0,2.4305555555555554,0.0,0.0,0.0,,archived frozen DLL final-cells
+100pct,held-5,FVC2002_DB2_B,speckle,10513,743,0.9821428571428571,0.776,140.0,640.0,18.0,0.0,2.8125,0.0,0.0,0.0,,archived frozen DLL final-cells
+100pct,all-10,FVC2002_DB2_B,speckle,10513,743,2.095734126984127,0.767,280.0,2880.0,138.0,4.0,4.791666666666667,1.4285714285714286,0.0,0.0,,archived frozen DLL final-cells
+100pct,held-5,FVC2002_DB2_B,mixed,10513,743,2.7566964285714284,0.756,140.0,640.0,23.0,3.0,3.59375,2.142857142857143,0.0,0.0,,archived frozen DLL final-cells
+100pct,all-10,FVC2002_DB2_B,mixed,10513,743,2.8521825396825395,0.751,280.0,2880.0,101.0,7.0,3.5069444444444446,2.5,0.0,0.0,,archived frozen DLL final-cells
+100pct,held-5,FVC2002_DB2_B,g5,10529,743,0.15625,0.765,140.0,640.0,6.0,0.0,0.9375,0.0,0.0,0.0,,archived frozen DLL final-cells
+100pct,all-10,FVC2002_DB2_B,g5,10529,743,1.4260912698412698,0.756,280.0,2880.0,68.0,2.0,2.361111111111111,0.7142857142857143,0.0,0.0,,archived frozen DLL final-cells
+100pct,held-5,FVC2002_DB2_B,g20,10529,743,0.078125,0.794,140.0,640.0,19.0,0.0,2.96875,0.0,0.0,0.0,,archived frozen DLL final-cells
+100pct,all-10,FVC2002_DB2_B,g20,10529,743,1.7782738095238095,0.765,280.0,2880.0,116.0,2.0,4.027777777777778,0.7142857142857143,0.0,0.0,,archived frozen DLL final-cells
+100pct,held-5,FVC2002_DB2_B,g40,10529,743,5.904017857142857,0.763,140.0,640.0,64.0,3.0,10.0,2.142857142857143,0.0,0.0,,archived frozen DLL final-cells
+100pct,all-10,FVC2002_DB2_B,g40,10529,743,8.92609126984127,0.761,280.0,2880.0,357.0,17.0,12.395833333333334,6.071428571428571,0.0,0.0,,archived frozen DLL final-cells
+100pct,held-5,FVC2002_DB2_B,impulse,10529,743,0.8258928571428572,0.751,140.0,640.0,8.0,0.0,1.25,0.0,0.0,0.0,,archived frozen DLL final-cells
+100pct,all-10,FVC2002_DB2_B,impulse,10529,743,1.4260912698412698,0.753,280.0,2880.0,61.0,0.0,2.1180555555555554,0.0,0.0,0.0,,archived frozen DLL final-cells
+100pct,held-5,FVC2002_DB2_B,speckle,10529,743,0.9040178571428571,0.778,140.0,640.0,24.0,0.0,3.75,0.0,0.0,0.0,,archived frozen DLL final-cells
+100pct,all-10,FVC2002_DB2_B,speckle,10529,743,2.113095238095238,0.766,280.0,2880.0,128.0,4.0,4.444444444444445,1.4285714285714286,0.0,0.0,,archived frozen DLL final-cells
+100pct,held-5,FVC2002_DB2_B,mixed,10529,743,1.5736607142857142,0.743,140.0,640.0,11.0,2.0,1.71875,1.4285714285714286,0.0,0.0,,archived frozen DLL final-cells
+100pct,all-10,FVC2002_DB2_B,mixed,10529,743,3.0952380952380953,0.743,280.0,2880.0,96.0,8.0,3.3333333333333335,2.857142857142857,0.0,0.0,,archived frozen DLL final-cells
+100pct,held-5,FVC2002_DB2_B,g5,10531,743,0.7477678571428571,0.76,140.0,640.0,8.0,0.0,1.25,0.0,0.0,0.0,,archived frozen DLL final-cells
+100pct,all-10,FVC2002_DB2_B,g5,10531,743,1.7782738095238095,0.75,280.0,2880.0,61.0,2.0,2.1180555555555554,0.7142857142857143,0.0,0.0,,archived frozen DLL final-cells
+100pct,held-5,FVC2002_DB2_B,g20,10531,743,2.0870535714285716,0.762,140.0,640.0,25.0,2.0,3.90625,1.4285714285714286,0.0,0.0,,archived frozen DLL final-cells
+100pct,all-10,FVC2002_DB2_B,g20,10531,743,3.325892857142857,0.757,280.0,2880.0,137.0,6.0,4.756944444444445,2.142857142857143,0.0,0.0,,archived frozen DLL final-cells
+100pct,held-5,FVC2002_DB2_B,g40,10531,743,3.5044642857142856,0.782,140.0,640.0,58.0,0.0,9.0625,0.0,0.0,0.0,,archived frozen DLL final-cells
+100pct,all-10,FVC2002_DB2_B,g40,10531,743,5.4042658730158735,0.776,280.0,2880.0,320.0,5.0,11.11111111111111,1.7857142857142858,0.0,0.0,,archived frozen DLL final-cells
+100pct,held-5,FVC2002_DB2_B,impulse,10531,743,0.15625,0.772,140.0,640.0,6.0,0.0,0.9375,0.0,0.0,0.0,,archived frozen DLL final-cells
+100pct,all-10,FVC2002_DB2_B,impulse,10531,743,0.7043650793650793,0.768,280.0,2880.0,65.0,2.0,2.2569444444444446,0.7142857142857143,0.0,0.0,,archived frozen DLL final-cells
+100pct,held-5,FVC2002_DB2_B,speckle,10531,743,1.0602678571428572,0.788,140.0,640.0,27.0,0.0,4.21875,0.0,0.0,0.0,,archived frozen DLL final-cells
+100pct,all-10,FVC2002_DB2_B,speckle,10531,743,1.8129960317460316,0.771,280.0,2880.0,115.0,2.0,3.9930555555555554,0.7142857142857143,0.0,0.0,,archived frozen DLL final-cells
+100pct,held-5,FVC2002_DB2_B,mixed,10531,743,4.408482142857142,0.723,140.0,640.0,14.0,9.0,2.1875,6.428571428571429,0.0,0.0,,archived frozen DLL final-cells
+100pct,all-10,FVC2002_DB2_B,mixed,10531,743,5.052083333333333,0.731,280.0,2880.0,107.0,17.0,3.7152777777777777,6.071428571428571,0.0,0.0,,archived frozen DLL final-cells
+100pct,held-5,FVC2002_DB2_B,g5,10559,743,0.15625,0.769,140.0,640.0,7.0,0.0,1.09375,0.0,0.0,0.0,,archived frozen DLL final-cells
+100pct,all-10,FVC2002_DB2_B,g5,10559,743,1.056547619047619,0.765,280.0,2880.0,59.0,2.0,2.048611111111111,0.7142857142857143,0.0,0.0,,archived frozen DLL final-cells
+100pct,held-5,FVC2002_DB2_B,g20,10559,743,0.6696428571428572,0.779,140.0,640.0,22.0,1.0,3.4375,0.7142857142857143,0.0,0.0,,archived frozen DLL final-cells
+100pct,all-10,FVC2002_DB2_B,g20,10559,743,2.234623015873016,0.765,280.0,2880.0,137.0,4.0,4.756944444444445,1.4285714285714286,0.0,0.0,,archived frozen DLL final-cells
+100pct,held-5,FVC2002_DB2_B,g40,10559,743,6.138392857142858,0.764,140.0,640.0,66.0,7.0,10.3125,5.0,0.0,0.0,,archived frozen DLL final-cells
+100pct,all-10,FVC2002_DB2_B,g40,10559,743,7.008928571428571,0.767,280.0,2880.0,336.0,12.0,11.666666666666666,4.285714285714286,0.0,0.0,,archived frozen DLL final-cells
+100pct,held-5,FVC2002_DB2_B,impulse,10559,743,0.3125,0.759,140.0,640.0,7.0,0.0,1.09375,0.0,0.0,0.0,,archived frozen DLL final-cells
+100pct,all-10,FVC2002_DB2_B,impulse,10559,743,1.1780753968253967,0.759,280.0,2880.0,75.0,2.0,2.6041666666666665,0.7142857142857143,0.0,0.0,,archived frozen DLL final-cells
+100pct,held-5,FVC2002_DB2_B,speckle,10559,743,1.4174107142857142,0.782,140.0,640.0,23.0,0.0,3.59375,0.0,0.0,0.0,,archived frozen DLL final-cells
+100pct,all-10,FVC2002_DB2_B,speckle,10559,743,1.8998015873015874,0.77,280.0,2880.0,140.0,1.0,4.861111111111111,0.35714285714285715,0.0,0.0,,archived frozen DLL final-cells
+100pct,held-5,FVC2002_DB2_B,mixed,10559,743,2.8348214285714284,0.738,140.0,640.0,16.0,4.0,2.5,2.857142857142857,0.0,0.0,,archived frozen DLL final-cells
+100pct,all-10,FVC2002_DB2_B,mixed,10559,743,4.417162698412698,0.732,280.0,2880.0,99.0,16.0,3.4375,5.714285714285714,0.0,0.0,,archived frozen DLL final-cells
+100pct,held-5,FVC2004_DB1_B,clean,0,855,2.0870535714285716,0.826,140.0,640.0,5.0,12.0,0.78125,8.571428571428571,0.0,0.0,,archived frozen DLL final-cells
+100pct,all-10,FVC2004_DB1_B,clean,0,855,1.5823412698412698,0.827,280.0,2880.0,26.0,16.0,0.9027777777777778,5.714285714285714,0.0,0.0,,archived frozen DLL final-cells
+100pct,held-5,FVC2004_DB1_B,g5,10501,855,2.912946428571429,0.811,140.0,640.0,5.0,13.0,0.78125,9.285714285714286,0.0,0.0,,archived frozen DLL final-cells
+100pct,all-10,FVC2004_DB1_B,g5,10501,855,2.1304563492063493,0.817,280.0,2880.0,26.0,18.0,0.9027777777777778,6.428571428571429,0.0,0.0,,archived frozen DLL final-cells
+100pct,held-5,FVC2004_DB1_B,g20,10501,855,2.912946428571429,0.809,140.0,640.0,5.0,13.0,0.78125,9.285714285714286,0.0,0.0,,archived frozen DLL final-cells
+100pct,all-10,FVC2004_DB1_B,g20,10501,855,1.882440476190476,0.818,280.0,2880.0,29.0,17.0,1.0069444444444444,6.071428571428571,0.0,0.0,,archived frozen DLL final-cells
+100pct,held-5,FVC2004_DB1_B,g40,10501,855,4.330357142857142,0.792,140.0,640.0,5.0,23.0,0.78125,16.428571428571427,0.0,0.0,,archived frozen DLL final-cells
+100pct,all-10,FVC2004_DB1_B,g40,10501,855,3.4126984126984126,0.798,280.0,2880.0,20.0,40.0,0.6944444444444444,14.285714285714286,0.0,0.0,,archived frozen DLL final-cells
+100pct,held-5,FVC2004_DB1_B,impulse,10501,855,4.252232142857143,0.79,140.0,640.0,5.0,20.0,0.78125,14.285714285714286,0.0,0.0,,archived frozen DLL final-cells
+100pct,all-10,FVC2004_DB1_B,impulse,10501,855,3.3779761904761902,0.796,280.0,2880.0,22.0,33.0,0.7638888888888888,11.785714285714286,0.0,0.0,,archived frozen DLL final-cells
+100pct,held-5,FVC2004_DB1_B,speckle,10501,855,5.0,0.795,140.0,640.0,5.0,20.0,0.78125,14.285714285714286,0.0,0.0,,archived frozen DLL final-cells
+100pct,all-10,FVC2004_DB1_B,speckle,10501,855,3.5044642857142856,0.801,280.0,2880.0,21.0,36.0,0.7291666666666666,12.857142857142858,0.0,0.0,,archived frozen DLL final-cells
+100pct,held-5,FVC2004_DB1_B,mixed,10501,855,4.252232142857143,0.789,140.0,640.0,5.0,23.0,0.78125,16.428571428571427,0.0,0.0,,archived frozen DLL final-cells
+100pct,all-10,FVC2004_DB1_B,mixed,10501,855,2.956349206349206,0.796,280.0,2880.0,14.0,38.0,0.4861111111111111,13.571428571428571,0.0,0.0,,archived frozen DLL final-cells
+100pct,held-5,FVC2004_DB1_B,g5,10513,855,2.0870535714285716,0.824,140.0,640.0,5.0,10.0,0.78125,7.142857142857143,0.0,0.0,,archived frozen DLL final-cells
+100pct,all-10,FVC2004_DB1_B,g5,10513,855,1.599702380952381,0.827,280.0,2880.0,27.0,14.0,0.9375,5.0,0.0,0.0,,archived frozen DLL final-cells
+100pct,held-5,FVC2004_DB1_B,g20,10513,855,3.426339285714286,0.804,140.0,640.0,5.0,17.0,0.78125,12.142857142857142,0.0,0.0,,archived frozen DLL final-cells
+100pct,all-10,FVC2004_DB1_B,g20,10513,855,2.1999007936507935,0.814,280.0,2880.0,29.0,23.0,1.0069444444444444,8.214285714285714,0.0,0.0,,archived frozen DLL final-cells
+100pct,held-5,FVC2004_DB1_B,g40,10513,855,3.9732142857142856,0.784,140.0,640.0,5.0,25.0,0.78125,17.857142857142858,0.0,0.0,,archived frozen DLL final-cells
+100pct,all-10,FVC2004_DB1_B,g40,10513,855,3.2911706349206344,0.803,280.0,2880.0,28.0,38.0,0.9722222222222222,13.571428571428571,0.0,0.0,,archived frozen DLL final-cells
+100pct,held-5,FVC2004_DB1_B,impulse,10513,855,4.174107142857143,0.793,140.0,640.0,5.0,19.0,0.78125,13.571428571428571,0.0,0.0,,archived frozen DLL final-cells
+100pct,all-10,FVC2004_DB1_B,impulse,10513,855,3.152281746031746,0.804,280.0,2880.0,22.0,36.0,0.7638888888888888,12.857142857142858,0.0,0.0,,archived frozen DLL final-cells
+100pct,held-5,FVC2004_DB1_B,speckle,10513,855,5.0,0.795,140.0,640.0,5.0,21.0,0.78125,15.0,0.0,0.0,,archived frozen DLL final-cells
+100pct,all-10,FVC2004_DB1_B,speckle,10513,855,3.4126984126984126,0.798,280.0,2880.0,19.0,35.0,0.6597222222222222,12.5,0.0,0.0,,archived frozen DLL final-cells
+100pct,held-5,FVC2004_DB1_B,mixed,10513,855,2.3214285714285716,0.806,140.0,640.0,4.0,22.0,0.625,15.714285714285714,0.0,0.0,,archived frozen DLL final-cells
+100pct,all-10,FVC2004_DB1_B,mixed,10513,855,2.338789682539683,0.806,280.0,2880.0,17.0,43.0,0.5902777777777778,15.357142857142858,0.0,0.0,,archived frozen DLL final-cells
+100pct,held-5,FVC2004_DB1_B,g5,10529,855,2.2433035714285716,0.817,140.0,640.0,5.0,13.0,0.78125,9.285714285714286,0.0,0.0,,archived frozen DLL final-cells
+100pct,all-10,FVC2004_DB1_B,g5,10529,855,1.8998015873015874,0.821,280.0,2880.0,26.0,17.0,0.9027777777777778,6.071428571428571,0.0,0.0,,archived frozen DLL final-cells
+100pct,held-5,FVC2004_DB1_B,g20,10529,855,3.5044642857142856,0.806,140.0,640.0,5.0,13.0,0.78125,9.285714285714286,0.0,0.0,,archived frozen DLL final-cells
+100pct,all-10,FVC2004_DB1_B,g20,10529,855,2.517361111111111,0.812,280.0,2880.0,30.0,20.0,1.0416666666666667,7.142857142857143,0.0,0.0,,archived frozen DLL final-cells
+100pct,held-5,FVC2004_DB1_B,g40,10529,855,4.330357142857142,0.789,140.0,640.0,5.0,27.0,0.78125,19.285714285714285,0.0,0.0,,archived frozen DLL final-cells
+100pct,all-10,FVC2004_DB1_B,g40,10529,855,3.325892857142857,0.798,280.0,2880.0,19.0,40.0,0.6597222222222222,14.285714285714286,0.0,0.0,,archived frozen DLL final-cells
+100pct,held-5,FVC2004_DB1_B,impulse,10529,855,5.078125,0.787,140.0,640.0,5.0,21.0,0.78125,15.0,0.0,0.0,,archived frozen DLL final-cells
+100pct,all-10,FVC2004_DB1_B,impulse,10529,855,3.6259920634920633,0.794,280.0,2880.0,22.0,34.0,0.7638888888888888,12.142857142857142,0.0,0.0,,archived frozen DLL final-cells
+100pct,held-5,FVC2004_DB1_B,speckle,10529,855,3.8950892857142856,0.793,140.0,640.0,5.0,18.0,0.78125,12.857142857142858,0.0,0.0,,archived frozen DLL final-cells
+100pct,all-10,FVC2004_DB1_B,speckle,10529,855,3.5218253968253967,0.797,280.0,2880.0,24.0,36.0,0.8333333333333334,12.857142857142858,0.0,0.0,,archived frozen DLL final-cells
+100pct,held-5,FVC2004_DB1_B,mixed,10529,855,4.330357142857142,0.792,140.0,640.0,5.0,21.0,0.78125,15.0,0.0,0.0,,archived frozen DLL final-cells
+100pct,all-10,FVC2004_DB1_B,mixed,10529,855,2.973710317460317,0.797,280.0,2880.0,24.0,35.0,0.8333333333333334,12.5,0.0,0.0,,archived frozen DLL final-cells
+100pct,held-5,FVC2004_DB1_B,g5,10531,855,2.912946428571429,0.816,140.0,640.0,5.0,12.0,0.78125,8.571428571428571,0.0,0.0,,archived frozen DLL final-cells
+100pct,all-10,FVC2004_DB1_B,g5,10531,855,2.1304563492063493,0.821,280.0,2880.0,23.0,15.0,0.7986111111111112,5.357142857142857,0.0,0.0,,archived frozen DLL final-cells
+100pct,held-5,FVC2004_DB1_B,g20,10531,855,3.5044642857142856,0.806,140.0,640.0,5.0,15.0,0.78125,10.714285714285714,0.0,0.0,,archived frozen DLL final-cells
+100pct,all-10,FVC2004_DB1_B,g20,10531,855,2.165178571428571,0.813,280.0,2880.0,28.0,21.0,0.9722222222222222,7.5,0.0,0.0,,archived frozen DLL final-cells
+100pct,held-5,FVC2004_DB1_B,g40,10531,855,3.816964285714286,0.79,140.0,640.0,5.0,27.0,0.78125,19.285714285714285,0.0,0.0,,archived frozen DLL final-cells
+100pct,all-10,FVC2004_DB1_B,g40,10531,855,2.7083333333333335,0.802,280.0,2880.0,21.0,35.0,0.7291666666666666,12.5,0.0,0.0,,archived frozen DLL final-cells
+100pct,held-5,FVC2004_DB1_B,impulse,10531,855,3.069196428571429,0.797,140.0,640.0,5.0,21.0,0.78125,15.0,0.0,0.0,,archived frozen DLL final-cells
+100pct,all-10,FVC2004_DB1_B,impulse,10531,855,2.817460317460317,0.803,280.0,2880.0,18.0,35.0,0.625,12.5,0.0,0.0,,archived frozen DLL final-cells
+100pct,held-5,FVC2004_DB1_B,speckle,10531,855,3.5044642857142856,0.805,140.0,640.0,5.0,19.0,0.78125,13.571428571428571,0.0,0.0,,archived frozen DLL final-cells
+100pct,all-10,FVC2004_DB1_B,speckle,10531,855,2.7256944444444446,0.804,280.0,2880.0,19.0,41.0,0.6597222222222222,14.642857142857142,0.0,0.0,,archived frozen DLL final-cells
+100pct,held-5,FVC2004_DB1_B,mixed,10531,855,3.660714285714285,0.795,140.0,640.0,5.0,27.0,0.78125,19.285714285714285,0.0,0.0,,archived frozen DLL final-cells
+100pct,all-10,FVC2004_DB1_B,mixed,10531,855,2.6215277777777777,0.796,280.0,2880.0,12.0,37.0,0.4166666666666667,13.214285714285714,0.0,0.0,,archived frozen DLL final-cells
+100pct,held-5,FVC2004_DB1_B,g5,10559,855,2.912946428571429,0.811,140.0,640.0,5.0,13.0,0.78125,9.285714285714286,0.0,0.0,,archived frozen DLL final-cells
+100pct,all-10,FVC2004_DB1_B,g5,10559,855,2.1825396825396823,0.817,280.0,2880.0,26.0,17.0,0.9027777777777778,6.071428571428571,0.0,0.0,,archived frozen DLL final-cells
+100pct,held-5,FVC2004_DB1_B,g20,10559,855,3.5044642857142856,0.806,140.0,640.0,5.0,11.0,0.78125,7.857142857142857,0.0,0.0,,archived frozen DLL final-cells
+100pct,all-10,FVC2004_DB1_B,g20,10559,855,2.165178571428571,0.815,280.0,2880.0,31.0,14.0,1.0763888888888888,5.0,0.0,0.0,,archived frozen DLL final-cells
+100pct,held-5,FVC2004_DB1_B,g40,10559,855,2.8348214285714284,0.799,140.0,640.0,6.0,26.0,0.9375,18.571428571428573,0.0,0.0,,archived frozen DLL final-cells
+100pct,all-10,FVC2004_DB1_B,g40,10559,855,2.9910714285714284,0.805,280.0,2880.0,27.0,41.0,0.9375,14.642857142857142,0.0,0.0,,archived frozen DLL final-cells
+100pct,held-5,FVC2004_DB1_B,impulse,10559,855,4.252232142857143,0.787,140.0,640.0,5.0,21.0,0.78125,15.0,0.0,0.0,,archived frozen DLL final-cells
+100pct,all-10,FVC2004_DB1_B,impulse,10559,855,3.1696428571428568,0.8,280.0,2880.0,18.0,33.0,0.625,11.785714285714286,0.0,0.0,,archived frozen DLL final-cells
+100pct,held-5,FVC2004_DB1_B,speckle,10559,855,3.5044642857142856,0.803,140.0,640.0,5.0,21.0,0.78125,15.0,0.0,0.0,,archived frozen DLL final-cells
+100pct,all-10,FVC2004_DB1_B,speckle,10559,855,3.2911706349206344,0.804,280.0,2880.0,24.0,37.0,0.8333333333333334,13.214285714285714,0.0,0.0,,archived frozen DLL final-cells
+100pct,held-5,FVC2004_DB1_B,mixed,10559,855,3.660714285714285,0.791,140.0,640.0,5.0,22.0,0.78125,15.714285714285714,0.0,0.0,,archived frozen DLL final-cells
+100pct,all-10,FVC2004_DB1_B,mixed,10559,855,2.8521825396825395,0.802,280.0,2880.0,26.0,34.0,0.9027777777777778,12.142857142857142,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,held-5,FVC2000_DB3_B,clean,0,833,0.078125,0.829,140.0,640.0,0.0,2.0,0.0,1.4285714285714286,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,all-10,FVC2000_DB3_B,clean,0,833,0.8258928571428572,0.832,280.0,2880.0,26.0,3.0,0.9027777777777778,1.0714285714285714,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,held-5,FVC2000_DB3_B,g5,10501,833,0.15625,0.821,140.0,640.0,0.0,4.0,0.0,2.857142857142857,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,all-10,FVC2000_DB3_B,g5,10501,833,0.8779761904761905,0.828,280.0,2880.0,26.0,7.0,0.9027777777777778,2.5,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,held-5,FVC2000_DB3_B,g20,10501,833,0.6696428571428572,0.823,140.0,640.0,1.0,2.0,0.15625,1.4285714285714286,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,all-10,FVC2000_DB3_B,g20,10501,833,1.5649801587301586,0.823,280.0,2880.0,35.0,6.0,1.2152777777777777,2.142857142857143,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,held-5,FVC2000_DB3_B,g40,10501,833,0.078125,0.83,140.0,640.0,1.0,1.0,0.15625,0.7142857142857143,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,all-10,FVC2000_DB3_B,g40,10501,833,0.8432539682539683,0.841,280.0,2880.0,33.0,2.0,1.1458333333333333,0.7142857142857143,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,held-5,FVC2000_DB3_B,impulse,10501,833,0.9040178571428571,0.827,140.0,640.0,4.0,3.0,0.625,2.142857142857143,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,all-10,FVC2000_DB3_B,impulse,10501,833,1.195436507936508,0.83,280.0,2880.0,34.0,4.0,1.1805555555555556,1.4285714285714286,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,held-5,FVC2000_DB3_B,speckle,10501,833,1.9308035714285716,0.812,140.0,640.0,1.0,3.0,0.15625,2.142857142857143,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,all-10,FVC2000_DB3_B,speckle,10501,833,1.056547619047619,0.835,280.0,2880.0,32.0,3.0,1.1111111111111112,1.0714285714285714,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,held-5,FVC2000_DB3_B,mixed,10501,833,2.008928571428571,0.814,140.0,640.0,1.0,5.0,0.15625,3.5714285714285716,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,all-10,FVC2000_DB3_B,mixed,10501,833,2.095734126984127,0.815,280.0,2880.0,31.0,10.0,1.0763888888888888,3.5714285714285716,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,held-5,FVC2000_DB3_B,g5,10513,833,0.15625,0.824,140.0,640.0,1.0,2.0,0.15625,1.4285714285714286,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,all-10,FVC2000_DB3_B,g5,10513,833,0.8779761904761905,0.83,280.0,2880.0,29.0,3.0,1.0069444444444444,1.0714285714285714,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,held-5,FVC2000_DB3_B,g20,10513,833,1.4174107142857142,0.815,140.0,640.0,1.0,2.0,0.15625,1.4285714285714286,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,all-10,FVC2000_DB3_B,g20,10513,833,1.8129960317460316,0.819,280.0,2880.0,28.0,6.0,0.9722222222222222,2.142857142857143,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,held-5,FVC2000_DB3_B,g40,10513,833,0.0,0.855,140.0,640.0,1.0,0.0,0.15625,0.0,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,all-10,FVC2000_DB3_B,g40,10513,833,0.7911706349206349,0.853,280.0,2880.0,37.0,0.0,1.2847222222222223,0.0,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,held-5,FVC2000_DB3_B,impulse,10513,833,2.0870535714285716,0.816,140.0,640.0,3.0,4.0,0.46875,2.857142857142857,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,all-10,FVC2000_DB3_B,impulse,10513,833,1.1433531746031746,0.832,280.0,2880.0,35.0,4.0,1.2152777777777777,1.4285714285714286,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,held-5,FVC2000_DB3_B,speckle,10513,833,2.0870535714285716,0.814,140.0,640.0,3.0,4.0,0.46875,2.857142857142857,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,all-10,FVC2000_DB3_B,speckle,10513,833,1.2475198412698414,0.826,280.0,2880.0,34.0,4.0,1.1805555555555556,1.4285714285714286,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,held-5,FVC2000_DB3_B,mixed,10513,833,2.8348214285714284,0.796,140.0,640.0,1.0,7.0,0.15625,5.0,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,all-10,FVC2000_DB3_B,mixed,10513,833,2.5,0.808,280.0,2880.0,40.0,11.0,1.3888888888888888,3.9285714285714284,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,held-5,FVC2000_DB3_B,g5,10529,833,0.0,0.832,140.0,640.0,0.0,1.0,0.0,0.7142857142857143,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,all-10,FVC2000_DB3_B,g5,10529,833,0.8606150793650794,0.832,280.0,2880.0,27.0,3.0,0.9375,1.0714285714285714,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,held-5,FVC2000_DB3_B,g20,10529,833,1.4174107142857142,0.811,140.0,640.0,0.0,2.0,0.0,1.4285714285714286,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,all-10,FVC2000_DB3_B,g20,10529,833,1.7609126984126984,0.817,280.0,2880.0,27.0,7.0,0.9375,2.5,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,held-5,FVC2000_DB3_B,g40,10529,833,0.0,0.842,140.0,640.0,1.0,0.0,0.15625,0.0,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,all-10,FVC2000_DB3_B,g40,10529,833,0.8258928571428572,0.849,280.0,2880.0,33.0,0.0,1.1458333333333333,0.0,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,held-5,FVC2000_DB3_B,impulse,10529,833,0.6696428571428572,0.833,140.0,640.0,4.0,1.0,0.625,0.7142857142857143,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,all-10,FVC2000_DB3_B,impulse,10529,833,1.1259920634920635,0.831,280.0,2880.0,34.0,4.0,1.1805555555555556,1.4285714285714286,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,held-5,FVC2000_DB3_B,speckle,10529,833,1.4174107142857142,0.815,140.0,640.0,0.0,4.0,0.0,2.857142857142857,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,all-10,FVC2000_DB3_B,speckle,10529,833,1.1780753968253967,0.826,280.0,2880.0,32.0,5.0,1.1111111111111112,1.7857142857142858,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,held-5,FVC2000_DB3_B,mixed,10529,833,2.8348214285714284,0.801,140.0,640.0,1.0,5.0,0.15625,3.5714285714285716,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,all-10,FVC2000_DB3_B,mixed,10529,833,2.0783730158730163,0.811,280.0,2880.0,31.0,7.0,1.0763888888888888,2.5,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,held-5,FVC2000_DB3_B,g5,10531,833,0.6696428571428572,0.821,140.0,640.0,0.0,4.0,0.0,2.857142857142857,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,all-10,FVC2000_DB3_B,g5,10531,833,1.0739087301587302,0.829,280.0,2880.0,27.0,5.0,0.9375,1.7857142857142858,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,held-5,FVC2000_DB3_B,g20,10531,833,1.0602678571428572,0.811,140.0,640.0,0.0,2.0,0.0,1.4285714285714286,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,all-10,FVC2000_DB3_B,g20,10531,833,1.7609126984126984,0.818,280.0,2880.0,30.0,7.0,1.0416666666666667,2.5,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,held-5,FVC2000_DB3_B,g40,10531,833,0.0,0.873,140.0,640.0,3.0,0.0,0.46875,0.0,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,all-10,FVC2000_DB3_B,g40,10531,833,0.8779761904761905,0.847,280.0,2880.0,38.0,0.0,1.3194444444444444,0.0,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,held-5,FVC2000_DB3_B,impulse,10531,833,0.3125,0.831,140.0,640.0,3.0,1.0,0.46875,0.7142857142857143,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,all-10,FVC2000_DB3_B,impulse,10531,833,1.1433531746031746,0.833,280.0,2880.0,35.0,3.0,1.2152777777777777,1.0714285714285714,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,held-5,FVC2000_DB3_B,speckle,10531,833,0.5915178571428571,0.821,140.0,640.0,0.0,1.0,0.0,0.7142857142857143,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,all-10,FVC2000_DB3_B,speckle,10531,833,0.8606150793650794,0.838,280.0,2880.0,31.0,1.0,1.0763888888888888,0.35714285714285715,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,held-5,FVC2000_DB3_B,mixed,10531,833,1.4174107142857142,0.812,140.0,640.0,0.0,5.0,0.0,3.5714285714285716,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,all-10,FVC2000_DB3_B,mixed,10531,833,1.8129960317460316,0.813,280.0,2880.0,27.0,11.0,0.9375,3.9285714285714284,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,held-5,FVC2000_DB3_B,g5,10559,833,0.0,0.826,140.0,640.0,0.0,4.0,0.0,2.857142857142857,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,all-10,FVC2000_DB3_B,g5,10559,833,0.8779761904761905,0.828,280.0,2880.0,26.0,5.0,0.9027777777777778,1.7857142857142858,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,held-5,FVC2000_DB3_B,g20,10559,833,1.3392857142857144,0.813,140.0,640.0,0.0,3.0,0.0,2.142857142857143,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,all-10,FVC2000_DB3_B,g20,10559,833,1.7782738095238095,0.816,280.0,2880.0,25.0,8.0,0.8680555555555556,2.857142857142857,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,held-5,FVC2000_DB3_B,g40,10559,833,0.0,0.873,140.0,640.0,3.0,0.0,0.46875,0.0,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,all-10,FVC2000_DB3_B,g40,10559,833,0.8779761904761905,0.841,280.0,2880.0,38.0,1.0,1.3194444444444444,0.35714285714285715,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,held-5,FVC2000_DB3_B,impulse,10559,833,1.4174107142857142,0.818,140.0,640.0,0.0,3.0,0.0,2.142857142857143,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,all-10,FVC2000_DB3_B,impulse,10559,833,1.2648809523809523,0.827,280.0,2880.0,35.0,5.0,1.2152777777777777,1.7857142857142858,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,held-5,FVC2000_DB3_B,speckle,10559,833,1.4174107142857142,0.812,140.0,640.0,2.0,4.0,0.3125,2.857142857142857,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,all-10,FVC2000_DB3_B,speckle,10559,833,1.1086309523809523,0.832,280.0,2880.0,33.0,4.0,1.1458333333333333,1.4285714285714286,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,held-5,FVC2000_DB3_B,mixed,10559,833,2.0870535714285716,0.804,140.0,640.0,1.0,6.0,0.15625,4.285714285714286,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,all-10,FVC2000_DB3_B,mixed,10559,833,2.095734126984127,0.813,280.0,2880.0,33.0,9.0,1.1458333333333333,3.2142857142857144,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,held-5,FVC2002_DB2_B,clean,0,743,0.15625,0.771,140.0,640.0,8.0,0.0,1.25,0.0,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,all-10,FVC2002_DB2_B,clean,0,743,0.6870039682539683,0.767,280.0,2880.0,61.0,0.0,2.1180555555555554,0.0,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,held-5,FVC2002_DB2_B,g5,10501,743,0.15625,0.77,140.0,640.0,9.0,0.0,1.40625,0.0,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,all-10,FVC2002_DB2_B,g5,10501,743,1.195436507936508,0.758,280.0,2880.0,60.0,1.0,2.0833333333333335,0.35714285714285715,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,held-5,FVC2002_DB2_B,g20,10501,743,1.0602678571428572,0.771,140.0,640.0,25.0,1.0,3.90625,0.7142857142857143,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,all-10,FVC2002_DB2_B,g20,10501,743,2.5,0.766,280.0,2880.0,138.0,5.0,4.791666666666667,1.7857142857142858,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,held-5,FVC2002_DB2_B,g40,10501,743,5.982142857142857,0.762,140.0,640.0,60.0,4.0,9.375,2.857142857142857,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,all-10,FVC2002_DB2_B,g40,10501,743,6.79563492063492,0.759,280.0,2880.0,292.0,10.0,10.13888888888889,3.5714285714285716,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,held-5,FVC2002_DB2_B,impulse,10501,743,0.234375,0.764,140.0,640.0,6.0,0.0,0.9375,0.0,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,all-10,FVC2002_DB2_B,impulse,10501,743,1.0391865079365081,0.761,280.0,2880.0,62.0,0.0,2.1527777777777777,0.0,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,held-5,FVC2002_DB2_B,speckle,10501,743,0.390625,0.783,140.0,640.0,25.0,0.0,3.90625,0.0,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,all-10,FVC2002_DB2_B,speckle,10501,743,1.7782738095238095,0.774,280.0,2880.0,133.0,2.0,4.618055555555555,0.7142857142857143,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,held-5,FVC2002_DB2_B,mixed,10501,743,5.0,0.717,140.0,640.0,16.0,11.0,2.5,7.857142857142857,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,all-10,FVC2002_DB2_B,mixed,10501,743,6.03422619047619,0.726,280.0,2880.0,129.0,23.0,4.479166666666667,8.214285714285714,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,held-5,FVC2002_DB2_B,g5,10513,743,0.6696428571428572,0.762,140.0,640.0,7.0,0.0,1.09375,0.0,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,all-10,FVC2002_DB2_B,g5,10513,743,1.0739087301587302,0.762,280.0,2880.0,65.0,0.0,2.2569444444444446,0.0,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,held-5,FVC2002_DB2_B,g20,10513,743,1.4174107142857142,0.774,140.0,640.0,23.0,0.0,3.59375,0.0,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,all-10,FVC2002_DB2_B,g20,10513,743,2.4826388888888893,0.761,280.0,2880.0,120.0,4.0,4.166666666666667,1.4285714285714286,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,held-5,FVC2002_DB2_B,g40,10513,743,8.816964285714285,0.752,140.0,640.0,75.0,9.0,11.71875,6.428571428571429,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,all-10,FVC2002_DB2_B,g40,10513,743,8.573908730158731,0.76,280.0,2880.0,361.0,15.0,12.534722222222221,5.357142857142857,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,held-5,FVC2002_DB2_B,impulse,10513,743,0.6696428571428572,0.759,140.0,640.0,7.0,0.0,1.09375,0.0,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,all-10,FVC2002_DB2_B,impulse,10513,743,1.056547619047619,0.764,280.0,2880.0,70.0,0.0,2.4305555555555554,0.0,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,held-5,FVC2002_DB2_B,speckle,10513,743,0.9821428571428571,0.776,140.0,640.0,18.0,0.0,2.8125,0.0,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,all-10,FVC2002_DB2_B,speckle,10513,743,2.095734126984127,0.767,280.0,2880.0,138.0,4.0,4.791666666666667,1.4285714285714286,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,held-5,FVC2002_DB2_B,mixed,10513,743,2.7566964285714284,0.756,140.0,640.0,23.0,3.0,3.59375,2.142857142857143,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,all-10,FVC2002_DB2_B,mixed,10513,743,2.8521825396825395,0.751,280.0,2880.0,101.0,7.0,3.5069444444444446,2.5,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,held-5,FVC2002_DB2_B,g5,10529,743,0.15625,0.765,140.0,640.0,6.0,0.0,0.9375,0.0,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,all-10,FVC2002_DB2_B,g5,10529,743,1.4260912698412698,0.756,280.0,2880.0,68.0,2.0,2.361111111111111,0.7142857142857143,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,held-5,FVC2002_DB2_B,g20,10529,743,0.078125,0.794,140.0,640.0,19.0,0.0,2.96875,0.0,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,all-10,FVC2002_DB2_B,g20,10529,743,1.7782738095238095,0.765,280.0,2880.0,116.0,2.0,4.027777777777778,0.7142857142857143,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,held-5,FVC2002_DB2_B,g40,10529,743,5.904017857142857,0.763,140.0,640.0,64.0,3.0,10.0,2.142857142857143,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,all-10,FVC2002_DB2_B,g40,10529,743,8.92609126984127,0.761,280.0,2880.0,357.0,17.0,12.395833333333334,6.071428571428571,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,held-5,FVC2002_DB2_B,impulse,10529,743,0.8258928571428572,0.751,140.0,640.0,8.0,0.0,1.25,0.0,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,all-10,FVC2002_DB2_B,impulse,10529,743,1.4260912698412698,0.753,280.0,2880.0,61.0,0.0,2.1180555555555554,0.0,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,held-5,FVC2002_DB2_B,speckle,10529,743,0.9040178571428571,0.778,140.0,640.0,24.0,0.0,3.75,0.0,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,all-10,FVC2002_DB2_B,speckle,10529,743,2.113095238095238,0.766,280.0,2880.0,128.0,4.0,4.444444444444445,1.4285714285714286,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,held-5,FVC2002_DB2_B,mixed,10529,743,1.5736607142857142,0.743,140.0,640.0,11.0,2.0,1.71875,1.4285714285714286,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,all-10,FVC2002_DB2_B,mixed,10529,743,3.0952380952380953,0.743,280.0,2880.0,96.0,8.0,3.3333333333333335,2.857142857142857,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,held-5,FVC2002_DB2_B,g5,10531,743,0.7477678571428571,0.76,140.0,640.0,8.0,0.0,1.25,0.0,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,all-10,FVC2002_DB2_B,g5,10531,743,1.7782738095238095,0.75,280.0,2880.0,61.0,2.0,2.1180555555555554,0.7142857142857143,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,held-5,FVC2002_DB2_B,g20,10531,743,2.0870535714285716,0.762,140.0,640.0,25.0,2.0,3.90625,1.4285714285714286,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,all-10,FVC2002_DB2_B,g20,10531,743,3.325892857142857,0.757,280.0,2880.0,137.0,6.0,4.756944444444445,2.142857142857143,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,held-5,FVC2002_DB2_B,g40,10531,743,3.5044642857142856,0.782,140.0,640.0,58.0,0.0,9.0625,0.0,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,all-10,FVC2002_DB2_B,g40,10531,743,5.4042658730158735,0.776,280.0,2880.0,320.0,5.0,11.11111111111111,1.7857142857142858,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,held-5,FVC2002_DB2_B,impulse,10531,743,0.15625,0.772,140.0,640.0,6.0,0.0,0.9375,0.0,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,all-10,FVC2002_DB2_B,impulse,10531,743,0.7043650793650793,0.768,280.0,2880.0,65.0,2.0,2.2569444444444446,0.7142857142857143,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,held-5,FVC2002_DB2_B,speckle,10531,743,1.0602678571428572,0.788,140.0,640.0,27.0,0.0,4.21875,0.0,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,all-10,FVC2002_DB2_B,speckle,10531,743,1.8129960317460316,0.771,280.0,2880.0,115.0,2.0,3.9930555555555554,0.7142857142857143,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,held-5,FVC2002_DB2_B,mixed,10531,743,4.408482142857142,0.723,140.0,640.0,14.0,9.0,2.1875,6.428571428571429,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,all-10,FVC2002_DB2_B,mixed,10531,743,5.052083333333333,0.731,280.0,2880.0,107.0,17.0,3.7152777777777777,6.071428571428571,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,held-5,FVC2002_DB2_B,g5,10559,743,0.15625,0.769,140.0,640.0,7.0,0.0,1.09375,0.0,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,all-10,FVC2002_DB2_B,g5,10559,743,1.056547619047619,0.765,280.0,2880.0,59.0,2.0,2.048611111111111,0.7142857142857143,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,held-5,FVC2002_DB2_B,g20,10559,743,0.6696428571428572,0.779,140.0,640.0,22.0,1.0,3.4375,0.7142857142857143,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,all-10,FVC2002_DB2_B,g20,10559,743,2.234623015873016,0.765,280.0,2880.0,137.0,4.0,4.756944444444445,1.4285714285714286,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,held-5,FVC2002_DB2_B,g40,10559,743,6.138392857142858,0.764,140.0,640.0,66.0,7.0,10.3125,5.0,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,all-10,FVC2002_DB2_B,g40,10559,743,7.008928571428571,0.767,280.0,2880.0,336.0,12.0,11.666666666666666,4.285714285714286,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,held-5,FVC2002_DB2_B,impulse,10559,743,0.3125,0.759,140.0,640.0,7.0,0.0,1.09375,0.0,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,all-10,FVC2002_DB2_B,impulse,10559,743,1.1780753968253967,0.759,280.0,2880.0,75.0,2.0,2.6041666666666665,0.7142857142857143,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,held-5,FVC2002_DB2_B,speckle,10559,743,1.4174107142857142,0.782,140.0,640.0,23.0,0.0,3.59375,0.0,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,all-10,FVC2002_DB2_B,speckle,10559,743,1.8998015873015874,0.77,280.0,2880.0,140.0,1.0,4.861111111111111,0.35714285714285715,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,held-5,FVC2002_DB2_B,mixed,10559,743,2.8348214285714284,0.738,140.0,640.0,16.0,4.0,2.5,2.857142857142857,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,all-10,FVC2002_DB2_B,mixed,10559,743,4.417162698412698,0.732,280.0,2880.0,99.0,16.0,3.4375,5.714285714285714,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,held-5,FVC2004_DB1_B,clean,0,855,2.0870535714285716,0.826,140.0,640.0,5.0,12.0,0.78125,8.571428571428571,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,all-10,FVC2004_DB1_B,clean,0,855,1.5823412698412698,0.827,280.0,2880.0,26.0,16.0,0.9027777777777778,5.714285714285714,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,held-5,FVC2004_DB1_B,g5,10501,855,2.912946428571429,0.811,140.0,640.0,5.0,13.0,0.78125,9.285714285714286,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,all-10,FVC2004_DB1_B,g5,10501,855,2.1304563492063493,0.817,280.0,2880.0,26.0,18.0,0.9027777777777778,6.428571428571429,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,held-5,FVC2004_DB1_B,g20,10501,855,3.2254464285714284,0.809,140.0,640.0,5.0,14.0,0.78125,10.0,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,all-10,FVC2004_DB1_B,g20,10501,855,1.9692460317460316,0.818,280.0,2880.0,29.0,18.0,1.0069444444444444,6.428571428571429,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,held-5,FVC2004_DB1_B,g40,10501,855,4.330357142857142,0.792,140.0,640.0,5.0,23.0,0.78125,16.428571428571427,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,all-10,FVC2004_DB1_B,g40,10501,855,3.204365079365079,0.804,280.0,2880.0,24.0,40.0,0.8333333333333334,14.285714285714286,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,held-5,FVC2004_DB1_B,impulse,10501,855,4.252232142857143,0.79,140.0,640.0,5.0,20.0,0.78125,14.285714285714286,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,all-10,FVC2004_DB1_B,impulse,10501,855,3.3779761904761902,0.796,280.0,2880.0,22.0,33.0,0.7638888888888888,11.785714285714286,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,held-5,FVC2004_DB1_B,speckle,10501,855,5.078125,0.791,140.0,640.0,4.0,23.0,0.625,16.428571428571427,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,all-10,FVC2004_DB1_B,speckle,10501,855,3.799603174603175,0.799,280.0,2880.0,21.0,34.0,0.7291666666666666,12.142857142857142,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,held-5,FVC2004_DB1_B,mixed,10501,855,4.921875000000001,0.784,140.0,640.0,5.0,23.0,0.78125,16.428571428571427,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,all-10,FVC2004_DB1_B,mixed,10501,855,3.1696428571428568,0.799,280.0,2880.0,17.0,37.0,0.5902777777777778,13.214285714285714,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,held-5,FVC2004_DB1_B,g5,10513,855,2.0870535714285716,0.824,140.0,640.0,5.0,10.0,0.78125,7.142857142857143,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,all-10,FVC2004_DB1_B,g5,10513,855,1.599702380952381,0.827,280.0,2880.0,27.0,14.0,0.9375,5.0,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,held-5,FVC2004_DB1_B,g20,10513,855,3.069196428571429,0.802,140.0,640.0,5.0,14.0,0.78125,10.0,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,all-10,FVC2004_DB1_B,g20,10513,855,2.5,0.809,280.0,2880.0,30.0,20.0,1.0416666666666667,7.142857142857143,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,held-5,FVC2004_DB1_B,g40,10513,855,3.9732142857142856,0.784,140.0,640.0,5.0,22.0,0.78125,15.714285714285714,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,all-10,FVC2004_DB1_B,g40,10513,855,3.57390873015873,0.805,280.0,2880.0,29.0,34.0,1.0069444444444444,12.142857142857142,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,held-5,FVC2004_DB1_B,impulse,10513,855,4.174107142857143,0.793,140.0,640.0,5.0,19.0,0.78125,13.571428571428571,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,all-10,FVC2004_DB1_B,impulse,10513,855,3.152281746031746,0.804,280.0,2880.0,22.0,36.0,0.7638888888888888,12.857142857142858,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,held-5,FVC2004_DB1_B,speckle,10513,855,4.921875000000001,0.79,140.0,640.0,4.0,25.0,0.625,17.857142857142858,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,all-10,FVC2004_DB1_B,speckle,10513,855,3.5044642857142856,0.801,280.0,2880.0,22.0,35.0,0.7638888888888888,12.5,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,held-5,FVC2004_DB1_B,mixed,10513,855,2.399553571428571,0.809,140.0,640.0,4.0,23.0,0.625,16.428571428571427,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,all-10,FVC2004_DB1_B,mixed,10513,855,2.1478174603174605,0.814,280.0,2880.0,21.0,38.0,0.7291666666666666,13.571428571428571,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,held-5,FVC2004_DB1_B,g5,10529,855,2.2433035714285716,0.817,140.0,640.0,5.0,13.0,0.78125,9.285714285714286,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,all-10,FVC2004_DB1_B,g5,10529,855,1.8998015873015874,0.821,280.0,2880.0,26.0,17.0,0.9027777777777778,6.071428571428571,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,held-5,FVC2004_DB1_B,g20,10529,855,3.5044642857142856,0.807,140.0,640.0,5.0,13.0,0.78125,9.285714285714286,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,all-10,FVC2004_DB1_B,g20,10529,855,2.4776785714285716,0.807,280.0,2880.0,30.0,20.0,1.0416666666666667,7.142857142857143,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,held-5,FVC2004_DB1_B,g40,10529,855,4.174107142857143,0.794,140.0,640.0,5.0,25.0,0.78125,17.857142857142858,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,all-10,FVC2004_DB1_B,g40,10529,855,3.3779761904761902,0.799,280.0,2880.0,21.0,37.0,0.7291666666666666,13.214285714285714,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,held-5,FVC2004_DB1_B,impulse,10529,855,5.078125,0.787,140.0,640.0,5.0,21.0,0.78125,15.0,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,all-10,FVC2004_DB1_B,impulse,10529,855,3.6259920634920633,0.794,280.0,2880.0,22.0,34.0,0.7638888888888888,12.142857142857142,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,held-5,FVC2004_DB1_B,speckle,10529,855,4.252232142857143,0.79,140.0,640.0,4.0,23.0,0.625,16.428571428571427,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,all-10,FVC2004_DB1_B,speckle,10529,855,3.204365079365079,0.803,280.0,2880.0,25.0,36.0,0.8680555555555556,12.857142857142858,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,held-5,FVC2004_DB1_B,mixed,10529,855,4.252232142857143,0.792,140.0,640.0,4.0,23.0,0.625,16.428571428571427,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,all-10,FVC2004_DB1_B,mixed,10529,855,2.6562500000000004,0.802,280.0,2880.0,26.0,34.0,0.9027777777777778,12.142857142857142,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,held-5,FVC2004_DB1_B,g5,10531,855,2.912946428571429,0.816,140.0,640.0,5.0,12.0,0.78125,8.571428571428571,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,all-10,FVC2004_DB1_B,g5,10531,855,2.1304563492063493,0.821,280.0,2880.0,23.0,15.0,0.7986111111111112,5.357142857142857,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,held-5,FVC2004_DB1_B,g20,10531,855,3.426339285714286,0.808,140.0,640.0,5.0,11.0,0.78125,7.857142857142857,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,all-10,FVC2004_DB1_B,g20,10531,855,2.2172619047619047,0.813,280.0,2880.0,28.0,17.0,0.9722222222222222,6.071428571428571,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,held-5,FVC2004_DB1_B,g40,10531,855,3.816964285714286,0.79,140.0,640.0,5.0,23.0,0.78125,16.428571428571427,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,all-10,FVC2004_DB1_B,g40,10531,855,2.817460317460317,0.807,280.0,2880.0,22.0,31.0,0.7638888888888888,11.071428571428571,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,held-5,FVC2004_DB1_B,impulse,10531,855,3.069196428571429,0.797,140.0,640.0,5.0,21.0,0.78125,15.0,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,all-10,FVC2004_DB1_B,impulse,10531,855,2.817460317460317,0.803,280.0,2880.0,18.0,35.0,0.625,12.5,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,held-5,FVC2004_DB1_B,speckle,10531,855,3.5044642857142856,0.8,140.0,640.0,4.0,23.0,0.625,16.428571428571427,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,all-10,FVC2004_DB1_B,speckle,10531,855,2.4082341269841265,0.807,280.0,2880.0,27.0,37.0,0.9375,13.214285714285714,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,held-5,FVC2004_DB1_B,mixed,10531,855,3.5044642857142856,0.795,140.0,640.0,5.0,25.0,0.78125,17.857142857142858,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,all-10,FVC2004_DB1_B,mixed,10531,855,2.817460317460317,0.799,280.0,2880.0,14.0,36.0,0.4861111111111111,12.857142857142858,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,held-5,FVC2004_DB1_B,g5,10559,855,2.912946428571429,0.811,140.0,640.0,5.0,13.0,0.78125,9.285714285714286,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,all-10,FVC2004_DB1_B,g5,10559,855,2.1825396825396823,0.817,280.0,2880.0,26.0,17.0,0.9027777777777778,6.071428571428571,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,held-5,FVC2004_DB1_B,g20,10559,855,3.5044642857142856,0.809,140.0,640.0,5.0,10.0,0.78125,7.142857142857143,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,all-10,FVC2004_DB1_B,g20,10559,855,2.2172619047619047,0.815,280.0,2880.0,31.0,13.0,1.0763888888888888,4.642857142857143,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,held-5,FVC2004_DB1_B,g40,10559,855,2.8348214285714284,0.8,140.0,640.0,6.0,21.0,0.9375,15.0,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,all-10,FVC2004_DB1_B,g40,10559,855,2.8521825396825395,0.81,280.0,2880.0,30.0,35.0,1.0416666666666667,12.5,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,held-5,FVC2004_DB1_B,impulse,10559,855,4.252232142857143,0.787,140.0,640.0,5.0,21.0,0.78125,15.0,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,all-10,FVC2004_DB1_B,impulse,10559,855,3.1696428571428568,0.8,280.0,2880.0,18.0,33.0,0.625,11.785714285714286,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,held-5,FVC2004_DB1_B,speckle,10559,855,4.330357142857142,0.794,140.0,640.0,4.0,23.0,0.625,16.428571428571427,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,all-10,FVC2004_DB1_B,speckle,10559,855,3.077876984126984,0.806,280.0,2880.0,28.0,34.0,0.9722222222222222,12.142857142857142,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,held-5,FVC2004_DB1_B,mixed,10559,855,3.660714285714285,0.791,140.0,640.0,4.0,22.0,0.625,15.714285714285714,0.0,0.0,,archived frozen DLL final-cells
+noise-gate,all-10,FVC2004_DB1_B,mixed,10559,855,2.8521825396825395,0.806,280.0,2880.0,27.0,30.0,0.9375,10.714285714285714,0.0,0.0,,archived frozen DLL final-cells

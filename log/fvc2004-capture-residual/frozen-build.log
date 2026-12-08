@@ -1,0 +1,6 @@
+-- Configuring done (0.2s)
+-- Generating done (0.3s)
+-- Build files have been written to: C:/Users/hajaemin/Desktop/Advanced_OOP/build/fvc2004-capture-residual/dll-build
+[ 11%] Building CXX object CMakeFiles/IndustryAlgorithm.dir/src/api/kisa_api.cpp.obj
+[ 22%] Linking CXX shared library IndustryAlgorithm.dll
+[100%] Built target IndustryAlgorithm

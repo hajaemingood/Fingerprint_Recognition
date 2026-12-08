@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "baseline": "b3528a956c9a5bb1e61b9efceabc78c82c5819b427ac1532e7fa3434ca69891c",
+  "sensor": "FVC2004_DB1_B",
+  "development": [102, 104, 106, 108, 110],
+  "training_noise_seed": 13513,
+  "development_noise_seeds": [13217, 13219],
+  "noise": ["g5", "g20", "g40", "impulse", "speckle", "mixed"],
+  "folds": "All ten combinations holding out two development fingers. Train on the complementary three only. Dist deployment coefficients fixed for both arms.",
+  "candidates": ["dist plus one local minutia cylinder score"],
+  "extractor": "Existing skeletonMinutiae on the manifest TIFF; normalized map 128 by 128; same maximum 36 points and 16x16 foreground as the existing skeleton extractor.",
+  "descriptor": "Build one cylinder per directed ridge ending. Neighbors may be ridge endings or bifurcations. In the center ending's oriented frame use an 8x8 grid of cell spacing 6 in a disk of radius 24, and 6 axial relative direction bins spanning pi. Each neighbor within radius 30 contributes exp(-dxy^2/32 - dtheta^2/(2*(pi/9)^2)) to cells within 10 map units. Set a bit at sum >= 0.55. Require at least 3 neighbors within 24, 24 valid foreground cells and 6 set bits.",
+  "comparison": "For two cylinders compare corresponding cells in common visible foreground (at least 24 cells, at least 6 occupied bits per cylinder). Score 1 - sqrt(popcount(XOR))/(sqrt(popcount(A))+sqrt(popcount(B))). Choose mutual best matches, ties go to lowest extractor index. Require 4 positive mutual pairs, use mean of top 4. Score is symmetric. Fall back to the dist pair score for insufficient support, other sensors, or missing descriptors.",
+  "fit": "In each fold compute genuine and impostor valid local-score means separately per training condition. Weight clean 1/2 and the six bilateral training noises 1/12 each. Midpoint=(G+I)/2; scale=max((G-I)/2,0.025). If any training cell lacks a class or G<=I disable correction. Otherwise add 15*clip((local-midpoint)/scale,-1,1) to integer dist score, round half-up, clamp to 0..1000. No grid search.",
+  "operating_point": "Dist clean EER threshold on the three training IDs, frozen for both arms and all conditions. Use existing repository discrete EER and tie treatment, accept score >= cutoff. Exclude identical captures.",
+  "aggregation": "Pool the ten held-two folds within each cell as in capture-residual. Genuine pairs occur four times, impostors once. Also report fold-specific cells. Average dev seeds then conditions. Report whole-development unique clean pairs as a separate diagnostic at the existing cutoff 855; average the four out-of-fold integer predictions per genuine pair, round half-up; impostor pairs have one prediction.",
+  "promotion": "On FVC2004 require clean, each seed's mean over six noises, pooled FA count and FR count each <= dist; require strict improvement in clean or pooled noise. Report focused clean FA for 102-106 and genuine FR on 106 and full original changes; no overrides for fingers. Only a passing development candidate proceeds to production DLL integration, template compatibility, actual native regression for the other two DBs and frozen held validation. A failure ends the experiment before using final inputs.",
+  "final_if_promoted": "Hold 101/103/105/107/109, seeds 10501/10513/10529/10531/10559. Directly score 93 cells/72540 pairs, plus separate all-10, rotations and one-sided noise. No deployment without approval."
+}

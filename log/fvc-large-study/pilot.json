@@ -1,0 +1,12 @@
+{
+  "db": "FVC2004_DB1_B",
+  "seed": 13217,
+  "conditions": 6,
+  "seconds": 14.060408600023948,
+  "peak_incremental_scratch_bytes": 1259838,
+  "free_before": 47673663488,
+  "free_after": 47643725824,
+  "projected_serial_feature_seconds_38_jobs": 89.04925446681834,
+  "projected_scratch_bytes": 7978974,
+  "method": "sequential features only; bank tmp atomically renamed, retained outputs grow monotonically; excludes compiler, KISA extraction, scoring and reports"
+}

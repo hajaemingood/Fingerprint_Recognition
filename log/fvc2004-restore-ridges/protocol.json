@@ -1,0 +1,14 @@
+{
+  "reference": "b3528a956c9a5bb1e61b9efceabc78c82c5819b427ac1532e7fa3434ca69891c",
+  "development": [102,104,106,108,110],
+  "train_seed": 13513,
+  "dev_seeds": [13217,13219],
+  "folds": "Each of the ten unordered pairs held out, remaining three IDs used for all fitting and the clean-dist operating threshold. EER crossing, integer KISA scores, accept ties. Pool predictions by condition as in the previous study.",
+  "primary": ["clean","g5","g20","g40","impulse","speckle","mixed"],
+  "R": "Single rank-4 residual per 256D branch before the unchanged deployment adapter, both templates sensor 3 only. Output directions are the four leading eigenvectors of uncentered same-capture noise differences. Learn input-to-correction weights by ridge least squares: mean six-condition squared clean-target error + equal weight clean identity loss + 1/256 weight decay. No intercept. No noise labels in inference.",
+  "G": "Use existing bidirectional skeleton alignments. For pairs of matched minutiae spaced 16..64 pixels in 128-coordinate space on each image, count internal dark ridge runs on the segment in the native image, ignoring endpoint runs. Use the existing median/local-threshold binarization, reject paths outside the foreground or with local contrast below 32. An edge agrees if counts differ by at most one; require >=3 usable edges in each direction. Feature = mean of both directional agreement fractions. Calibrate its neutral level from equally weighted train-side genuine and impostor means on clean and the six train-noise conditions. Apply bounded round-to-nearest correction 10*(agreement-neutral), fallback zero for unusable pairs. Before native implementation require improvement in near-threshold (within 35 milliscore) clean AUC in at least two held folds and positive mean difference on the same usable comparisons, as well as the primary gate.",
+  "promotion": "Original and each dev seed's bilateral six-noise mean EER <= dist; original or overall noise strictly lower; aggregate FA and FR each <= dist with fixed train-side thresholds. Compare single arms first. If both pass, test combination; tie-break eligible arms by overall noise, clean, simpler arm. Native parity required before selection.",
+  "regression": "For both unaffected sensors require exact template bytes and paired KISA scores on all primary dev conditions; final release verification crosses all 93 held cells and checks old registrations. Mixed-sensor comparisons use the deployed path.",
+  "final": "Freeze one production candidate only if it passes; odd IDs 101,103,105,107,109, seeds 10501,10513,10529,10531,10559. Otherwise report last measured deployment scores separately from development. No dist replacement.",
+  "goals_pct": [0.5,1.5]
+}

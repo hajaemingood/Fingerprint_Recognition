@@ -1,0 +1,97 @@
+{
+  "version": 1,
+  "data": "240 repository originals and manifest derivatives only; same capture excluded",
+  "local_features": [
+    "ridge",
+    "patch",
+    "spread",
+    "joint"
+  ],
+  "local_caps": [
+    5,
+    10,
+    20
+  ],
+  "fusion_features": [
+    "gap",
+    "coherence",
+    "joint"
+  ],
+  "fusion_caps": [
+    0.05,
+    0.1
+  ],
+  "development": [
+    102,
+    104,
+    106,
+    108,
+    110
+  ],
+  "development_seeds": [
+    13217,
+    13219
+  ],
+  "holdout": [
+    101,
+    103,
+    105,
+    107,
+    109
+  ],
+  "holdout_seeds": [
+    10501,
+    10513,
+    10529,
+    10531,
+    10559
+  ],
+  "fit_conditions": [
+    [
+      "clean",
+      0
+    ],
+    [
+      "g40",
+      13513
+    ],
+    [
+      "mixed",
+      13513
+    ]
+  ],
+  "folds": "10 leave-two-fingers-out; complementary 3 fingers only for ordinary adapter, statistics, sign and baseline clean operating threshold. Final refit on five development fingers. Backbone frozen.",
+  "alignment": "Existing unmodified bidirectional directed skeleton rigid winner. Require >=4 matched points and >=8 mutually foreground blocks per direction; otherwise baseline. Mean of both directions. A flat patch or missing oriented blocks suppresses its component; joint requires all three.",
+  "ridge": "16x16 foreground blocks, unit doubled orientation vector from structure tensor of grayscale central differences, transform by twice rigid angle. Mean dot product across common valid blocks.",
+  "patch": "For every matched target minutia use its inverse-transformed predicted position in source; use closest source minutia within 4 pixels and angular tolerance, one-to-one replay of winning assignment. Pearson NCC of oriented 9x9 samples at unit spacing on normalized 128 coordinate plane around the two matched minutiae; average nonflat patches (>=4).",
+  "spread": "Fraction of occupied common foreground quadrants containing matched target minutiae, both in target coordinates; mean of directions.",
+  "quality": "FVC2002 image quality is mean tensor coherence over 16x16 blocks with raw grayscale range >=32. Pair quality is minimum of both images. Gap is signed texture minus minutiae. Keep current directional filter.",
+  "fit": "Each of three training conditions and each genuine/impostor class has equal mass. Center and standardize component by balanced mean and standard deviation floor 1e-6, clip to [-1,1]. FVC2004 sign from genuine-minus-impostor mean. FVC2002 sign from balanced mean of class sign * (texture-minutiae) * clipped standardized feature. Zero slope gives zero contribution. Joint = arithmetic mean of signed normalized components. No ID or evaluator metadata at inference.",
+  "scoring": "FVC2004 add strength*signal to rounded baseline milliscore and round half up clipped 0..1000. FVC2002 weight=0.22+cap*signal and round mixture to nearest milliscore, half up. Ordinary fold adapters reused by training-ID and matrix SHA. Legacy v3 missing extension falls back to base score; gap-only uses both branches. Standardized features always computed from templates.",
+  "primary": "original + 6 two-sided conditions (g5,g20,g40,impulse,speckle,mixed). EER at crossing repository convention. Pool out-of-fold observations per cell then average seeds, conditions, DB equally. Supplementary probe-only +-10 degrees; FVC2002 additionally one-sided g40 each direction.",
+  "eligibility": "clean <= baseline, noise mean <= baseline separately for each dev seed, strict decrease in clean or noise, aggregate FA <= baseline and aggregate FR <= baseline on 13 primary cells. Fixed threshold by fold from complementary clean ordinary baseline, same across arms.",
+  "ties": "lowest pooled mean noise then clean then measured compare wall time then stable listed order. Eligible DB winners only; verify isolated/combined. Select eligible DLL with lowest 3-DB mean noise then clean then time.",
+  "reference": "fresh original and two-sided g40 10501 for release/current per DB. Archived all-10 and held scores are historical only and never feed selection.",
+  "final": "freeze before 93 direct cells, independent presentation of all-10 and held. No eligible candidate => stop at development, report previous verified held gaps.",
+  "budget": "first FVC2004 development seed six noise banks sequentially; measure elapsed and peak logical bytes for its scratch files; project separate feature/scoring and DLL costs. One reusable build directory.",
+  "candidates": [
+    "FVC2004_ridge_5",
+    "FVC2004_ridge_10",
+    "FVC2004_ridge_20",
+    "FVC2004_patch_5",
+    "FVC2004_patch_10",
+    "FVC2004_patch_20",
+    "FVC2004_spread_5",
+    "FVC2004_spread_10",
+    "FVC2004_spread_20",
+    "FVC2004_joint_5",
+    "FVC2004_joint_10",
+    "FVC2004_joint_20",
+    "FVC2002_gap_0.05",
+    "FVC2002_gap_0.1",
+    "FVC2002_coherence_0.05",
+    "FVC2002_coherence_0.1",
+    "FVC2002_joint_0.05",
+    "FVC2002_joint_0.1"
+  ]
+}

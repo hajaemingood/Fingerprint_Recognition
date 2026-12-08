@@ -1,0 +1,5 @@
+path,size,sha256
+build\fvc2004-capture-residual\dll-build\CMakeFiles\IndustryAlgorithm.dir\deepprint_model.rc.obj,265169548,a0c8674921d17c6631a5c390f579ca97943d1dc43b86187d4cb457bbf17a99a1
+build\fvc2004-capture-residual\dll-build\CMakeFiles\IndustryAlgorithm.dir\objects.a,265520528,bdb741ac4234c963f33b5fa0fa495669440af3b7a83e3ed03071404de78e9672
+build\fvc2004-capture-residual\dll-build\IndustryAlgorithm.dll,267770587,fc5e6d13901de786a38097de6af38977f84f6b3bd94baac118a3c83a2ae1fc65
+build\fvc2004-capture-residual\dll-build\onnxruntime.dll,11569696,4cb41e89b8bf30578e1dd95e9c40292d61974a4bfcd666409302c4f0c5aa8ce0

@@ -1,0 +1,13 @@
+mode,arm,operation,unit,n,median,p95
+clean,dist,compare,us,780,21.4,23.6
+clean,dist,extract,ms,40,158.69434998603538,175.80339999403805
+clean,candidate,compare,us,780,18.4,19.4
+clean,candidate,extract,ms,40,166.06935000163503,181.13870004890487
+impulse,dist,compare,us,780,17.9,19.2
+impulse,dist,extract,ms,40,166.09430001699366,182.47990001691505
+impulse,candidate,compare,us,780,33.650000000000006,56.8
+impulse,candidate,extract,ms,40,331.9859500043094,371.49520003004
+g40,dist,compare,us,780,21.0,21.8
+g40,dist,extract,ms,40,163.32340001827106,177.12179996306077
+g40,candidate,compare,us,780,36.150000000000006,69.0
+g40,candidate,extract,ms,40,338.33219995722175,364.559100009501

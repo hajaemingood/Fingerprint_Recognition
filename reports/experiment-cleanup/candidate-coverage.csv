@@ -1,0 +1,39 @@
+﻿candidate,recorded_rows,databases,conditions,seeds,rows_with_fixed_rates,missing_cells
+adapter-holdout-0-20,1,FVC2002_DB2_B,clean,0,1,unconfirmed outside measured coverage
+adapter-holdout-1-20,1,FVC2002_DB2_B,clean,0,1,unconfirmed outside measured coverage
+adapter60-continued,39,FVC2000_DB3_B | FVC2002_DB2_B | FVC2004_DB1_B,clean | g20 | g40 | g5 | impulse | mixed | speckle,0 | 10501 | 10513 | 10529 | 10531 | 10559,39,unconfirmed outside measured coverage
+adapter60-held-control,3,FVC2002_DB2_B,clean,0,3,unconfirmed outside measured coverage
+adapter60-reverse-control,3,FVC2002_DB2_B,clean,0,3,unconfirmed outside measured coverage
+baseline,1110,FVC2000_DB3_B | FVC2002_DB2_B | FVC2004_DB1_B,bright | clean | contrast | flip | g20 | g40 | g5 | impulse | mixed | rotate | shift | speckle,0 | 1103 | 2203 | 3301 | 3307 | 4409,1110,unconfirmed outside measured coverage
+center,372,FVC2000_DB3_B | FVC2002_DB2_B | FVC2004_DB1_B,bright | clean | contrast | flip | g20 | g40 | g5 | impulse | mixed | rotate | shift | speckle,0 | 2203 | 3301 | 3307,372,unconfirmed outside measured coverage
+clean-tuning-frozen,14,FVC2000_DB3_B | FVC2002_DB2_B | FVC2004_DB1_B,clean | g40 | mixed,0 | 13513 | 13523,14,unconfirmed outside measured coverage
+clean-tuning-hard-0,7,FVC2000_DB3_B | FVC2002_DB2_B | FVC2004_DB1_B,clean | g40 | mixed,0 | 13513 | 13523,7,unconfirmed outside measured coverage
+clean-tuning-hard-1,7,FVC2000_DB3_B | FVC2002_DB2_B | FVC2004_DB1_B,clean | g40 | mixed,0 | 13513 | 13523,7,unconfirmed outside measured coverage
+coherence-018-exposure-20-gate,819,FVC2000_DB3_B | FVC2002_DB2_B | FVC2004_DB1_B,clean | g20 | g40 | g5 | impulse | mixed | speckle,0 | 13217 | 13219 | 13229 | 13241 | 13249,819,unconfirmed outside measured coverage
+fixed,786,FVC2000_DB3_B | FVC2002_DB2_B | FVC2004_DB1_B,bright | clean | contrast | flip | g20 | g40 | g5 | impulse | mixed | rotate | shift | speckle,0 | 3301 | 3307 | 4409,786,unconfirmed outside measured coverage
+ft-ordinary-gate,1656,FVC2000_DB3_B | FVC2002_DB2_B | FVC2004_DB1_B,clean | g20 | g40 | g5 | impulse | mixed | speckle,0 | 10501 | 10513 | 10529 | 10531 | 10559 | 13217 | 13219 | 13229 | 13241 | 13249 | 6121 | 6127,1656,unconfirmed outside measured coverage
+fvc-benchmark-adapters,93,FVC2000_DB3_B | FVC2002_DB2_B | FVC2004_DB1_B,clean | g20 | g40 | g5 | impulse | mixed | speckle,0 | 10501 | 10513 | 10529 | 10531 | 10559,93,unconfirmed outside measured coverage
+fvc2002-adapter-clean,1,FVC2002_DB2_B,clean,0,1,unconfirmed outside measured coverage
+fvc2002-adapter-mixed,166,FVC2000_DB3_B | FVC2002_DB2_B | FVC2004_DB1_B,clean | g20 | g40 | g5 | impulse | mixed | speckle,0 | 10501 | 10513 | 10529 | 10531 | 10559,166,unconfirmed outside measured coverage
+geometry,444,FVC2000_DB3_B | FVC2002_DB2_B | FVC2004_DB1_B,clean | g20 | g40 | g5 | impulse | mixed | speckle,0 | 3301 | 3307,444,unconfirmed outside measured coverage
+held-baseline-0-independent,42,FVC2000_DB3_B | FVC2002_DB2_B | FVC2004_DB1_B,clean | g20 | g40 | g5 | impulse | mixed | speckle,3301 | 3307,0,unconfirmed outside measured coverage
+held-baseline-0-old,42,FVC2000_DB3_B | FVC2002_DB2_B | FVC2004_DB1_B,clean | g20 | g40 | g5 | impulse | mixed | speckle,3301 | 3307,0,unconfirmed outside measured coverage
+held-baseline-1-old,42,FVC2000_DB3_B | FVC2002_DB2_B | FVC2004_DB1_B,clean | g20 | g40 | g5 | impulse | mixed | speckle,3301 | 3307,0,unconfirmed outside measured coverage
+held-baseline-2-old,42,FVC2000_DB3_B | FVC2002_DB2_B | FVC2004_DB1_B,clean | g20 | g40 | g5 | impulse | mixed | speckle,3301 | 3307,0,unconfirmed outside measured coverage
+held-baseline-3-old,42,FVC2000_DB3_B | FVC2002_DB2_B | FVC2004_DB1_B,clean | g20 | g40 | g5 | impulse | mixed | speckle,3301 | 3307,0,unconfirmed outside measured coverage
+held-fixed-0-independent,42,FVC2000_DB3_B | FVC2002_DB2_B | FVC2004_DB1_B,clean | g20 | g40 | g5 | impulse | mixed | speckle,3301 | 3307,0,unconfirmed outside measured coverage
+held-fixed-1-independent,42,FVC2000_DB3_B | FVC2002_DB2_B | FVC2004_DB1_B,clean | g20 | g40 | g5 | impulse | mixed | speckle,3301 | 3307,0,unconfirmed outside measured coverage
+held-fixed-2-independent,42,FVC2000_DB3_B | FVC2002_DB2_B | FVC2004_DB1_B,clean | g20 | g40 | g5 | impulse | mixed | speckle,3301 | 3307,0,unconfirmed outside measured coverage
+held-fixed-3-independent,42,FVC2000_DB3_B | FVC2002_DB2_B | FVC2004_DB1_B,clean | g20 | g40 | g5 | impulse | mixed | speckle,3301 | 3307,0,unconfirmed outside measured coverage
+id-a,18,FVC2000_DB3_B | FVC2002_DB2_B | FVC2004_DB1_B,clean | g40,0 | 6121,18,unconfirmed outside measured coverage
+id-b,1926,FVC2000_DB3_B | FVC2002_DB2_B | FVC2004_DB1_B,clean | compound | g20 | g30 | g40 | g5 | impulse | mixed | speckle,0 | 6121 | 7307 | 7321 | 7331 | 7349 | 7351 | 8303 | 8311 | 8329 | 8353 | 8363,1926,unconfirmed outside measured coverage
+lowfar-center,6,FVC2002_DB2_B,clean,0,6,unconfirmed outside measured coverage
+lowfar-center-roll,6,FVC2002_DB2_B,clean,0,6,unconfirmed outside measured coverage
+median,366,FVC2000_DB3_B | FVC2002_DB2_B | FVC2004_DB1_B,bright | clean | contrast | flip | g20 | g40 | g5 | impulse | mixed | rotate | shift | speckle,0 | 2203 | 3301 | 3307,366,unconfirmed outside measured coverage
+none,366,FVC2000_DB3_B | FVC2002_DB2_B | FVC2004_DB1_B,bright | clean | contrast | flip | g20 | g40 | g5 | impulse | mixed | rotate | shift | speckle,0 | 2203 | 3301 | 3307,366,unconfirmed outside measured coverage
+refined-hard,1764,FVC2000_DB3_B | FVC2002_DB2_B | FVC2004_DB1_B,clean | g20 | g40 | g5 | impulse | mixed | speckle,0 | 6121 | 6127 | 8303 | 8311 | 8329 | 8353 | 8363 | 9403 | 9413 | 9431 | 9461 | 9473,1764,unconfirmed outside measured coverage
+sensor-hard,39,FVC2000_DB3_B | FVC2002_DB2_B | FVC2004_DB1_B,clean | g20 | g40 | g5 | impulse | mixed | speckle,0 | 6121 | 6127,0,unconfirmed outside measured coverage
+sensor-hard-gate,1665,FVC2000_DB3_B | FVC2002_DB2_B | FVC2004_DB1_B,clean | g20 | g40 | g5 | impulse | mixed | speckle,0 | 10501 | 10513 | 10529 | 10531 | 10559 | 6121 | 6127 | 9403 | 9413 | 9431 | 9461 | 9473,1665,unconfirmed outside measured coverage
+trained,786,FVC2000_DB3_B | FVC2002_DB2_B | FVC2004_DB1_B,bright | clean | contrast | flip | g20 | g40 | g5 | impulse | mixed | rotate | shift | speckle,0 | 3301 | 3307 | 4409,786,unconfirmed outside measured coverage
+trained-only,444,FVC2000_DB3_B | FVC2002_DB2_B | FVC2004_DB1_B,clean | g20 | g40 | g5 | impulse | mixed | speckle,0 | 3301 | 3307,444,unconfirmed outside measured coverage
+weight,624,FVC2000_DB3_B | FVC2002_DB2_B | FVC2004_DB1_B,bright | clean | contrast | flip | g20 | g40 | g5 | impulse | mixed | rotate | shift | speckle,0 | 3301 | 3307,624,unconfirmed outside measured coverage

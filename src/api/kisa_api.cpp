@@ -10,6 +10,10 @@
 #include "feature/spatial_template.h"
 #endif
 #include "matching/fingerprint_matcher.h"
+#if FINGERPRINT_CONFIGURED_FUSION
+#include "fvc_fusion_settings.h"
+#include <algorithm>
+#endif
 #if FINGERPRINT_SENSOR_ADAPTER
 #include "fvc2002_adapter_weights.h"
 #endif
@@ -19,6 +23,22 @@
 #include <exception>
 
 namespace {
+
+#if FINGERPRINT_CONFIGURED_FUSION
+double branchConcentration(const fingerprint::Features& v) {
+    double result[2]{};
+    for (int b=0;b<2;++b) {
+        double energy=0, fourth=0;
+        for (int i=0;i<256;++i) {
+            const double value=v[b*256+i], square=value*value;
+            energy+=square;
+            fourth+=square*square;
+        }
+        result[b]=energy ? 256*fourth/(energy*energy) : 0;
+    }
+    return result[0]-result[1];
+}
+#endif
 
 #if FINGERPRINT_SENSOR_ADAPTER
 using AdapterMatrix = float[2][4096];
@@ -151,7 +171,17 @@ int __cdecl KISA_Compare(unsigned char* enroll, unsigned char* attempt,
     if (!fingerprint::decodeSensorTemplate(enroll, enrolled, gallerySensor) ||
         !fingerprint::decodeSensorTemplate(attempt, probe, probeSensor))
         return report(4, "Invalid or incompatible fingerprint template", errorCode, errorMessage);
-    const auto weight = gallerySensor == 1 && probeSensor == 1 ? .5 : fingerprint::kTextureWeight;
+    double weight = gallerySensor == 1 && probeSensor == 1 ? .5 : fingerprint::kTextureWeight;
+#if FINGERPRINT_CONFIGURED_FUSION
+    if (gallerySensor==probeSensor && gallerySensor>=1 && gallerySensor<=3) {
+        const auto rule=fvcFusion[gallerySensor-1];
+        weight=rule.center;
+        if (rule.shift!=0) {
+            const double q=(branchConcentration(enrolled)+branchConcentration(probe))/2;
+            weight=std::clamp(weight+(q>=rule.cutoff ? rule.shift : -rule.shift),0.,1.);
+        }
+    }
+#endif
 #if FINGERPRINT_SENSOR_ADAPTER
     if (gallerySensor == probeSensor)
         adaptSensorPair(gallerySensor, enrolled, probe);

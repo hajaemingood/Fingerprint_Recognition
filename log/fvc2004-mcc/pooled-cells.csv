@@ -1,0 +1,27 @@
+db,split,arm,mode,seed,direction,angle,threshold_source,eer_pct,eer_threshold,genuine,impostor,fa,fr,far_pct,frr_pct,extract_failures,compare_failures
+FVC2004_DB1_B,development ten folds pooled,dist,clean,0,both,0,per-fold; see training.csv,2.8348214285714284,0.855,560,640,26,23,4.0625,4.107142857142857,0,0
+FVC2004_DB1_B,development ten folds pooled,mcc,clean,0,both,0,per-fold; see training.csv,2.5,0.853,560,640,26,23,4.0625,4.107142857142857,0,0
+FVC2004_DB1_B,development ten folds pooled,dist,g5,13217,both,0,per-fold; see training.csv,2.399553571428571,0.855,560,640,26,21,4.0625,3.75,0,0
+FVC2004_DB1_B,development ten folds pooled,mcc,g5,13217,both,0,per-fold; see training.csv,3.0133928571428568,0.854,560,640,27,17,4.21875,3.0357142857142856,0,0
+FVC2004_DB1_B,development ten folds pooled,dist,g20,13217,both,0,per-fold; see training.csv,2.9910714285714284,0.851,560,640,27,29,4.21875,5.178571428571429,0,0
+FVC2004_DB1_B,development ten folds pooled,mcc,g20,13217,both,0,per-fold; see training.csv,3.5825892857142856,0.849,560,640,25,33,3.90625,5.892857142857143,0,0
+FVC2004_DB1_B,development ten folds pooled,dist,g40,13217,both,0,per-fold; see training.csv,4.252232142857143,0.815,560,640,15,67,2.34375,11.964285714285714,0,0
+FVC2004_DB1_B,development ten folds pooled,mcc,g40,13217,both,0,per-fold; see training.csv,4.252232142857143,0.813,560,640,15,64,2.34375,11.428571428571429,0,0
+FVC2004_DB1_B,development ten folds pooled,dist,impulse,13217,both,0,per-fold; see training.csv,3.5825892857142856,0.83,560,640,20,39,3.125,6.964285714285714,0,0
+FVC2004_DB1_B,development ten folds pooled,mcc,impulse,13217,both,0,per-fold; see training.csv,3.8392857142857144,0.822,560,640,20,46,3.125,8.214285714285714,0,0
+FVC2004_DB1_B,development ten folds pooled,dist,speckle,13217,both,0,per-fold; see training.csv,3.7388392857142856,0.814,560,640,14,57,2.1875,10.178571428571429,0,0
+FVC2004_DB1_B,development ten folds pooled,mcc,speckle,13217,both,0,per-fold; see training.csv,4.241071428571429,0.812,560,640,13,67,2.03125,11.964285714285714,0,0
+FVC2004_DB1_B,development ten folds pooled,dist,mixed,13217,both,0,per-fold; see training.csv,3.3816964285714284,0.815,560,640,11,54,1.71875,9.642857142857142,0,0
+FVC2004_DB1_B,development ten folds pooled,mcc,mixed,13217,both,0,per-fold; see training.csv,3.337053571428571,0.824,560,640,10,62,1.5625,11.071428571428571,0,0
+FVC2004_DB1_B,development ten folds pooled,dist,g5,13219,both,0,per-fold; see training.csv,2.8348214285714284,0.856,560,640,26,21,4.0625,3.75,0,0
+FVC2004_DB1_B,development ten folds pooled,mcc,g5,13219,both,0,per-fold; see training.csv,2.667410714285714,0.854,560,640,26,21,4.0625,3.75,0,0
+FVC2004_DB1_B,development ten folds pooled,dist,g20,13219,both,0,per-fold; see training.csv,2.912946428571429,0.846,560,640,22,27,3.4375,4.821428571428571,0,0
+FVC2004_DB1_B,development ten folds pooled,mcc,g20,13219,both,0,per-fold; see training.csv,2.979910714285714,0.842,560,640,22,29,3.4375,5.178571428571429,0,0
+FVC2004_DB1_B,development ten folds pooled,dist,g40,13219,both,0,per-fold; see training.csv,5.0,0.814,560,640,18,67,2.8125,11.964285714285714,0,0
+FVC2004_DB1_B,development ten folds pooled,mcc,g40,13219,both,0,per-fold; see training.csv,4.341517857142857,0.815,560,640,17,68,2.65625,12.142857142857142,0,0
+FVC2004_DB1_B,development ten folds pooled,dist,impulse,13219,both,0,per-fold; see training.csv,2.3214285714285716,0.826,560,640,13,42,2.03125,7.5,0,0
+FVC2004_DB1_B,development ten folds pooled,mcc,impulse,13219,both,0,per-fold; see training.csv,3.2254464285714284,0.819,560,640,13,55,2.03125,9.821428571428571,0,0
+FVC2004_DB1_B,development ten folds pooled,dist,speckle,13219,both,0,per-fold; see training.csv,4.564732142857143,0.816,560,640,17,57,2.65625,10.178571428571429,0,0
+FVC2004_DB1_B,development ten folds pooled,mcc,speckle,13219,both,0,per-fold; see training.csv,4.676339285714286,0.818,560,640,16,61,2.5,10.892857142857142,0,0
+FVC2004_DB1_B,development ten folds pooled,dist,mixed,13219,both,0,per-fold; see training.csv,3.660714285714285,0.831,560,640,21,56,3.28125,10.0,0,0
+FVC2004_DB1_B,development ten folds pooled,mcc,mixed,13219,both,0,per-fold; see training.csv,3.571428571428571,0.829,560,640,19,57,2.96875,10.178571428571429,0,0

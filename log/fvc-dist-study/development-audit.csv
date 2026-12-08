@@ -1,0 +1,8 @@
+db,arm,rows,folds_verified
+FVC2000_DB3_B,release,28800,True
+FVC2002_DB2_B,release,28800,True
+FVC2002_DB2_B,direction,28800,True
+FVC2002_DB2_B,quality,28800,True
+FVC2004_DB1_B,release,28800,True
+FVC2004_DB1_B,repair,28800,True
+FVC2004_DB1_B,guard,28800,True

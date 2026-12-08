@@ -1,0 +1,9 @@
+split,arm,db,clean,noise,fa,fr,source,dll_sha256
+held-5,candidate,FVC2000_DB3_B,0.078125,1.0327380952380953,36,85,previous frozen deployment verification,218d79d654db8e3821f878c19c9868793af854d6334bdfd4ee6cac35c4c04ccd
+held-5,candidate,FVC2002_DB2_B,0.15625,2.0357142857142856,713,56,previous frozen deployment verification,218d79d654db8e3821f878c19c9868793af854d6334bdfd4ee6cac35c4c04ccd
+held-5,candidate,FVC2004_DB1_B,2.0870535714285716,3.4903273809523814,153,539,previous frozen deployment verification,218d79d654db8e3821f878c19c9868793af854d6334bdfd4ee6cac35c4c04ccd
+held-5,candidate,macro,0.7738095238095238,2.186259920634921,902,680,previous frozen deployment verification,218d79d654db8e3821f878c19c9868793af854d6334bdfd4ee6cac35c4c04ccd
+all-10,candidate,FVC2000_DB3_B,0.8258928571428572,1.312334656084656,982,148,previous frozen deployment verification,218d79d654db8e3821f878c19c9868793af854d6334bdfd4ee6cac35c4c04ccd
+all-10,candidate,FVC2002_DB2_B,0.6870039682539683,3.07051917989418,4207,175,previous frozen deployment verification,218d79d654db8e3821f878c19c9868793af854d6334bdfd4ee6cac35c4c04ccd
+all-10,candidate,FVC2004_DB1_B,1.5823412698412698,2.650628306878307,684,936,previous frozen deployment verification,218d79d654db8e3821f878c19c9868793af854d6334bdfd4ee6cac35c4c04ccd
+all-10,candidate,macro,1.0317460317460316,2.3444940476190474,5873,1259,previous frozen deployment verification,218d79d654db8e3821f878c19c9868793af854d6334bdfd4ee6cac35c4c04ccd

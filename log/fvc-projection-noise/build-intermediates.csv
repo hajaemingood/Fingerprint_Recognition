@@ -1,0 +1,4 @@
+path,bytes,sha256,reproduce
+build\fvc-projection-noise\pretrained-with-release-gate.onnx,265169312,6fa67dacbc0af74d1d3c6b453cf1716c1be1e4c88fffc1187aa57461ad271796,projection_noise.py prepare
+build\fvc-projection-noise\dll-build\CMakeFiles\IndustryAlgorithm.dir\deepprint_model.rc.obj,265169548,1b7f4928eebeb54a7d0d9c65251d787ab5154fc136e71cab1f77cb70c1589b24,projection_noise.py prepare
+build\fvc-projection-noise\dll-build\CMakeFiles\IndustryAlgorithm.dir\objects.a,265453240,7334128c7e5695c9d945907701d939ac9beffc38f33baa9024100f146abdd14c,projection_noise.py prepare

@@ -1,0 +1,14 @@
+mode,seed,pairs,candidate_offline_differences,old_new_differences,new_old_differences,old_reader_rejected
+clean,0,780,0,0,0,780
+g5,13217,780,0,0,0,780
+g20,13217,780,0,0,0,780
+g40,13217,780,0,0,0,780
+impulse,13217,780,0,0,0,780
+speckle,13217,780,0,0,0,780
+mixed,13217,780,0,0,0,780
+g5,13219,780,0,0,0,780
+g20,13219,780,0,0,0,780
+g40,13219,780,0,0,0,780
+impulse,13219,780,0,0,0,780
+speckle,13219,780,0,0,0,780
+mixed,13219,780,0,0,0,780

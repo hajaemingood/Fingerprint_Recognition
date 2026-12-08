@@ -1,0 +1,7 @@
+db,mode,seed,images,path,sha256,differences
+FVC2000_DB3_B,clean,0,40,build\fvc2004-capture-residual\banks\active\FVC2000_DB3_B_clean_0_682.bank,bc57eaa4b754d75cb355637d28f131dbfd693bbcc28f259146c95f2f055422c8,0
+FVC2000_DB3_B,g40,13217,40,build\fvc2004-capture-residual\banks\active\FVC2000_DB3_B_g40_13217_682.bank,7d43c502a3d1728b9c98ddc41c394d0aba11f09351e45380dc845505c5ae9f27,0
+FVC2002_DB2_B,clean,0,40,build\fvc2004-capture-residual\banks\active\FVC2002_DB2_B_clean_0_682.bank,f91248c3c15cfdcb4653282c1f90d6b90183a356f25fceaf33e582bf7cfb54fc,0
+FVC2002_DB2_B,g40,13217,40,build\fvc2004-capture-residual\banks\active\FVC2002_DB2_B_g40_13217_682.bank,71032914ba3522af570c6714b15071a9755734e4728e7d65bdb8e31bd17b7367,0
+FVC2004_DB1_B,clean,0,40,build\fvc2004-capture-residual\banks\active\FVC2004_DB1_B_clean_0_682.bank,2e2b0cd9420cf7b845587b14b41002415b1a3f5b985f1641aa2ea48216f83f4c,0
+FVC2004_DB1_B,g40,13217,40,build\fvc2004-capture-residual\banks\active\FVC2004_DB1_B_g40_13217_682.bank,398452cb4abe0651f517d88784b6b51ca92da004dc3d488cbc1a57fdd0cd3f7b,0

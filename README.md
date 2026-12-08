@@ -8,6 +8,8 @@
 
 저장소 루트에서 `.\dist\fingerprint_compare.exe`를 실행한 뒤 **01 실험 설정 → 알고리즘 DLL 선택…**에서 같은 폴더의 `IndustryAlgorithm.dll`을 선택합니다. 외부 Windows x64 KISA 평가기에는 `dist/`의 `IndustryAlgorithm.dll`과 `onnxruntime.dll` 두 파일을 함께 전달합니다.
 
+현재 `dist`에는 FVC2004 좌우 반전 점수 결합 DLL(`9294c8d4e4217ed4…`)이 배포되어 있습니다. 세 DB 동일 가중 평균 EER은 보류 5-ID에서 원본 **0.5506%**, 양측 노이즈 **1.9168%**입니다. 전체 10-ID에서는 각각 0.9739%, 2.2635%입니다. 현재 배포본을 시연할 때는 위 실행 파일을 직접 여세요. 아래 기본 Release 빌드와 F5는 다른 소스 구성의 DLL을 `dist`에 다시 설치합니다. [배포 검증과 복구본](log/fvc2004-reflection-deployment/README.md)
+
 VS Code에서 **Ctrl+Shift+B**를 누르면 Release 빌드와 CTest 통과 후 `dist/`를 갱신합니다. **F5**는 같은 작업 후 해당 GUI를 실행합니다. PowerShell에서는 저장소 루트에서 아래 명령을 사용합니다. 빌드 전에는 실행 중인 발표 GUI를 닫습니다.
 
 ```powershell
@@ -22,9 +24,11 @@ powershell -NoProfile -ExecutionPolicy Bypass -File tools/build-release.ps1
 2. FVC2000은 전체 영상을 사용합니다. FVC2002에는 3×3 중값 필터와 융선 방향 일관성을 이용한 전경 보정을 적용합니다. FVC2004에서는 각 방향에 여백 20%를 둔 전경 ROI를 패딩해 299×299로 맞춘 뒤, 전경 중심과 영상 중앙 사이 거리의 절반만큼 평행 이동합니다. CNN은 질감과 특징점을 각각 256차원으로 추출합니다. [전처리와 모델 구조](src/README.md#4-deepprint-model-architecture)
 3. `KISA_Compare`는 등록·인증 템플릿의 센서가 같으면 해당 센서의 보정기를 두 임베딩에 적용합니다. 분기별 코사인 점수를 0~1로 변환한 뒤 FVC2000끼리는 질감·특징점 비율 **50:50**, 나머지는 **22:78**로 합산합니다. GUI는 DLL이 소수점 셋째 자리로 반환한 점수에 판정 기준을 적용합니다. [정합 구현](src/api/kisa_api.cpp)
 
-### 최종 DLL 검증 결과
+FVC2004의 새 등록·인증 템플릿에는 좌우 반전 영상에서 추출한 특징도 들어갑니다. 양쪽이 모두 새 형식이면 DLL은 원래 방향끼리, 반전 방향끼리 비교한 뒤 두 점수를 결합합니다. 기존 등록과 새 인증을 함께 비교하면 원래 방향의 점수를 사용합니다. [배포 버전의 점수식과 호환성](log/fvc2004-reflection-typicality/README.md)
 
-세 DB 평균 EER은 원본에서 **2.252% → 1.032%**, 양쪽에 노이즈를 적용했을 때 **3.449% → 2.480%**로 낮아졌습니다. 아래 표는 FVC2002에만 20스텝 보정을 적용한 직전 배포본과 현재 DLL을 같은 쌍으로 비교한 결과입니다. [원본·노이즈 실측](log/fvc-benchmark-adapters/summary.csv)
+### 센서별 보정 도입 당시의 검증 결과
+
+세 DB 평균 EER은 원본에서 **2.252% → 1.032%**, 양쪽에 노이즈를 적용했을 때 **3.449% → 2.480%**로 낮아졌습니다. 아래 표는 FVC2002에만 20스텝 보정을 적용한 이전 배포본과 당시의 센서별 보정 DLL을 같은 쌍으로 비교한 결과입니다. [원본·노이즈 실측](log/fvc-benchmark-adapters/summary.csv)
 
 | DB | 원본 EER · 이전 → 현재 | 양쪽 노이즈 평균 EER · 이전 → 현재 |
 | --- | ---: | ---: |

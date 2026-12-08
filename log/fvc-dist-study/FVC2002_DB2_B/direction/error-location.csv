@@ -1,0 +1,24 @@
+mode,seed,group,pairs,valid,measure,average
+clean,0,both reject,640,640,mean filtered block coherence,0.5626097950009422
+g5,13217,both reject,640,640,mean filtered block coherence,0.5459292493361195
+g20,13217,both reject,638,638,mean filtered block coherence,0.3105357882661661
+g20,13217,both accept,2,2,mean filtered block coherence,0.3345619939879575
+g40,13217,both reject,621,621,mean filtered block coherence,0.2199420118820696
+g40,13217,recovered FA,6,6,mean filtered block coherence,0.20484695983732917
+g40,13217,new FA,1,1,mean filtered block coherence,0.26726563934303005
+g40,13217,both accept,12,12,mean filtered block coherence,0.2117489860848075
+impulse,13217,both reject,640,640,mean filtered block coherence,0.5489454463096795
+speckle,13217,both reject,640,640,mean filtered block coherence,0.360770648769416
+mixed,13217,both reject,639,639,mean filtered block coherence,0.3995339125217389
+mixed,13217,recovered FA,1,1,mean filtered block coherence,0.216319145532035
+g5,13219,both reject,640,640,mean filtered block coherence,0.5454119879968753
+g20,13219,both reject,636,636,mean filtered block coherence,0.3113756274259834
+g20,13219,both accept,4,4,mean filtered block coherence,0.3143163857985187
+g40,13219,both reject,602,602,mean filtered block coherence,0.22076408041513929
+g40,13219,both accept,23,23,mean filtered block coherence,0.20219509290733934
+g40,13219,recovered FA,15,15,mean filtered block coherence,0.204057393122031
+impulse,13219,both reject,640,640,mean filtered block coherence,0.5502358400391165
+speckle,13219,both reject,640,640,mean filtered block coherence,0.36135569001025025
+mixed,13219,both reject,631,631,mean filtered block coherence,0.39380625141047887
+mixed,13219,recovered FA,3,3,mean filtered block coherence,0.23015968296375833
+mixed,13219,both accept,6,6,mean filtered block coherence,0.24249257911516164

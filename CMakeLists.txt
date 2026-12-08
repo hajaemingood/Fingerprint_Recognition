@@ -25,6 +25,8 @@ option(FINGERPRINT_ADAPTIVE_MEDIAN "Enable a conditional FVC2002 second median p
 option(FINGERPRINT_MEDIAN_RIDGE_GUARD "Require preserved ridge coherence for the second median pass" OFF)
 option(FINGERPRINT_DIRECTIONAL_DENOISING "Use local ridge-directed FVC2002 denoising for strong noise" OFF)
 option(FINGERPRINT_MASK_SPATIAL_SUPPORT "Require local support for the FVC2002 foreground mask" OFF)
+option(FINGERPRINT_FVC2004_IMPULSE_REPAIR "Repair isolated black and white outliers before FVC2004 preprocessing" OFF)
+option(FINGERPRINT_FVC2004_STABLE_ROI "Expand the FVC2004 crop when foreground bounds disagree" OFF)
 set(FINGERPRINT_ADAPTIVE_MEDIAN_CUTOFF "21.09145" CACHE STRING "FVC2002 median residual cutoff")
 set(FINGERPRINT_RIDGE_COHERENCE_THRESHOLD "0.18" CACHE STRING "FVC2002 ridge coherence threshold")
 set(FINGERPRINT_TEXTURE_WEIGHT "0.22" CACHE STRING "Texture branch weight for DeepPrint matching")
@@ -79,6 +81,12 @@ if(FINGERPRINT_DEEPPRINT)
     )
     target_include_directories(IndustryAlgorithm PUBLIC
         "$<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>" PRIVATE src)
+    set(FINGERPRINT_FUSION_SETTINGS "" CACHE FILEPATH "Optional sensor-specific texture weights and template-quality rules")
+    if(FINGERPRINT_FUSION_SETTINGS)
+        configure_file("${FINGERPRINT_FUSION_SETTINGS}" fvc_fusion_settings.h COPYONLY)
+        target_include_directories(IndustryAlgorithm PRIVATE "${CMAKE_CURRENT_BINARY_DIR}")
+        target_compile_definitions(IndustryAlgorithm PRIVATE FINGERPRINT_CONFIGURED_FUSION=1)
+    endif()
     if(FINGERPRINT_SENSOR_ADAPTER)
         if(NOT FINGERPRINT_SENSOR_FUSION)
             message(FATAL_ERROR "Comparison adapters require sensor-tagged templates")
@@ -98,6 +106,8 @@ if(FINGERPRINT_DEEPPRINT)
         FINGERPRINT_MEDIAN_RIDGE_GUARD=$<BOOL:${FINGERPRINT_MEDIAN_RIDGE_GUARD}>
         FINGERPRINT_DIRECTIONAL_DENOISING=$<BOOL:${FINGERPRINT_DIRECTIONAL_DENOISING}>
         FINGERPRINT_MASK_SPATIAL_SUPPORT=$<BOOL:${FINGERPRINT_MASK_SPATIAL_SUPPORT}>
+        FINGERPRINT_FVC2004_IMPULSE_REPAIR=$<BOOL:${FINGERPRINT_FVC2004_IMPULSE_REPAIR}>
+        FINGERPRINT_FVC2004_STABLE_ROI=$<BOOL:${FINGERPRINT_FVC2004_STABLE_ROI}>
         FINGERPRINT_ADAPTIVE_MEDIAN_CUTOFF=${FINGERPRINT_ADAPTIVE_MEDIAN_CUTOFF}
         FINGERPRINT_RIDGE_COHERENCE_THRESHOLD=${FINGERPRINT_RIDGE_COHERENCE_THRESHOLD}
         FINGERPRINT_RIDGE_GATE=$<STREQUAL:${FINGERPRINT_EXPERIMENT_FVC2002},coherence>

@@ -1,0 +1,18 @@
+{
+  "reference": "b3528a956c9a5bb1e61b9efceabc78c82c5819b427ac1532e7fa3434ca69891c",
+  "development": [102,104,106,108,110],
+  "validation": "All ten unordered held pairs, eight captures per ID. Train and select cutoffs on the complementary three. Pool the 10 validation folds by condition as in the previous study; also report each fold.",
+  "train_seed": 13513,
+  "development_seeds": [13217,13219],
+  "final_ids": [101,103,105,107,109],
+  "final_seeds": [10501,10513,10529,10531,10559],
+  "primary": ["clean","g5","g20","g40","impulse","speckle","mixed"],
+  "secondary": "Enrollment-only and probe-only g40. Rotation is separate from noise.",
+  "A": "FVC2004 factorial: pretrained or deployed output projection, crossed with identity or rank-16 residual adapter trained using existing native development-templates ordinary recipe (20 steps, original, g40 and mixed). Only four output tensors change. Deployed package with its historical adapter is the independent production reference.",
+  "B": "FVC2002: current preprocessing and deployment adapter. For each branch, fit the leading four orthonormal directions of the uncentered second moment of raw noisy-minus-clean feature vectors, from 24 training captures x six equally weighted conditions. Subtract 0.25 of the projection onto that basis before the existing package adapter. Apply identically to clean and noisy input. No label or ID at inference.",
+  "C": "FVC2000: identity on all primary cells. Compare rebuilt baseline and protected deployment on representative clean and g40 inputs in all three DBs.",
+  "threshold": "Integer KISA score at the crossing on complementary three IDs, current deployment, clean; accepts ties. The repository's discrete EER definition is shared by all arms.",
+  "promotion": "Compare with deployed package. Require clean EER and each development seed's six-condition mean <= reference, at least one strict reduction in clean or overall noise EER and no increase in aggregate primary FA or FR. Numerical tolerance 1e-10 percentage points. Order eligible ties by noise, clean, then fewer operations, then arm name. Final candidate only after native confirmation. No held evaluation for selection.",
+  "final": "If promoted: freeze once, held 93 primary cells and 72540 pairs, full 10-ID separately, report package vs ID-excluded coefficients. If no promotion use the deployed arm=final archived primary results, explicitly labeled.",
+  "goals_pct": {"original":0.5,"bilateral_noise":1.5}
+}

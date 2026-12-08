@@ -1,0 +1,37 @@
+{
+  "arm": "half",
+  "cut": 32,
+  "encode_threshold": 25,
+  "train_ids": [
+    102,
+    104,
+    106,
+    108,
+    110
+  ],
+  "train_seed": 13513,
+  "operating": {
+    "FVC2000_DB3_B": {
+      "package": 833,
+      "fair": 803
+    },
+    "FVC2002_DB2_B": {
+      "package": 743,
+      "fair": 760
+    },
+    "FVC2004_DB1_B": {
+      "package": 855,
+      "fair": 852
+    }
+  },
+  "coefficients": "b92a2167c8476f8d799e7bc41d2b54065e7e1e9b6c76123386093939fcbee6ef",
+  "dll": "fc5e6d13901de786a38097de6af38977f84f6b3bd94baac118a3c83a2ae1fc65",
+  "runtime": "4cb41e89b8bf30578e1dd95e9c40292d61974a4bfcd666409302c4f0c5aa8ce0",
+  "protocol": "e04d99bb3fa56d6db3b1551784dcee2375638a9e63e50158ec5c752bcd757d70",
+  "selection": "edbe66138f0444f00608675bbc097d4749477b17795714a4ff08b7a1632b0281",
+  "decision": "b9e4be804d2e9e77bbc37f829ad691e1b03fab6ccf5931aa19e24d35d1d625d0",
+  "build": "4b31246e100c7e4b8553506b0f82837507620248ec2c62901f936e36d9fd3cee",
+  "generator": "1bb82151c850bcd6d26314f624efc036f27cfe1e75dea3078d5b4336454aebdc",
+  "source": "2908870d9fca8fe6e770c422b0c399f2a27f4175c0e252a32826afd1552c7595",
+  "path": "build\\fvc2004-capture-residual-final\\IndustryAlgorithm.dll"
+}
