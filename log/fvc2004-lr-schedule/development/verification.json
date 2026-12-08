@@ -1,0 +1,14 @@
+{
+    "stage":  "development",
+    "population":  "All 10 fingers, eight impressions per DB",
+    "cells_per_arm":  13,
+    "arm_count":  8,
+    "native_comparisons":  328640,
+    "bytes_per_score_cell":  6320,
+    "score_archive_sha256":  "872622239e69cb67372f77078a6ce01e631a0a16b1a45550cfa61b07dc456771",
+    "selected":  null,
+    "dist_sha256":  "9294c8d4e4217ed4a611a549878337010e4e34a997cf6770d004641abf41274e",
+    "protocol_sha256":  "c4b7cc707035e4544c00a8340b3b673e427d3e9c1a1716fffc13b215a44a5a03",
+    "training_trace_steps":  140,
+    "batch_sha256":  "cbd6a87c7e9f4aca30cd3741deff8a53c0c3b4cc332a142b950bb5e61d6714af"
+}

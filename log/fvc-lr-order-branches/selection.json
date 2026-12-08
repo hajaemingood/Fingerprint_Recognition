@@ -1,0 +1,11 @@
+{
+    "selected":  null,
+    "protocol":  "a52d214439e37602f7de211dcc4a72faa9c2074ff302244d7c79d04d0f767721",
+    "summary":  "7d881dd92269c67f109d037040b93899f73296798c387d707d09e80e0e0e9de0",
+    "native_development_comparisons":  369720,
+    "deployment":  "979ea897c96dfde6bfd03dad1d1189c7dc4bdb2d08b04f179d337d56164467e5",
+    "archives":  {
+                     "04":  "2d3c29224d1ee9f87364f7ac63ee064a2428e1ea6052e04cc53aa8464ff494c2",
+                     "02":  "535f645313bc898e9195e21a4e6061392a18e023a01e7169671ed0fe5c0352ef"
+                 }
+}

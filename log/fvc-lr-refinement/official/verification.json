@@ -1,0 +1,8 @@
+{
+    "arm":  "02-fixed150",
+    "official_pass":  true,
+    "other_db_score_differences":  0,
+    "native_comparisons":  587760,
+    "archive_sha256":  "2797cce6018744bc0cf2b051e9d33b9fee6b99c35b319a880102be1427fc3591",
+    "dll":  "979ea897c96dfde6bfd03dad1d1189c7dc4bdb2d08b04f179d337d56164467e5"
+}

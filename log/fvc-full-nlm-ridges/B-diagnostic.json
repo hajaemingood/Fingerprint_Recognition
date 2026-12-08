@@ -1,0 +1,23 @@
+{
+  "db": "FVC2004_DB1_B",
+  "original_pairs": 3160,
+  "supported": 3155,
+  "eligible_genuine": 34,
+  "matched_genuine": 34,
+  "genuine_gain": 0.1696773338861436,
+  "impostor_gain": 0.1819051251207527,
+  "gain_difference": -0.012227791234609098,
+  "superiority": 0.4466834635952283,
+  "center": 0.07595815429622284,
+  "evidence_pass": false,
+  "clean_fa": 27,
+  "clean_fa_102_106": 18,
+  "clean_fr": 12,
+  "clean_fr_107": 7,
+  "helper_sha256": "e7f63f21630dac586182a8ba7b5b084f8aedc5fbf8789ac3317ebcc4da6991d5",
+  "protocol": "d880ecef0e8dcb067c898205be2509345ae4372200e560e898c9a67538327a5a",
+  "descriptor_ms_median": 1.8097999854944646,
+  "descriptor_ms_p95": 3.246879982179962,
+  "compare_ms_median": 0.16769999638199806,
+  "compare_ms_p95": 0.2979199984110892
+}

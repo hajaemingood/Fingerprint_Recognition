@@ -5,7 +5,7 @@
       "name": "Fingerprint evaluation (GDB)",
       "type": "cppdbg",
       "request": "launch",
-      "program": "${workspaceFolder}/dist/fingerprint_compare.exe",
+      "program": "${workspaceFolder}/build/local-demo/fingerprint_compare.exe",
       "cwd": "${workspaceFolder}",
       "MIMode": "gdb",
       "miDebuggerPath": "C:\\msys64\\ucrt64\\bin\\gdb.exe",

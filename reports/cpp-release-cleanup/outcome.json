@@ -1,0 +1,9 @@
+{
+    "removed_targets":  16,
+    "removed_files":  12231,
+    "removed_logical_bytes":  838237629,
+    "binary_patch_bytes":  558431,
+    "patch_sha256":  "853c993a61b2688742700b387c779e23842761404a5b6787a180b3e72e517d5d",
+    "restored_dll_sha256":  "162482ecef17747235baad8e4d768289b5af713732d14f4ef36716dd83e06f43",
+    "base_dll_sha256":  "9294c8d4e4217ed4a611a549878337010e4e34a997cf6770d004641abf41274e"
+}

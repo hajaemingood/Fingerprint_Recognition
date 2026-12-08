@@ -1,0 +1,8 @@
+{
+  "baseline_sha256": "9294c8d4e4217ed4a611a549878337010e4e34a997cf6770d004641abf41274e",
+  "rates_in_run_order": ["cosine-high","0.00165","0.003","step","linear","cosine","0.0003","0.0001"],
+  "scope": "Retrospective all-DB review of the two most recent fixed-rate and scheduled FVC2004 rank-16 adapter studies. Deduplicate by previously recorded DLL SHA-256. Fixed 0.001 is bit-identical to dist. No coefficient learning or threshold selection.",
+  "official": {"dbs":["FVC2000_DB3_B","FVC2002_DB2_B","FVC2004_DB1_B"],"seeds":[10501,10513,10529,10531,10559],"conditions":["g5","g20","g40","impulse","speckle","mixed"],"thresholds":[0.833,0.743,0.855],"ids":"101-110, shots 1-8, all 240 originals. Training and testing reuse original captures.","pairs_per_cell":3160,"cells":93},
+  "review": "Compare every frozen binary on every official cell, including development failures per user request. Recompute each baseline score digest against the published reference. Require unchanged pair scores on both unaffected DBs, lower FVC2004 clean EER, no higher FVC2004 mean bilateral noise EER, fixed FA and FR each no higher than dist, and a development pass for a replacement recommendation. Descriptive comparison of several previously evaluated candidates on the same benchmark is not independent confirmation. No change to dist.",
+  "measurement": "Direct native KISA_Compare for every unique binary on every pair. Verify each TIFF and cached template by SHA-256; spot check both extraction APIs on one original and one g40 capture per DB per binary. Compute EER within cell and average equally over seeds, noise conditions, DBs."
+}

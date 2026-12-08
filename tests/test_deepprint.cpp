@@ -13,6 +13,7 @@
 #include <algorithm>
 #include <array>
 #include <cmath>
+#include <cstring>
 #include <filesystem>
 #include <fstream>
 #include <iostream>
@@ -161,16 +162,42 @@ int wmain(int argc, wchar_t** argv)
             fingerprint::Features embedding{};
             if (KISA_Enroll(type, pixels.data(), enrolled.data(), &enrollSize, &errorCode, message) != 1
                 || KISA_Attempt(type, pixels.data(), probe.data(), &attemptSize, &errorCode, message) != 1
-                || enrollSize != 2056 || attemptSize != enrollSize
+                || attemptSize != enrollSize
                 || !std::equal(enrolled.begin(), enrolled.begin() + enrollSize, probe.begin())
                 || KISA_Compare(enrolled.data(), probe.data(), &score, &errorCode, message) != 1
                 || score != 1.0) {
                 throw std::runtime_error("DeepPrint KISA round trip failed: " + std::string(message));
             }
 
+            auto* primary = enrolled.data();
+            if (type == 3 && FINGERPRINT_RELEASE_ENVELOPE) {
+                const int first = enrolled[6], second = enrolled[7];
+                if (std::memcmp(primary, "DPMR", 4) || enrolled[4] != 1 || enrolled[5] != 3
+                    || first < 1 || first > 2 || second < 1 || second > 2
+                    || enrollSize != 24 + (first + second) * 2056
+                    || std::memcmp(primary + 8, "DPRC", 4))
+                    throw std::runtime_error("Invalid FVC2004 reflection envelope");
+                // The original orientation can also be stored by either older template generation.
+                for (int offset : {8, 16}) {
+                    auto* legacy = enrolled.data() + offset;
+                    if (KISA_Compare(legacy, probe.data(), &score, &errorCode, message) != 1 || score != 1.0 ||
+                        KISA_Compare(probe.data(), legacy, &score, &errorCode, message) != 1 || score != 1.0)
+                        throw std::runtime_error("FVC2004 mixed-generation comparison failed");
+                }
+                // A valid outer header must not conceal a corrupted inner sensor identifier.
+                const auto innerSensor = probe[16 + 5];
+                probe[16 + 5] = 1;
+                if (KISA_Compare(enrolled.data(), probe.data(), &score, &errorCode, message) != 0 ||
+                    errorCode != 4 || score != 0.0)
+                    throw std::runtime_error("Invalid nested FVC2004 sensor was accepted");
+                probe[16 + 5] = innerSensor;
+                primary += 16; // Original orientation, unrepaired sensor template.
+            } else if (enrollSize != 2056) {
+                throw std::runtime_error("Unexpected sensor template size");
+            }
 #if FINGERPRINT_SENSOR_FUSION
             int sensor = 0;
-            if (!fingerprint::decodeSensorTemplate(enrolled.data(), embedding, sensor) || sensor != type) {
+            if (!fingerprint::decodeSensorTemplate(primary, embedding, sensor) || sensor != type) {
 #else
             if (!fingerprint::decodeTemplate(enrolled.data(), embedding)) {
 #endif

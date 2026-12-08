@@ -51,6 +51,7 @@ extern "C"
     Handle THSTorch_float32_to_scalar(float);
     void THSTorch_dispose_scalar(Handle);
     Handle THSNN_AdamW_ctor(const Handle *, int, double, double, double, double, double, bool);
+    void THSNN_AdamW_set_lr(Handle, double);
     void THSNN_Optimizer_zero_grad(Handle);
     Handle THSNN_Optimizer_step(Handle, Handle (*)());
     void THSNN_Optimizer_dispose(Handle);
@@ -209,6 +210,11 @@ class AdamW
             h.push_back(t.h());
         optimizer.reset(THSNN_AdamW_ctor(h.data(), int(h.size()), lr, .9, .999, 1e-8, 1e-4, false),
                         THSNN_Optimizer_dispose);
+        check();
+    }
+    void setLearningRate(double lr)
+    {
+        THSNN_AdamW_set_lr(optimizer.get(), lr);
         check();
     }
     void clear()

@@ -13,7 +13,7 @@ Windows x64 발표본 `ft-ordinary-gate`에서 등록 영상이 템플릿이 되
 | Model Training | `deepprint_train.exe`, [학습 진입점](../tools/deepprint/train_main.cpp), [학습 연산](../tools/deepprint/training.cpp) | 기준 모델 + FVC + 분할 → 후보 파라미터, ONNX, 검증 CSV | 특징 추출에는 ORT, 역전파에는 네이티브 LibTorchSharp·LibTorch CPU |
 | Research | `deepprint_research.exe`, [실험 진입점](../tools/deepprint/research_main.cpp), [공통 데이터·추론](../tools/deepprint/research_data.cpp) | 영상·쌍·분할·모델 → 캐시, 전처리 비교, ONNX/KISA 대조 | ORT, TIFF 로더, 모드에 따라 시험 대상 DLL |
 | Evaluation | `fingerprint_compare.exe`, [GUI](../app/comparison_window.cpp), [비교·통계·보고서](../app/fingerprint_image.cpp) | x64 DLL + DB + 비교 규칙 → 쌍별 결과, 지표, HTML/RTF와 SVG | Win32, WIC, 공개 KISA 함수 |
-| 일괄 평가 | `augment_fvc`, `evaluate_noise`, `tune_weights`, [영상 증강](../tools/noise/), [평가 도구](../tools/evaluation/) | 원본·변형·저장 템플릿 → 조건별 성능과 가중치 비교 | [FVC/TIFF 공통 코드](../tools/fvc/), [검증 지표](../tools/evaluation/verification_metrics.cpp) |
+| 일괄 평가 | `verify_fvc`(공식 전체 10-ID), `augment_fvc`, `evaluate_noise`, `tune_weights`(연구용), [영상 증강](../tools/noise/), [평가 도구](../tools/evaluation/) | 원본·변형·저장 템플릿 → 조건별 성능과 가중치 비교 | [FVC/TIFF 공통 코드](../tools/fvc/), [검증 지표](../tools/evaluation/verification_metrics.cpp) |
 
 [include](../include/)는 ABI와 센서 규격, [src](./)는 DLL 및 [증강 조건 데이터](experiments/fvc_augmentation.json), [app](../app/)은 GUI, [tools](../tools/)는 오프라인 실행 파일을 담는다. [data/fvc](../data/fvc/)는 실험 원본, [tests](../tests/)와 [fixtures](../tests/fixtures/deepprint/)는 검증 코드와 독립 기준 벡터다. [log](../log/)는 분할·시험 성적, [reports](../reports/)는 생성된 보고서, [reference](../reference/)는 과제·원본 자료, [archive](../archive/)는 이전 산출물이다. 기본 빌드와 의존성은 `build/`, 배포 파일은 `dist/`, 발표용 모델은 `models/release/`, 실험 자료는 `experiments/`에 둔다. [CMakeLists.txt](../CMakeLists.txt)에서 GUI, DeepPrint DLL, 연구 도구를 별도 타깃으로 구성하며 [프리셋](../CMakePresets.json)이 빌드 구성을 정한다.
 
@@ -89,7 +89,7 @@ sequenceDiagram
 | 19. Weighted fusion | [`fuseBranchScores`](matching/fingerprint_matcher.cpp) | `BranchSimilarities`와 질감 비중 → `0.22 × texture + 0.78 × minutiae` |
 | 20. 점수 반환 | [`KISA_Compare`](api/kisa_api.cpp) | 가중합 → `double* score`에 0.001 단위 기록. GUI가 반환 점수에 판정 기준 적용 |
 
-두 함수의 연결부를 보면 세부 구현을 찾기 쉽다. 첫 블록은 [`extractFeatures`](feature/deepprint_extractor.cpp)의 전처리·추론 호출이고, 두 번째는 [`KISA_Compare`](api/kisa_api.cpp)의 마지막 계산이다.
+첫 블록은 전처리·추론 호출을 요약한다. 두 번째는 각 방향의 두 센서 템플릿을 디코딩한 뒤 수행하는 비교다. 센서가 같으면 각 임베딩에 해당 센서의 rank-16 보정기를 적용하고 질감·특징점 코사인 점수를 결합한다. FVC2004는 이 비교를 복원·반전 분기에 재사용한다. [추출](feature/deepprint_extractor.cpp) · [센서별 정합](matching/sensor_matcher.cpp) · [복원·반전 템플릿 형식](feature/fvc2004_template.h) · [분기 결합과 KISA 반환값](api/kisa_api.cpp)
 
 ```cpp
 auto input = preprocessDeepPrint(image, format, deepPrintPreprocessingForType(iType, FINGERPRINT_FVC2004_ROI));
@@ -97,7 +97,7 @@ runtime().extract(input, features);
 ```
 
 ```cpp
-const double similarity = fingerprint::compareFeatures(enrolled, probe);
+const double similarity = fingerprint::compareSensorFeatures(enrolled, gallerySensor, probe, probeSensor);
 *score = std::round(similarity * 1000.0) / 1000.0;
 ```
 
@@ -721,7 +721,7 @@ GUI의 다섯 페이지를 따라가면 **① 실험 설정**이 DLL·DB·정답
 | 모델 로딩 | 빌드 시 선택한 ONNX 전체를 Windows RCDATA 리소스에 포함한다. 첫 특징 추출 시 리소스의 주소와 바이트 수로 ORT 세션을 만든다. [리소스](feature/deepprint_model.rc.in) · [로딩 코드](feature/deepprint_extractor.cpp) |
 | 모델 / Fine-tuning | `ft-ordinary-gate`. `sensor-hard-gate`에서 시작해 3개 DB의 240장으로 최종 투영층 두 개를 20스텝 더 학습했다. [빌드 시 복원](../tools/deepprint/prepare-release-model.ps1) · [학습과 실측](../log/gate-finetune/RESULTS.md) |
 | 입출력 | `image`와 `study_mask` 각각 `float32[1,1,299,299]` → `embedding float32[1,512]`, Texture 256 + Minutiae 256. [추론기](feature/deepprint_extractor.cpp) |
-| 템플릿 | 센서 식별자를 포함한 v3 헤더 8바이트와 float 512개로 총 2,056바이트다. [형식](feature/sensor_template.h) |
+| 템플릿 | 기본 센서 프레임은 v3 헤더 8바이트와 float 512개로 총 2,056바이트다. FVC2004는 원래 방향과 반전 방향의 프레임을 DPMR에 담는다. 각 방향의 DPRC에는 원본 프레임과 필요 시 흑백 점 복원 프레임을 저장한다. [형식](feature/sensor_template.h) |
 | FVC2000 | 전체 프레임, 흰 패딩, AA bilinear |
 | FVC2002 | 3×3 중값 필터 → 공통 패딩·리사이즈 → 추론 시 융선 방향 일관성으로 전경 보정 |
 | FVC2004 | 16×16 블록 전경, ROI 여백 각 방향 20% → 공통 패딩·리사이즈 → 전경 중심 절반 이동. [추출기](feature/deepprint_extractor.cpp) · [정렬](feature/deepprint_alignment.cpp) |

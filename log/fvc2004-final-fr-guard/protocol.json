@@ -1,0 +1,77 @@
+{
+  "study": "Last FVC2004 operating-point experiment",
+  "status": "planned",
+  "new_training_runs": 1,
+  "baseline": {
+    "dll": "dist/IndustryAlgorithm.dll",
+    "sha256": "979ea897c96dfde6bfd03dad1d1189c7dc4bdb2d08b04f179d337d56164467e5",
+    "official_reference": "log/fvc-lr-refinement/deployment/cells.csv"
+  },
+  "hypothesis": "Penalizing rejection of genuine training pairs that dist accepts can preserve the EER gains of 04-minutia130 while removing its fixed-point false-reject regression.",
+  "controls": [
+    "current dist",
+    "04-minutia130 (same training with auxiliary weight zero; existing coefficients and development scores)"
+  ],
+  "training": {
+    "db": "FVC2004_DB1_B",
+    "backbone": "frozen",
+    "adapter": "same rank-16 residual adapter as 04-minutia130, from the same initialization",
+    "texture_lr": 0.001,
+    "minutia_lr": 0.0013,
+    "steps": 20,
+    "main_triplets_per_step": 4,
+    "initialization_seed": 104,
+    "sampling_seed": 5123,
+    "noise_seed": 13513,
+    "matching_texture_weight": 0.22,
+    "aux_pairs": "From original, bilateral g40 and bilateral mixed training images only. For each condition enumerate 280 within-finger different-impression pairs. Filter by native dist integer score >=855. Sort by ascending score then canonical pair index for ties, take one pair per condition at each of 20 steps in that order; cycle only if fewer than 20 accepted pairs. If a condition has no accepted pair, report setup failure. Use no development or official scores to choose pairs.",
+    "score": "s is the candidate forward KISA score on the [0,1] scale using actual enrollment and probe templates. Preserve branch weights, impulse repair choices, original/reflected fusion, clamp and rounding. Backpropagate through the selected score branches, straight-through only for rounding. Compare forward values with native KISA on the training pairs at both available control coefficients, before candidate training. Require zero mismatched integer scores.",
+    "loss": "L = existing triplet loss + existing 0.05 drift penalty + mean(max(0,0.856-s)) over the three auxiliary pairs per step. Auxiliary weight 1.0, fixed one-score-point buffer above acceptance threshold 0.855. No LR, loss-weight, margin or checkpoint search. Compare zero-weight path to archived 04-minutia130 coefficients; preserve main batch order and optimizer moments. Record hinge activations by condition and step."
+  },
+  "development": {
+    "ids": "all ten, 101-110, 8 images each",
+    "seeds": [
+      13217,
+      13219
+    ],
+    "conditions": [
+      "g5",
+      "g20",
+      "g40",
+      "impulse",
+      "speckle",
+      "mixed"
+    ],
+    "direction": "bilateral",
+    "fixed": 0.855,
+    "comparisons_per_arm": 41080,
+    "rule": "Compare native scores against dist. Clean EER strictly lower; six-condition noise average at each development seed no higher; aggregate original + 12 noisy cells FA <= 282 and FR <= 333. Use full precision. Reference clean 1.408730158730159%, seed noise means 2.38756613756614% and 2.22676917989418%. Report newly rejected, recovered and overlap with former errors, plus clean/mixed/speckle separately."
+  },
+  "official": {
+    "when": "only if candidate passes development, freeze software, DLL, runtime, coefficients and thresholds before scoring",
+    "dbs": [
+      "FVC2000_DB3_B",
+      "FVC2002_DB2_B",
+      "FVC2004_DB1_B"
+    ],
+    "fixed": [
+      0.833,
+      0.743,
+      0.855
+    ],
+    "seeds": [
+      10501,
+      10513,
+      10529,
+      10531,
+      10559
+    ],
+    "population": "all 240 originals and manifest-derived images",
+    "cells": 93,
+    "pairs_per_cell": 3160,
+    "comparisons_per_dll": 293880,
+    "gate": "All score checks against dist use the same images/pairs. FVC2004 clean EER strictly improves; bilateral six-condition macro EER, aggregate FA and FR must not increase. Zero changed scores in FVC2000/FVC2002 (195920 comparisons total), zero extraction/comparison failures. Verify existing/new template compatibility both ways on FVC2004. Report official three-DB macro clean <0.5%, noise <1.5%, and FVC2004 clean <1% separately."
+  },
+  "stop": "Stop after this single recipe regardless of outcome. If development fails, close with the last verified release results and failure counts. If official checks fail, keep release; if passed, archive and recommend the candidate. Deployment requires separate approval. Original identities/images recur across training and evaluation and official noise seeds have historical use.",
+  "artifacts": "Save source/build and asset hashes, fixed batch selection and per-step loss, all cell EER and thresholds, FA/FR/FAR/FRR, pair-score digests, changed pairs and final decision. Reuse hash-matched templates, one shared scratch build; preserve dist."
+}

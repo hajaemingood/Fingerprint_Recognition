@@ -1,0 +1,25 @@
+{
+  "baseline_sha256":"9294c8d4e4217ed4a611a549878337010e4e34a997cf6770d004641abf41274e",
+  "rates_in_run_order":["0.001","04-fixed115","04-fixed130","04-fixed145","04-high12","04-high16","04-high20","04-cos130","02-fixed080","02-fixed090","02-fixed110","02-fixed130","02-fixed150"],
+  "dbs":{"04":"FVC2004_DB1_B","02":"FVC2002_DB2_B"},
+  "recipes":[
+    {"id":"04-control","sensor":"04","start":0.001,"end":0.001,"steps":20},
+    {"id":"04-fixed115","sensor":"04","start":0.00115,"end":0.00115,"steps":20},
+    {"id":"04-fixed130","sensor":"04","start":0.00130,"end":0.00130,"steps":20},
+    {"id":"04-fixed145","sensor":"04","start":0.00145,"end":0.00145,"steps":20},
+    {"id":"04-high12","sensor":"04","start":0.003,"end":0.0003,"steps":12},
+    {"id":"04-high16","sensor":"04","start":0.003,"end":0.0003,"steps":16},
+    {"id":"04-high20","sensor":"04","start":0.003,"end":0.0003,"steps":20},
+    {"id":"04-cos130","sensor":"04","start":0.0023,"end":0.0003,"steps":20},
+    {"id":"02-control","sensor":"02","start":0.001,"end":0.001,"steps":60},
+    {"id":"02-fixed080","sensor":"02","start":0.0008,"end":0.0008,"steps":60},
+    {"id":"02-fixed090","sensor":"02","start":0.0009,"end":0.0009,"steps":60},
+    {"id":"02-fixed110","sensor":"02","start":0.0011,"end":0.0011,"steps":60},
+    {"id":"02-fixed130","sensor":"02","start":0.0013,"end":0.0013,"steps":60},
+    {"id":"02-fixed150","sensor":"02","start":0.0015,"end":0.0015,"steps":60}
+  ],
+  "training":"Frozen rank-16 per-sensor AdamW adapter. Historical seed 13513; init 104, shuffle 5123, four triplets per step. FVC2004 original mixed training, FVC2002 original 60-step continued path. Reproduce each control's complete packaged coefficients. All cosine schedules use the original 20-step horizon, including both endpoints. Shorter checkpoints stop at update 12/16 of that same history. Preserve optimizer moments. No retraining on official seeds.",
+  "development":{"seeds":[13217,13219],"conditions":["g5","g20","g40","impulse","speckle","mixed"],"fixed":{"04":0.855,"02":0.743},"population":"all ten IDs 101-110 x eight impressions, one original and 12 bilateral noise cells per sensor; 280 genuine and 2880 impostor per cell"},
+  "selection":"All native scores. For the modified sensor require strictly lower clean EER, no higher 6-mode EER at either development seed, and no more aggregate FA or FR at its fixed release threshold. Among passes pick one single-sensor candidate by largest noise EER reduction (delta vs its own baseline), then largest clean reduction, then protocol order. No combinations. Do not adjust thresholds or reselect after official scores.",
+  "official":{"dbs":["FVC2000_DB3_B","FVC2002_DB2_B","FVC2004_DB1_B"],"seeds":[10501,10513,10529,10531,10559],"fixed":[0.833,0.743,0.855],"rule":"Only the single development winner and current dist. 93 cells each x 3160 actual KISA_Compare calls. Zero changed scores on the two untouched DBs, target clean improves, bilateral mean and fixed FA/FR each do not increase. Dist requires separate approval to replace."}
+}

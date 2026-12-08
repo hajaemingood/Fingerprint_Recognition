@@ -1,0 +1,13 @@
+{
+  "baseline_sha256": "9294c8d4e4217ed4a611a549878337010e4e34a997cf6770d004641abf41274e",
+  "optimizer": "AdamW",
+  "rates_in_run_order": ["0.001", "0.0001", "0.0003", "0.003"],
+  "only_change": "FVC2004 mixed rank-16 sensor adapter learning rate. Keep the deployed extraction and reflection matcher.",
+  "training": {"bank": "experiments/noisy-kisa/all-sensor-60/FVC2004_DB1_B", "seed": 13513, "initialization": 104, "sampling": 5123, "steps": 20, "triplets_per_batch": 4, "clean_triplets": 3, "noisy_triplets": 1, "ids": "101-110, eight captures each, identical to deployed training"},
+  "baseline_gate": "0.001 must reproduce the original FVC2004 coefficient values, complete package header, DLL hash and published clean per-pair score digest.",
+  "development": {"db": "FVC2004_DB1_B", "ids": "all 10", "seeds": [13217,13219], "modes": ["clean","g5","g20","g40","impulse","speckle","mixed"], "pairs_per_cell": 3160, "threshold": 0.855},
+  "promotion": "Against 0.001: strictly lower clean EER; no higher pooled six-condition mean at either development seed; total fixed-point false accepts and false rejects (clean once plus all 12 bilateral noise cells) each no higher. Ties in clean EER across qualifying candidates: lower overall noise EER, then lower LR.",
+  "official": {"ids": "all 10", "dbs": ["FVC2000_DB3_B","FVC2002_DB2_B","FVC2004_DB1_B"], "thresholds": [0.833,0.743,0.855], "seeds": [10501,10513,10529,10531,10559], "cells": 93, "pairs": 293880, "regression": "zero pair differences in FVC2000 and FVC2002. FVC2004 lower clean EER; no increase in mean noise EER, fixed FA or FR. No selection on official seeds."},
+  "measurement": "Native KISA_Compare on every pair. Extractor unchanged: verify existing templates by SHA-256 or extract from manifest-checked TIFFs, validate representative enrollment/probe with each binary. Published cells also verify all baseline score digests. Same original captures used for training and evaluation; conclusions limited to these databases.",
+  "no_promotion": "Keep dist, report development measurements and previous official full-population baseline. Do not evaluate rejected rates on the final noise seeds."
+}

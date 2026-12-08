@@ -1,0 +1,27 @@
+{
+    "selected":  null,
+    "failures":  [
+                     "fr"
+                 ],
+    "clean_delta_pp":  -0.16121031746031811,
+    "noise_delta_pp":  -0.19717261904761951,
+    "fa_delta":  -42,
+    "fr_delta":  19,
+    "db":  "FVC2004_DB1_B",
+    "development_sha256":  "fbab8e0a879e70ef31614df83f0012ca44d34a20e1b81787aa199f3cbb1517ae",
+    "score_archive_sha256":  "81a562ff8982a1f9e86f63401d67832abb50ba4a922b1bdd2997718869c2e022",
+    "protocol":  "f1910d0397ba2c173378e46fe0e312f62ddbcabcc1c30a5f4fe7916dcb948845",
+    "build":  {
+                  "dll":  "e965c084749adc274aa6c03d381ac5df874cc5d61cac8de647d4dd17d2c72ec9",
+                  "runtime":  "4cb41e89b8bf30578e1dd95e9c40292d61974a4bfcd666409302c4f0c5aa8ce0",
+                  "coefficients":  "b6fd548d9c60a3d264df052d5f2b10ebcc8a6a8a4652092384d95aa263dbb34f",
+                  "protocol":  "f1910d0397ba2c173378e46fe0e312f62ddbcabcc1c30a5f4fe7916dcb948845",
+                  "build_options":  "log/fvc2004-reflection-typicality/frozen.json",
+                  "source":  "d90ba242161f7363d6a520d515608686435ea75c71a44b2c4d9412968fd69055"
+              },
+    "thresholds":  [
+                       0.833,
+                       0.743,
+                       0.855
+                   ]
+}

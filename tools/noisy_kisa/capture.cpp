@@ -2,7 +2,7 @@
 #include "fvc_dataset.h"
 #include "tiff_image.h"
 #include "image_transform.h"
-#include "gaussian_noise.h"
+#include "../noise/official_noise.h"
 #include "id_noise.h"
 #include "kisa_library.h"
 #include "onnx_model.h"
@@ -53,25 +53,12 @@ void transform(fvc::GrayImage &image, const std::string &name, std::uint64_t see
                 image.pixels[y * image.width + x] = int(x) < dx ? 255 : original[y * image.width + x - dx];
         return;
     }
-    std::mt19937_64 rng(seed);
-    std::uniform_real_distribution<double> unit(0, 1);
-    std::normal_distribution<double> normal(1, .15);
-    for (auto &p : image.pixels) {
-        double v = p;
-        if (name == "impulse") {
-            double u = unit(rng);
-            if (u < .02)
-                v = 0;
-            else if (u < .04)
-                v = 255;
-        } else if (name == "speckle")
-            v *= normal(rng);
-        else if (name == "contrast")
-            v = 127.5 + 1.1 * (v - 127.5);
-        else
-            throw std::runtime_error("Unknown transform " + name);
-        p = static_cast<unsigned char>(std::clamp(std::lround(v), 0L, 255L));
+    if (name == "contrast") {
+        for (auto& p : image.pixels)
+            p = static_cast<unsigned char>(std::clamp(std::lround(127.5 + 1.1 * (p - 127.5)), 0L, 255L));
+        return;
     }
+    fvc::applyOfficialNoise(image.pixels, name, seed);
 }
 void images(const std::vector<int> &seeds, const std::string &manifestName, bool stress = false) {
     auto samples = fvc::scanDataset(source);

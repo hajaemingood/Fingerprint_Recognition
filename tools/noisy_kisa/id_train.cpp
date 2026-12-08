@@ -1,10 +1,12 @@
 #include "bank.h"
+#include "branch_training.h"
 #include "training.h"
 #include <bitset>
 #include <cstring>
 #include <iomanip>
 #include <iostream>
 #include <numeric>
+#include <optional>
 #include <set>
 
 using namespace research;
@@ -477,7 +479,11 @@ Tensor templateBank(const fs::path& file) {
 void trainSensorAdapter(const fs::path& model, const fs::path& banks, const fs::path& output,
                         bool continuation = false, int heldFold = -1, int heldTrialSteps = 0,
                         bool compareStrongMining = false, unsigned heldIds = 0,
-                        bool useTemplates = false, bool rotatePositive = false) {
+                        bool useTemplates = false, bool rotatePositive = false,
+                        double learningRate = .001, bool mixedOnly = false,
+                        const std::vector<double>& schedule = {},
+                        std::optional<double> minutiaRate = std::nullopt,
+                        const AuxiliaryLoss& auxiliary = {}) {
     THSTorch_set_num_threads(2);
     const Weights weights(model);
     const auto get = [&](const char* name) {
@@ -518,6 +524,7 @@ void trainSensorAdapter(const fs::path& model, const fs::path& banks, const fs::
         ? std::vector<std::string>{"continued", "held-control", "reverse-control"}
         : std::vector<std::string>{"clean", "mixed"};
     if (heldFold >= 0 || heldIds != 0) arms = {"continued"};
+    if (mixedOnly) arms = {continuation ? "continued" : "mixed"};
     if (compareStrongMining)
         arms = heldIds ? std::vector<std::string>{"continued", "exposure"}
                        : std::vector<std::string>{"exposure", "mined"};
@@ -527,10 +534,30 @@ void trainSensorAdapter(const fs::path& model, const fs::path& banks, const fs::
         config.rank = 16;
         std::mt19937 initial(104), rng(5123);
         Tail tail(weights, config, initial);
-        AdamW optimizer(tail.parameters(), .001);
+        const auto branchParameters = [&](const std::string& branch) {
+            return std::vector<Tensor>{tail.updates().at(branch + ".down"), tail.updates().at(branch + ".up")};
+        };
+        AdamW optimizer(minutiaRate ? branchParameters(branches[0]) : tail.parameters(), learningRate);
+        std::optional<AdamW> minutiaOptimizer;
+        if (minutiaRate) minutiaOptimizer.emplace(branchParameters(branches[1]), *minutiaRate);
+        std::ofstream batchLog;
+        if (mixedOnly) {
+            batchLog.exceptions(std::ios::badbit | std::ios::failbit);
+            batchLog.open(output / "batches.csv");
+            batchLog << "step,slot,anchor_index,positive_index,negative_index,noisy\n";
+        }
         auto anchors = trainingImages;
         std::shuffle(anchors.begin(), anchors.end(), rng);
-        const int steps = heldFold >= 0 || heldIds != 0 ? heldTrialSteps : (continuation ? 60 : 20);
+        const int steps = !schedule.empty() ? static_cast<int>(schedule.size()) :
+            (heldFold >= 0 || heldIds != 0 ? heldTrialSteps : (continuation ? 60 : 20));
+        std::ofstream trace;
+        if (!schedule.empty()) {
+            trace.exceptions(std::ios::badbit | std::ios::failbit);
+            trace.open(output / "steps.csv");
+            trace << "step,learning_rate,loss_before_update";
+            if (minutiaRate) trace << ",minutia_learning_rate";
+            trace << '\n' << std::setprecision(17);
+        }
         for (int step = 0; step < steps; ++step) {
             if (step == 20 && continuation && arm != "continued") {
                 const auto dev = study::development(study::databases[1]);
@@ -558,14 +585,20 @@ void trainSensorAdapter(const fs::path& model, const fs::path& banks, const fs::
                     return choose(eligible);
                 };
                 const auto& positiveBank = noisy ? mixed : (rotatePositive && k == 1 ? rotated : clean);
-                p.push_back(select(positiveBank, {pick(positives[i])}));
+                const auto positiveIndex = pick(positives[i]);
+                p.push_back(select(positiveBank, {positiveIndex}));
                 const auto& negativeOrder = noisy && arm == "mined" ? strongNegatives[i] : negatives[i];
                 const auto& negativeBank = noisy ? (arm == "exposure" || arm == "mined" ? strong : mixed) : clean;
-                n.push_back(select(negativeBank, {pick(negativeOrder)}));
+                const auto negativeIndex = pick(negativeOrder);
+                n.push_back(select(negativeBank, {negativeIndex}));
+                if (mixedOnly)
+                    batchLog << step + 1 << ',' << k << ',' << i << ',' << positiveIndex << ','
+                             << negativeIndex << ',' << noisy << '\n';
             }
             Inputs input{};
             input.embed = cat({cat(a, 0), cat(p, 0), cat(n, 0)}, 0);
             optimizer.clear();
+            if (minutiaOptimizer) minutiaOptimizer->clear();
             const auto y = tail.predict(input, 1.);
             const auto anchor = y.slice(0, 0, batch);
             const auto positive = y.slice(0, batch, 2 * batch);
@@ -573,11 +606,19 @@ void trainSensorAdapter(const fs::path& model, const fs::path& banks, const fs::
             const auto triplet = mean(relu(number(.12f) + similarity(anchor, negative, .22)
                                           - similarity(anchor, positive, .22)));
             const auto drift = y - input.embed;
-            const auto loss = triplet + mean(sum1(drift * drift)) * .05f;
+            auto loss = triplet + mean(sum1(drift * drift)) * .05f;
+            if (auxiliary) loss = loss + auxiliary(tail, step);
             if (!std::isfinite(loss.values().at(0))) throw std::runtime_error("Nonfinite adapter loss");
             THSTensor_backward(loss.h());
             check();
+            if (!schedule.empty()) {
+                optimizer.setLearningRate(schedule[step]);
+                trace << step + 1 << ',' << schedule[step] << ',' << loss.values().at(0);
+                if (minutiaRate) trace << ',' << *minutiaRate;
+                trace << '\n';
+            }
             optimizer.step();
+            if (minutiaOptimizer) minutiaOptimizer->step();
         }
         std::ofstream header(output / (std::string(arm) + ".h"));
         header << "#pragma once\nnamespace fingerprint {\n"
@@ -667,9 +708,56 @@ void compareTextureWidths(const fs::path& checkpoint, const fs::path& bank, cons
     if (!out) throw std::runtime_error("Cannot save texture scores");
 }
 
+void trainMixedBranches(const fs::path& model, const fs::path& banks, const fs::path& output,
+                        double textureRate, double minutiaRate, const AuxiliaryLoss& auxiliary) {
+    trainSensorAdapter(model, banks, output, false, -1, 0, false, 0, false, false,
+                       textureRate, true, std::vector<double>(20, textureRate), minutiaRate, auxiliary);
+}
+
+#ifndef FVC_SENSOR_TRAINING_LIBRARY
 int main(int argc, char **argv) {
     try {
         const auto directory = study::root / "refinement";
+        const std::string command = argc > 1 ? argv[1] : "";
+        if (argc == 7 && command == "mixed-adapter-branches") {
+            const auto parseRate = [](const std::string& arg) {
+                size_t end = 0;
+                const double value = std::stod(arg, &end);
+                if (end != arg.size() || !std::isfinite(value) || value <= 0)
+                    throw std::runtime_error("Expected a positive finite learning rate");
+                return value;
+            };
+            const double textureRate = parseRate(argv[5]);
+            trainMixedBranches(argv[2], argv[3], argv[4], textureRate, parseRate(argv[6]));
+            return 0;
+        }
+        if (argc == 6 && (command == "mixed-adapter-schedule" || command == "mixed-adapter-prefix" ||
+                          command == "continued-adapter-schedule")) {
+            std::ifstream input(argv[5]);
+            const bool continuation = command == "continued-adapter-schedule";
+            const size_t expected = continuation ? 60 : 20;
+            std::vector<double> rates;
+            while (input >> std::ws && input.peek() != std::char_traits<char>::eof()) {
+                double rate = 0.;
+                if (!(input >> rate) || !std::isfinite(rate) || rate <= 0)
+                    throw std::runtime_error("Expected finite positive learning rates");
+                rates.push_back(rate);
+                if (rates.size() > expected) throw std::runtime_error("Too many learning rates");
+            }
+            if (rates.empty() || (command != "mixed-adapter-prefix" && rates.size() != expected))
+                throw std::runtime_error("Schedule does not match the selected training recipe");
+            trainSensorAdapter(argv[2],argv[3],argv[4],continuation,-1,0,false,0,false,false,rates.front(),true,rates);
+            return 0;
+        }
+        if (argc == 6 && std::string(argv[1]) == "mixed-adapter-lr") {
+            const std::string input = argv[5];
+            size_t parsed = 0;
+            const double rate = std::stod(input, &parsed);
+            if (parsed != input.size() || !std::isfinite(rate) || rate <= 0)
+                throw std::runtime_error("Expected a positive finite learning rate");
+            trainSensorAdapter(argv[2], argv[3], argv[4], false, -1, 0, false, 0, false, false, rate, true);
+            return 0;
+        }
         if (argc == 8 && std::string(argv[1]) == "development-templates") {
             const unsigned train = std::stoul(argv[5]);
             const int steps = std::stoi(argv[6]);
@@ -908,3 +996,4 @@ int main(int argc, char **argv) {
         return 1;
     }
 }
+#endif

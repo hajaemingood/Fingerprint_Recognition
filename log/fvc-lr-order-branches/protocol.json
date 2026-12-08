@@ -1,0 +1,145 @@
+{
+  "baseline_sha256": "979ea897c96dfde6bfd03dad1d1189c7dc4bdb2d08b04f179d337d56164467e5",
+  "baseline_arm": "release",
+  "reference_file": "tests/fixtures/full-fvc/reference-lr150.csv",
+  "package": "models/release/fvc-benchmark-adapters-lr150.h",
+  "package_sha256": "1c53e235441bd8a017c2a8adc7fc0d39f920125efb0dd8f4fd400db4a334af0a",
+  "dbs": {
+    "02": "FVC2002_DB2_B",
+    "04": "FVC2004_DB1_B"
+  },
+  "recipes": [
+    {
+      "id": "02-control",
+      "sensor": "02",
+      "steps": 60,
+      "stages": [
+        0.0015,
+        0.0015,
+        0.0015
+      ]
+    },
+    {
+      "id": "02-fixed140",
+      "sensor": "02",
+      "steps": 60,
+      "stages": [
+        0.0014,
+        0.0014,
+        0.0014
+      ]
+    },
+    {
+      "id": "02-fixed160",
+      "sensor": "02",
+      "steps": 60,
+      "stages": [
+        0.0016,
+        0.0016,
+        0.0016
+      ]
+    },
+    {
+      "id": "02-desc",
+      "sensor": "02",
+      "steps": 60,
+      "stages": [
+        0.0018,
+        0.0015,
+        0.0012
+      ]
+    },
+    {
+      "id": "02-asc",
+      "sensor": "02",
+      "steps": 60,
+      "stages": [
+        0.0012,
+        0.0015,
+        0.0018
+      ]
+    },
+    {
+      "id": "04-control",
+      "sensor": "04",
+      "steps": 20,
+      "texture": 0.001,
+      "minutia": 0.001
+    },
+    {
+      "id": "04-mean115",
+      "sensor": "04",
+      "steps": 20,
+      "texture": 0.00115,
+      "minutia": 0.00115
+    },
+    {
+      "id": "04-texture130",
+      "sensor": "04",
+      "steps": 20,
+      "texture": 0.0013,
+      "minutia": 0.001
+    },
+    {
+      "id": "04-minutia130",
+      "sensor": "04",
+      "steps": 20,
+      "texture": 0.001,
+      "minutia": 0.0013
+    }
+  ],
+  "controls": [
+    "04-mean115"
+  ],
+  "development": {
+    "seeds": [
+      13217,
+      13219
+    ],
+    "conditions": [
+      "g5",
+      "g20",
+      "g40",
+      "impulse",
+      "speckle",
+      "mixed"
+    ],
+    "fixed": {
+      "02": 0.743,
+      "04": 0.855
+    },
+    "population": "All 10 fingers 101-110, 8 impressions each, 280 genuine and 2880 impostor per cell. Training and evaluation share original fingers; only noise draws are separate."
+  },
+  "training": "Frozen backbone, rank-16 residual adapter, AdamW (beta .9/.999, eps 1e-8, decay 1e-4), init 104, sampling 5123, train noise seed 13513. One Gaussian40 anchor with mixed positive and negative, three clean triplets per batch. Reuse identical batches and keep moments throughout. For FVC2002 each of three rates applies for 20 consecutive steps. FVC2004 texture/minutia rates are fixed for all 20 updates, matching fusion remains 22:78. Equal-rate control coefficients and scores must match prior training.",
+  "selection": "Among six candidates strictly improve affected DB clean EER, no higher mean bilateral EER at either development seed, no higher total fixed FA or FR. Rank by greatest noise then clean gain relative to own baseline, then protocol order. Do not combine or reselect. Report Gaussian40 FR/FA separately and changed genuine captures for FVC2004.",
+  "official": {
+    "dbs": [
+      "FVC2000_DB3_B",
+      "FVC2002_DB2_B",
+      "FVC2004_DB1_B"
+    ],
+    "seeds": [
+      10501,
+      10513,
+      10529,
+      10531,
+      10559
+    ],
+    "fixed": [
+      0.833,
+      0.743,
+      0.855
+    ],
+    "rule": "One development winner only. Direct KISA all 93 cells / 293880 pairs per DLL. Target clean strictly improves, noise EER, total fixed FA and FR do not increase, other DBs identical on each score. No winner ends experiment before official scoring. Report last verified release results. No deployment."
+  },
+  "rates_in_run_order": [
+    "release",
+    "02-fixed140",
+    "02-fixed160",
+    "02-desc",
+    "02-asc",
+    "04-mean115",
+    "04-texture130",
+    "04-minutia130"
+  ]
+}

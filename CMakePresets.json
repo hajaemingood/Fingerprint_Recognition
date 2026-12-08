@@ -12,15 +12,6 @@
         "FINGERPRINT_BUILD_GUI": "ON",
         "FINGERPRINT_DEEPPRINT": "ON",
         "FINGERPRINT_DEEPPRINT_MODEL": "${sourceDir}/models/release/deepprint_ft_ordinary_gate.onnx",
-        "FINGERPRINT_EXPERIMENT_FVC2002": "coherence",
-        "FINGERPRINT_RIDGE_COHERENCE_THRESHOLD": "0.18",
-        "FINGERPRINT_ADAPTIVE_MEDIAN": "OFF",
-        "FINGERPRINT_SENSOR_FUSION": "ON",
-        "FINGERPRINT_SENSOR_ADAPTER": "${sourceDir}/models/release/fvc-benchmark-adapters.h",
-        "FINGERPRINT_EXPERIMENT_CENTER": "ON",
-        "FINGERPRINT_FVC2004_ROI": "ON",
-        "FINGERPRINT_TEXTURE_WEIGHT": "0.22",
-        "FINGERPRINT_EXPERIMENT_GEOMETRY": "OFF",
         "FINGERPRINT_DEEPPRINT_REFERENCE_DIR": "${sourceDir}/tests/fixtures/deepprint"
       }
     },
@@ -118,15 +109,6 @@
         "FINGERPRINT_BUILD_GUI": "ON",
         "FINGERPRINT_DEEPPRINT": "ON",
         "FINGERPRINT_DEEPPRINT_MODEL": "${sourceDir}/models/release/deepprint_ft_ordinary_gate.onnx",
-        "FINGERPRINT_EXPERIMENT_FVC2002": "coherence",
-        "FINGERPRINT_RIDGE_COHERENCE_THRESHOLD": "0.18",
-        "FINGERPRINT_ADAPTIVE_MEDIAN": "OFF",
-        "FINGERPRINT_SENSOR_FUSION": "ON",
-        "FINGERPRINT_SENSOR_ADAPTER": "${sourceDir}/models/release/fvc-benchmark-adapters.h",
-        "FINGERPRINT_EXPERIMENT_CENTER": "ON",
-        "FINGERPRINT_FVC2004_ROI": "ON",
-        "FINGERPRINT_TEXTURE_WEIGHT": "0.22",
-        "FINGERPRINT_EXPERIMENT_GEOMETRY": "OFF",
         "FINGERPRINT_DEEPPRINT_REFERENCE_DIR": "${sourceDir}/tests/fixtures/deepprint",
         "BUILD_TESTING": "ON"
       }

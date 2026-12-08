@@ -1,7 +1,7 @@
 #include "onnx_model.h"
 
 #include <windows.h>
-#include <bcrypt.h>
+#include "../common/sha256.h"
 #include <algorithm>
 #include <array>
 #include <atomic>
@@ -163,30 +163,6 @@ void writeNew(const std::filesystem::path &path, const std::string &data)
 
 std::string sha256(const std::filesystem::path &path)
 {
-    std::ifstream in(path, std::ios::binary);
-    if (!in)
-        throw std::runtime_error("Cannot hash " + path.u8string());
-    BCRYPT_ALG_HANDLE algorithm{};
-    BCRYPT_HASH_HANDLE hash{};
-    std::array<unsigned char, 32> digest{};
-    bool ok = BCryptOpenAlgorithmProvider(&algorithm, BCRYPT_SHA256_ALGORITHM, nullptr, 0) == 0 &&
-              BCryptCreateHash(algorithm, &hash, nullptr, 0, nullptr, 0, 0) == 0;
-    std::array<unsigned char, 65536> block{};
-    while (ok && in)
-    {
-        in.read(reinterpret_cast<char *>(block.data()), block.size());
-        ok = BCryptHashData(hash, block.data(), static_cast<ULONG>(in.gcount()), 0) == 0;
-    }
-    ok = ok && in.eof() && BCryptFinishHash(hash, digest.data(), digest.size(), 0) == 0;
-    if (hash)
-        BCryptDestroyHash(hash);
-    if (algorithm)
-        BCryptCloseAlgorithmProvider(algorithm, 0);
-    if (!ok)
-        throw std::runtime_error("Cannot hash " + path.u8string());
-    std::ostringstream out;
-    for (unsigned byte : digest)
-        out << std::hex << std::setfill('0') << std::setw(2) << byte;
-    return out.str();
+    return checksum::file(path);
 }
 } // namespace deepprint

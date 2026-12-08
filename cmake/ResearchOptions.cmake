@@ -1,0 +1,58 @@
+option(FINGERPRINT_FVC2004_ROI "Crop foreground in DeepPrint KISA iType 3 inputs" ON)
+set(release_center OFF)
+set(release_filter bilateral)
+set(release_sensor OFF)
+if(FINGERPRINT_DEEPPRINT_MODEL STREQUAL release_model)
+    set(release_center ON)
+    set(release_filter coherence)
+    set(release_sensor ON)
+endif()
+option(FINGERPRINT_ADAPTIVE_MEDIAN "Enable a conditional FVC2002 second median pass" OFF)
+option(FINGERPRINT_MEDIAN_RIDGE_GUARD "Require preserved ridge coherence for the second median pass" OFF)
+option(FINGERPRINT_DIRECTIONAL_DENOISING "Use local ridge-directed FVC2002 denoising for strong noise" OFF)
+option(FINGERPRINT_MASK_SPATIAL_SUPPORT "Require local support for the FVC2002 foreground mask" OFF)
+option(FINGERPRINT_FVC2004_IMPULSE_REPAIR "Repair isolated black and white outliers before FVC2004 preprocessing" OFF)
+option(FINGERPRINT_FVC2004_STABLE_ROI "Expand the FVC2004 crop when foreground bounds disagree" OFF)
+set(FINGERPRINT_ADAPTIVE_MEDIAN_CUTOFF "21.09145" CACHE STRING "FVC2002 median residual cutoff")
+set(FINGERPRINT_RIDGE_COHERENCE_THRESHOLD "0.18" CACHE STRING "FVC2002 ridge coherence threshold")
+set(FINGERPRINT_TEXTURE_WEIGHT "0.22" CACHE STRING "Texture branch weight for DeepPrint matching")
+option(FINGERPRINT_EXPERIMENT_CENTER "Apply half-center to FVC2004" ${release_center})
+set(FINGERPRINT_FVC2002_ALIGNMENT "none" CACHE STRING "FVC2002 trial alignment: none, center, center-roll")
+if(NOT FINGERPRINT_FVC2002_ALIGNMENT MATCHES "^(none|center|center-roll)$")
+    message(FATAL_ERROR "Unknown FVC2002 alignment")
+endif()
+option(FINGERPRINT_EXPERIMENT_GEOMETRY "Build map-head candidate with v2 minutia templates" OFF)
+option(FINGERPRINT_SENSOR_FUSION "Use 50 percent texture for two FVC2000 templates" ${release_sensor})
+set(release_adapter "")
+if(FINGERPRINT_DEEPPRINT_MODEL STREQUAL release_model AND FINGERPRINT_SENSOR_FUSION)
+    set(release_adapter "${CMAKE_SOURCE_DIR}/models/release/fvc-benchmark-adapters-lr150.h")
+endif()
+set(FINGERPRINT_SENSOR_ADAPTER "${release_adapter}" CACHE FILEPATH "Optional sensor comparison adapter coefficients")
+if(FINGERPRINT_SENSOR_FUSION AND FINGERPRINT_EXPERIMENT_GEOMETRY)
+    message(FATAL_ERROR "Sensor and spatial template formats require separate candidates")
+endif()
+set(FINGERPRINT_EXPERIMENT_FVC2002 "${release_filter}" CACHE STRING "FVC2002 preprocessing: bilateral, none, median, masked, coherence")
+if(NOT FINGERPRINT_EXPERIMENT_FVC2002 MATCHES "^(bilateral|none|median|masked|coherence)$")
+    message(FATAL_ERROR "Unknown FVC2002 preprocessing")
+endif()
+
+set(kisa_definitions
+        FINGERPRINT_EXPERIMENT_CENTER=$<BOOL:${FINGERPRINT_EXPERIMENT_CENTER}>
+        FINGERPRINT_TRIAL_ALIGNMENT=$<NOT:$<STREQUAL:${FINGERPRINT_FVC2002_ALIGNMENT},none>>
+        FINGERPRINT_TRIAL_ALIGNMENT_MODE="${FINGERPRINT_FVC2002_ALIGNMENT}"
+        FINGERPRINT_EXPERIMENT_GEOMETRY=$<BOOL:${FINGERPRINT_EXPERIMENT_GEOMETRY}>
+        FINGERPRINT_SENSOR_FUSION=$<BOOL:${FINGERPRINT_SENSOR_FUSION}>
+        FINGERPRINT_MEDIAN=$<OR:$<STREQUAL:${FINGERPRINT_EXPERIMENT_FVC2002},median>,$<STREQUAL:${FINGERPRINT_EXPERIMENT_FVC2002},masked>,$<STREQUAL:${FINGERPRINT_EXPERIMENT_FVC2002},coherence>>
+        FINGERPRINT_ADAPTIVE_MEDIAN=$<BOOL:${FINGERPRINT_ADAPTIVE_MEDIAN}>
+        FINGERPRINT_MEDIAN_RIDGE_GUARD=$<BOOL:${FINGERPRINT_MEDIAN_RIDGE_GUARD}>
+        FINGERPRINT_DIRECTIONAL_DENOISING=$<BOOL:${FINGERPRINT_DIRECTIONAL_DENOISING}>
+        FINGERPRINT_MASK_SPATIAL_SUPPORT=$<BOOL:${FINGERPRINT_MASK_SPATIAL_SUPPORT}>
+        FINGERPRINT_FVC2004_IMPULSE_REPAIR=$<BOOL:${FINGERPRINT_FVC2004_IMPULSE_REPAIR}>
+        FINGERPRINT_FVC2004_STABLE_ROI=$<BOOL:${FINGERPRINT_FVC2004_STABLE_ROI}>
+        FINGERPRINT_ADAPTIVE_MEDIAN_CUTOFF=${FINGERPRINT_ADAPTIVE_MEDIAN_CUTOFF}
+        FINGERPRINT_RIDGE_COHERENCE_THRESHOLD=${FINGERPRINT_RIDGE_COHERENCE_THRESHOLD}
+        FINGERPRINT_RIDGE_GATE=$<STREQUAL:${FINGERPRINT_EXPERIMENT_FVC2002},coherence>
+        FINGERPRINT_MASK_BACKGROUND=$<STREQUAL:${FINGERPRINT_EXPERIMENT_FVC2002},masked>
+        FINGERPRINT_NO_BILATERAL=$<STREQUAL:${FINGERPRINT_EXPERIMENT_FVC2002},none>
+        FINGERPRINT_TEXTURE_WEIGHT=${FINGERPRINT_TEXTURE_WEIGHT}
+        FINGERPRINT_FVC2004_ROI=$<BOOL:${FINGERPRINT_FVC2004_ROI}>)

@@ -1,0 +1,5 @@
+﻿"db","clean_pct","noise_pct","fa","fr","source"
+"FVC2000_DB3_B","0.825892857142857","1.31233465608466","982","148","current dist, verified historical all-10 scores"
+"FVC2002_DB2_B","0.334821428571429","2.62491732804233","3663","167","current dist, verified historical all-10 scores"
+"FVC2004_DB1_B","1.40873015873016","2.40773809523809","724","824","current dist, verified historical all-10 scores"
+"macro","0.856481481481482","2.11499669312169","5369","1139","equal DB means; counts summed"

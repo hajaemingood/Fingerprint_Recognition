@@ -2,30 +2,48 @@
 
 고급 객체지향 프로그래밍(SME3007) 팀 프로젝트입니다. Windows용 C++17 DLL은 지문 템플릿을 만들고 정합 점수를 반환합니다. 평가 GUI는 FVC 영상으로 DLL을 실행해 인식 성능과 처리 성능을 측정하고 보고서를 생성합니다.
 
-현재 배포 DLL은 DeepPrint TexMinu(`ft-ordinary-gate`)를 ONNX Runtime CPU에서 실행합니다. 등록·인증 영상마다 질감과 특징점 임베딩을 추출하고, FVC2004에서는 원래 방향과 좌우 반전 방향의 정합 점수를 결합합니다. [알고리즘 기술 문서](src/README.md) · [배포 검증 기록](log/fvc2004-reflection-deployment/README.md)
+현재 배포 DLL은 DeepPrint TexMinu(`ft-ordinary-gate`)를 ONNX Runtime CPU에서 실행합니다. 등록·인증 영상마다 질감과 특징점 임베딩을 추출하고, FVC2004에서는 원래 방향과 좌우 반전 방향의 정합 점수를 결합합니다. FVC2002에는 고정 학습률 0.0015로 60스텝 학습한 보정기를 적용합니다. [알고리즘 기술 문서](src/README.md) · [학습 및 배포 검증](log/fvc-lr-refinement/README.md)
 
 ## 최종 시연 구성
 
 저장소 루트에서 `.\dist\fingerprint_compare.exe`를 실행한 뒤 **01 실험 설정 → 알고리즘 DLL 선택…**에서 같은 폴더의 `IndustryAlgorithm.dll`을 선택합니다. 외부 Windows x64 KISA 평가기에는 `dist/`의 `IndustryAlgorithm.dll`과 `onnxruntime.dll` 두 파일을 함께 전달합니다.
 
-배포 `IndustryAlgorithm.dll`의 SHA-256은 `9294c8d4e4217ed4a611a549878337010e4e34a997cf6770d004641abf41274e`입니다. PowerShell에서 `Get-FileHash .\dist\IndustryAlgorithm.dll, .\dist\onnxruntime.dll`로 두 파일을 확인할 수 있습니다. VS Code의 **Ctrl+Shift+B**와 **F5**는 기본 Release 구성을 빌드해 `dist/`에 설치하므로, 현재 배포본 시연에는 위 GUI를 직접 실행합니다. [패키지별 SHA-256](log/fvc2004-reflection-deployment/package.csv) · [배포 소스·옵션·모델·계수](log/fvc2004-reflection-typicality/frozen.json)
+배포 `IndustryAlgorithm.dll`의 SHA-256은 `979ea897c96dfde6bfd03dad1d1189c7dc4bdb2d08b04f179d337d56164467e5`입니다. PowerShell에서 `Get-FileHash .\dist\IndustryAlgorithm.dll, .\dist\onnxruntime.dll`로 두 파일을 확인할 수 있습니다. VS Code의 **Ctrl+Shift+B**는 확정된 C++ 소스를 빌드·테스트해 `build/local-demo/`에 설치하고, **F5**는 이곳의 GUI를 실행합니다. 배포본 시연에는 `dist/`의 GUI를 사용할 수 있습니다. [설치된 DLL·런타임 해시](log/fvc-lr-refinement/deployment/package.csv) · [배포 계수와 빌드 해시](log/fvc-lr-refinement/build-02-fixed150.json)
 
-### 현재 배포 DLL의 EER
+### 최종 배포 DLL의 전체 10-ID EER
 
-세 DB 각각의 손가락 10개를 8회씩 촬영한 **전체 원본 240장**과 그 양측 노이즈 증강본으로 평가했습니다. 아래 모든 EER은 DB당 손가락 10개 전체를 포함합니다. [배포 DLL 검증 결과](log/fvc2004-reflection-deployment/summary.csv)
+세 DB 각각의 손가락 101~110을 8회씩 촬영한 **전체 원본 240장**이 기준입니다. 노이즈는 등록·인증 양쪽에 적용했습니다. 각 셀은 서로 다른 촬영본 3,160쌍이며, 원본 3셀과 노이즈 90셀에서 총 **293,880쌍**을 비교했습니다. 아래 노이즈별 값은 공식 시드 5개의 EER을 동일 가중 평균한 백분율입니다. [배포본 93개 셀](log/fvc-lr-refinement/deployment/cells.csv) · [DB별 집계](log/fvc-lr-refinement/deployment/summary.csv)
 
-| 평가 조건 | FVC2000 DB3_B | FVC2002 DB2_B (저장소 표기) | FVC2004 DB1_B | 세 DB 동일 가중 평균 |
-| --- | ---: | ---: | ---: | ---: |
-| **원본** | **0.8259%** | **0.6870%** | **1.4087%** | **0.9739%** |
-| 가우시안 σ=5 | 0.9137% | 1.3061% | 1.6964% | 1.3054% |
-| 가우시안 σ=20 | 1.7356% | 2.4643% | 2.0417% | 2.0805% |
-| 가우시안 σ=40 | 0.8433% | 7.3418% | 3.0486% | 3.7445% |
-| 흑백 점 | 1.1746% | 1.0809% | 2.1617% | 1.4724% |
-| 스페클 | 1.0903% | 1.9400% | 2.7946% | 1.9416% |
-| 혼합 | 2.1166% | 4.2902% | 2.7034% | 3.0367% |
-| **양측 노이즈 6조건 평균** | **1.3123%** | **3.0705%** | **2.4077%** | **2.2635%** |
+| DB · EER (%) | 원본 | 가우시안 σ=5 | σ=20 | σ=40 | 흑백 점 | 스페클 | 혼합 | 양측 노이즈 평균 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| FVC2000 DB3_B | 0.8259 | 0.9137 | 1.7356 | 0.8433 | 1.1746 | 1.0903 | 2.1166 | 1.3123 |
+| FVC2002 DB2_B (저장소 표기) | 0.3348 | 0.5382 | 2.1329 | 7.1632 | 0.4816 | 1.4380 | 3.9955 | 2.6249 |
+| FVC2004 DB1_B | 1.4087 | 1.6964 | 2.0417 | 3.0486 | 2.1617 | 2.7946 | 2.7034 | 2.4077 |
+| **세 DB 동일 가중 평균** | **0.8565** | **1.0494** | **1.9701** | **3.6850** | **1.2727** | **1.7743** | **2.9385** | **2.1150** |
 
-세 DB 평균은 원본 목표선 0.5%까지 **0.4739%p**, 양측 노이즈 목표선 1.5%까지 **0.7635%p**가 남았습니다. FVC2004에서는 좌우 반전 결합으로 직전 배포본 대비 원본 EER이 1.5823%에서 1.4087%로, 양측 노이즈 EER이 2.6506%에서 2.4077%로 낮아졌습니다. FVC2004 자체의 1% 선까지는 각각 0.4087%p와 1.4077%p가 남았습니다. 고정 임계값 0.855에서 원본과 노이즈를 합산한 오수락은 684건에서 724건으로 증가했고, 오거부는 936건에서 824건으로 감소했습니다. 다른 두 DB는 195,920쌍 모두 직전 배포본과 점수가 같았습니다. [조건·시드별 실측](log/fvc2004-reflection-deployment/cells.csv) · [쌍별 점수 대조 건수](log/fvc2004-reflection-deployment/pair-verification.csv)
+세 DB 평균은 원본 목표선 0.5%까지 **0.3565%p**, 양측 노이즈 목표선 1.5%까지 **0.6150%p**가 남았습니다. 직전 배포본 대비 FVC2002 원본 EER은 0.6870%에서 0.3348%로, 양측 노이즈 EER은 3.0705%에서 2.6249%로 낮아졌습니다. 운영 임계값 0.743에서 오수락은 4,207건에서 3,663건으로, 오거부는 175건에서 167건으로 줄었습니다. 양측 σ=40에서는 오거부가 59건에서 66건으로 늘었습니다. FVC2000·2004의 195,920쌍은 모두 직전 배포본과 점수가 같았습니다. [조건별 변화](log/fvc-lr-refinement/official/conditions.csv) · [쌍별 검증](log/fvc-lr-refinement/official/verification.json)
+
+FVC2004 원본 EER은 1.4087%로 이 DB의 목표선 1%까지 **0.4087%p**가 남았습니다. 가장 어려운 단일 노이즈 조건은 FVC2002의 양측 가우시안 σ=40으로, 5개 시드 평균 EER은 7.1632%였습니다. [조건별 원자료](log/fvc-lr-refinement/deployment/cells.csv)
+
+### 실험에서 배포본까지
+
+아래의 두 EER 열은 각 단계에 배포한 DLL을 **세 DB 전체 10-ID**에서 측정한 값입니다. 첫 행은 센서별 보정 도입 당시 기록의 표시 정밀도를 따릅니다. 초기 미세조정부터 마지막 오거부 실험까지 57개 연구 기록을 찾아볼 수 있습니다. [전체 실험 색인](reports/final-course-refactor/experiments.csv)
+
+| 배포에 반영한 변경 | 세 DB 원본 EER | 세 DB 양측 노이즈 EER | 해당 단계에서 확인한 효과 |
+| --- | ---: | ---: | --- |
+| 센서별 저랭크 보정기와 분기 가중치 | 1.032% | 2.480% | 세 DB의 원본 평균이 직전 2.252%에서 낮아졌습니다. [센서별 학습·비교](log/fvc-benchmark-adapters/RESULTS.md) |
+| FVC2002의 조건부 방향성 필터 | 1.0317% | 2.3928% | FVC2002 노이즈 평균이 3.3325%에서 3.0705%로 낮아졌습니다. [배포 전후 전체 10-ID 행](log/fvc-dist-study/final/summary.csv) |
+| FVC2004 흑백 점 복원과 단측 점수 교차 확인 | 1.0317% | 2.3445% | FVC2004 원본은 1.5823%였고 노이즈는 2.7956%에서 2.6506%로 낮아졌습니다. [교체 검증](log/fvc2004-repair-crosscheck-deployment/README.md) |
+| FVC2004 원본 방향·좌우 반전 점수 결합 | 0.9739% | 2.2635% | FVC2004 원본이 1.4087%, 노이즈가 2.4077%로 낮아졌습니다. [설치된 DLL의 집계](log/fvc2004-reflection-deployment/summary.csv) |
+| **최종 배포** · FVC2002 보정기 고정 학습률 0.0015, 60스텝 | **0.8565%** | **2.1150%** | FVC2002 원본과 노이즈가 모두 낮아지고, 다른 두 DB의 195,920쌍은 점수가 일치했습니다. [학습률 대조와 배포 검증](log/fvc-lr-refinement/README.md) |
+
+| 실험 계열 | 확인한 결과와 채택 판단 |
+| --- | --- |
+| 공통 백본과 데이터 증강 | 질감·특징점 분기, 미세조정할 층과 스텝 수, 원본·증강 혼합, 구분이 어려운 타인 쌍을 비교했습니다. 최종 공통 백본은 두 투영층을 20스텝 미세조정한 `ft-ordinary-gate`입니다. [초기 증강 실험](log/fvc-augmentation-tuning-20261126/conclusion.txt) · [백본 선정](log/gate-finetune/RESULTS.md) |
+| 전처리·정합 | ROI·중심 정렬, 공간적으로 분포한 대응점, 질감·특징점 가중치, 강한 잡음 필터를 시험했습니다. 정합·점수 결합 18개 후보 중 개발 승격은 0개였습니다. FVC2002의 패치 유사도 필터는 개발 σ=40 EER과 오수락을 늘렸고, FVC2004 국소 융선 이동은 타인 쌍과 구분할 근거가 부족했습니다. [18개 후보](log/fvc-large-study/README.md) · [위치·방향 실험](log/fvc-view-tensor/README.md) · [전체 10-ID 실험](log/fvc-full-nlm-ridges/README.md) |
+| FVC2004 잡음·특징점 | 전체 영상 또는 전경만으로 켜는 중값 필터는 두 개발 시드 모두 노이즈 EER이 올랐습니다. 약한 노이즈에서 재검출되는 점만 사용한 정합은 원본 EER과 오거부를 늘렸고, 스페클의 대비 손실은 보류한 개발 손가락에서 일관되게 재현되지 않았습니다. [조건부 중값 필터](log/fvc2004-conditional-median/README.md) · [가우시안·스페클](log/fvc2004-gaussian-speckle/README.md) · [특징점 반복성](log/fvc2004-point-repeatability/README.md) |
+| 학습률과 스케줄 | FVC2004 후보 DLL 8개를 세 DB 전체에서 다시 비교했습니다. 코사인 감쇠율 0.003→0.0003은 FVC2004 원본·노이즈 EER을 모두 낮췄지만, 운영점 0.855에서 오거부가 824건에서 924건으로 늘어 제외했습니다. [후보별 공식 비교](log/fvc-lr-all-db-review/README.md) |
+| 마지막 오거부 보존 실험 | 분기별 학습률을 달리한 후보에 본인 쌍 보조 손실을 추가했습니다. 선택한 60쌍에서 추가 손실이 모두 0이어서 직전 후보와 개발 41,080쌍의 점수가 같았습니다. 배포본 대비 오거부가 333건에서 352건으로 늘어 개발에서 종료했고, 위 최종 배포본을 확정했습니다. [학습률 순서·분기 실험](log/fvc-lr-order-branches/README.md) · [최종 판정과 촬영본별 기록](log/fvc2004-final-fr-guard/README.md) |
 
 ### 특징 추출과 정합
 
@@ -34,18 +52,26 @@
 3. **FVC2004 전처리와 복원.** 지문 전경에 20% 여백을 둔 영역을 299×299 입력에 맞추고 전경 중심을 영상 중앙 쪽으로 보정합니다. 고립된 흑백 점을 복원하면서 픽셀이 바뀐 경우 원 영상과 복원 영상의 특징을 함께 저장합니다. 양측 복원 후 점수가 낮아지면 그 값을 사용합니다. 점수가 높아질 때는 등록만 복원한 비교와 인증만 복원한 비교가 모두 원래 점수를 넘을 때만 상승분을 허용합니다. 각 비교의 질감·특징점 비율은 22:78입니다. [복원 및 교차 확인 구현](log/fvc2004-repair-crosscheck-validation/frozen-api.cpp)
 4. **FVC2004 반전 결합.** 등록·인증 각각의 입력을 원래 방향과 좌우 반전 방향으로 추출합니다. 같은 방향끼리 비교한 두 점수를 0~1,000점 정수로 환산해 원래 방향 점수에 보정을 더합니다. 보정값은 `floor((반전 점수 − 원래 점수) / 4 + 7 + 0.5)`이며 ±30점으로 제한합니다. 최종 점수는 0~1,000점으로 제한한 뒤 1,000으로 나누어 반환합니다. 반전 오프셋 +7은 개발 손가락 다섯 개의 원본에서 정했습니다. [배포 구현](log/fvc2004-reflection-typicality/reflection.inc) · [선정 기준](log/fvc2004-reflection-typicality/protocol.json)
 
-현 DLL은 직전 FVC2004 템플릿과 새 템플릿을 등록·인증 어느 쪽에 놓아도 원래 방향으로 비교합니다. 반전 결합을 사용하려면 양쪽 모두 새 형식으로 추출해야 합니다. 직전 DLL로 되돌리려면 구 템플릿이나 원본 영상이 필요합니다. FVC2004 개발 원본 10장의 추출 시간 중앙값은 직전 251.2ms에서 516.8ms로, 템플릿 크기 중앙값은 2,064바이트에서 4,136바이트로 늘었습니다. [호환성 검증](log/fvc2004-reflection-typicality/final-compatibility.csv) · [시간·크기 실측](log/fvc2004-reflection-typicality/benchmark.csv)
+이번 변경은 FVC2002 비교 계수에만 적용되므로 직전 배포본에서 등록한 템플릿을 그대로 사용할 수 있습니다. FVC2004의 반전 결합은 양쪽 모두 반전 정보를 포함한 템플릿일 때 작동하며, 이전 형식이 포함된 쌍은 원래 방향으로 비교합니다. 반전 기능을 처음 도입했을 때 FVC2004 개발 원본 10장의 추출 시간 중앙값은 251.2ms에서 516.8ms로, 템플릿 크기 중앙값은 2,064바이트에서 4,136바이트로 늘었습니다. [기존 템플릿 대조](log/fvc-lr-refinement/deployment/cells.csv) · [반전 도입 당시 실측](log/fvc2004-reflection-typicality/benchmark.csv)
 
 ### EER 측정과 재현
 
 - **비교 쌍.** DB마다 손가락 101~110의 원본 80장에서 가능한 서로 다른 촬영본 조합을 한 번씩 비교합니다. 각 DB·조건·시드당 3,160쌍으로, 같은 손가락의 본인 쌍이 280개, 서로 다른 손가락의 타인 쌍이 2,880개입니다. 같은 촬영본에서 나온 원본·증강본끼리의 비교는 제외합니다.
 - **평가 범위.** 배포 설정을 고정하고 원본 1조건과 양측 노이즈 6조건 × 5개 시드(10501·10513·10529·10531·10559)를 평가했습니다. 원본 240장은 공통 모델의 미세조정에도 쓰였고, 배포 센서 계수와 반전 결합을 정할 때 사용한 손가락도 전체 평가에 포함됩니다. 결과는 저장소의 세 DB와 해당 배포 계수에서 측정한 성능입니다. [학습 및 설정 기록](log/fvc2004-reflection-typicality/README.md)
-- **양측 노이즈.** 등록·인증 양쪽에 가우시안 σ=5·20·40, 흑백 점(검정 2%·흰색 2%), 스페클(곱셈 잡음 표준편차 0.15), 혼합의 6조건을 적용합니다. 혼합은 촬영본마다 앞선 다섯 변형 중 하나를 선택합니다. DB·조건·시드별 EER을 먼저 계산한 뒤 시드 → 조건 → DB 순으로 동일 가중 평균합니다. 원본은 DB만 평균합니다. 고정점 오수락·오거부를 셀별 EER과 따로 계산하며, 배포 평가의 고정 임계값은 FVC2000·2002·2004 순으로 0.833·0.743·0.855입니다. [조건·시드별 EER과 운영점](log/fvc2004-reflection-deployment/cells.csv)
+- **양측 노이즈.** 등록·인증 양쪽에 가우시안 σ=5·20·40, 흑백 점(검정 2%·흰색 2%), 스페클(곱셈 잡음 표준편차 0.15), 혼합의 6조건을 적용합니다. 혼합은 촬영본마다 앞선 다섯 변형 중 하나를 선택합니다. DB·조건·시드별 EER을 먼저 계산한 뒤 시드 → 조건 → DB 순으로 동일 가중 평균합니다. 원본은 DB만 평균합니다. 고정점 오수락·오거부를 셀별 EER과 따로 계산하며, 배포 평가의 고정 임계값은 FVC2000·2002·2004 순으로 0.833·0.743·0.855입니다. [조건·시드별 EER과 운영점](log/fvc-lr-refinement/deployment/cells.csv)
 
-배포 검증에서는 설치된 DLL의 `KISA_Compare`로 세 DB × 31개 평가 조건을 직접 채점했습니다. 총 293,880회 중 원본 비교가 9,480회, 양측 노이즈 비교가 284,400회입니다. FVC2004 원본 80장은 다시 등록하고 세 DB의 대표 입력에서 등록·인증 API를 대조했습니다. 나머지는 해시를 확인한 템플릿을 재사용했습니다. 평가 입력·템플릿 캐시와 기준 패키지를 갖춘 연구 작업공간에서 다음 명령으로 재현할 수 있습니다. [검증 코드](log/fvc2004-reflection-deployment/verify.py) · [등록 및 API 대조 기록](log/fvc2004-reflection-deployment/fresh-api.csv)
+공식 전체 평가기는 C++17 실행 파일 `verify_fvc.exe`입니다. 원본 9,480쌍과 양측 노이즈 284,400쌍의 순서·정수 점수, 셀별 EER·운영점과 템플릿을 동결 당시의 기록과 대조합니다. 선택한 출력 폴더에 `cells.csv`, `summary.csv`, `package.csv`를 기록합니다. [수업 제출본 사용법](docs/course.md) · [설치본 검증 결과](log/fvc-lr-refinement/deployment/summary.csv) · [공식 기준](tests/fixtures/full-fvc/reference-lr150.csv)
 
-```bat
-python -B -u log\fvc2004-reflection-deployment\verify.py
+수업 제출본은 C++17로 DLL·GUI·평가기·테스트를 빌드합니다. 공개 KISA 함수는 등록·인증·비교를 연결하고, 센서별 보정과 분기 결합은 `sensor_matcher`, FVC2004 복원·반전 템플릿 해석은 `fvc2004_template`에서 담당합니다. 제출본에는 확정 모델과 계수, 원본 TIFF 240장, 검증 기준 벡터, GUI 보고서와 글꼴을 함께 넣습니다. 과거 학습 코드와 후보 파일은 연구 기록에서 찾을 수 있습니다. [제출 파일 목록](reports/final-course-refactor/files.csv) · [정리한 링크 중간 파일](reports/final-course-refactor/cleanup.csv) · [GUI 촬영본 쌍 검증](reports/final-course-refactor/gui.csv)
+
+리팩토링 후 독립 제출본에서 공식 노이즈를 다시 생성하고 새 DLL로 93셀·293,880쌍을 직접 채점했습니다. 모든 셀의 템플릿·순서별 점수 해시가 배포 기록과 일치했고 추출·비교 실패는 0건이었습니다. 배포본과 리팩토링 빌드의 DLL 해시는 서로 다르며, 위 EER 표는 두 빌드에서 동일하게 재현됐습니다. [새 빌드 실측 93셀](reports/final-course-refactor/cells.csv) · [DB별 결과](reports/final-course-refactor/summary.csv) · [배포본·새 빌드 해시](reports/final-course-refactor/assets.csv) · [배포본 6조건 재집계](reports/final-course-refactor/deployment-conditions.csv)
+
+저장소 루트의 Windows 명령 프롬프트에서 실행합니다. 세 번째 명령은 모델·계수·SDK·원본 240장과 빌드에 필요한 C++ 소스만 선별한 제출용 폴더를 만듭니다. 평가 결과와 제출본에는 새 출력 경로를 사용합니다.
+
+```cmd
+powershell -NoProfile -ExecutionPolicy Bypass -File tools\build-release.ps1
+build\local-demo\verify_fvc.exe build\local-demo\IndustryAlgorithm.dll build\full-fvc-results
+build\dependencies\cmake\bin\cmake.exe -P cmake\ExportCourse.cmake
 ```
 
 ### 센서별 보정 도입 당시의 검증 결과
@@ -81,7 +107,7 @@ C++에서 A(두 투영층), B(질감 마지막 Inception C와 투영층), C(특�
 
 ## 새 PC에서 처음부터 실행 (Visual Studio 2022·2026 공통)
 
-현재 배포본을 그대로 실행하려면 검증된 `dist/` 패키지를 사용합니다. 아래 절차는 새 클론에서 **기본 Release 구성**을 빌드해 `build/local-demo/`에 설치합니다. 배포 DLL의 별도 빌드는 고정된 소스와 반전 정합 코드를 사용합니다. [배포 DLL 빌드 기록](log/fvc2004-reflection-typicality/build.py) · [고정된 빌드 옵션](log/fvc2004-reflection-typicality/frozen.json)
+현재 배포본을 그대로 실행하려면 검증된 `dist/` 패키지를 사용합니다. 아래 절차는 새 클론에서 **기본 Release 구성**을 빌드해 `build/local-demo/`에 설치합니다. 정식 C++ 빌드에는 배포본의 FVC2004 흑백 점 복원과 좌우 반전 정합이 포함됩니다. [공식 평가기](tools/evaluation/full_fvc.cpp) · [고정된 빌드 옵션](log/fvc2004-reflection-typicality/frozen.json)
 
 `ui-*`, `deepprint-release` 프리셋은 Visual Studio 버전 이름에 묶이지 않는 Ninja + MSVC 구성입니다.
 기존 `vs2022-*` 프리셋은 VS 2022 전용으로 그대로 유지합니다.
@@ -255,9 +281,12 @@ Advanced_OOP/
 │   │   ├── deepprint_extractor.cpp    # ONNX Runtime CPU 추론
 │   │   ├── deepprint_preprocessing.{h,cpp}
 │   │   ├── fingerprint_features.h    # 512차원 특징 자료형
+│   │   ├── fvc2004_template.h        # 원본·복원·좌우 반전 템플릿 읽기·쓰기
 │   │   └── template_manager.{h,cpp}   # 템플릿 직렬화·복원
 │   ├── experiments/fvc_augmentation.json # 알고리즘 실험의 증강 조건
-│   └── matching/fingerprint_matcher.{h,cpp}
+│   └── matching/
+│       ├── fingerprint_matcher.{h,cpp} # 분기별 코사인 점수와 가중합
+│       └── sensor_matcher.{h,cpp}      # 센서별 보정 계수와 분기 비율 적용
 ├── app/
 │   ├── main.cpp                      # Windows GUI 진입점
 │   ├── comparison_window.{h,cpp}     # 다섯 페이지 UI, 비교 실행·중지, 보고서 저장
@@ -273,6 +302,7 @@ Advanced_OOP/
 │   │   └── image_transform.{h,cpp}   # 노이즈, 회전, 밝기, 반전 클래스
 │   └── evaluation/
 │       ├── kisa_library.h            # 공용 DLL 로더
+│       ├── full_fvc.cpp              # 전체 10-ID, 93셀의 배포 점수 검증
 │       ├── verification_metrics.{h,cpp}
 │       ├── noise_evaluation.cpp      # evaluate_noise 실행 진입점
 │       └── weight_tuning.cpp         # 저장 템플릿 기반 정합 가중치 실험
@@ -300,7 +330,7 @@ Advanced_OOP/
 ├── dist/                             # 실행·배포용 GUI와 DLL 두 개
 ├── models/release/                   # 발표 DLL을 재빌드하는 ONNX
 ├── experiments/                      # 연구 빌드, 모델, 학습·평가 결과
-└── build/                            # 기본 빌드 release/ 및 dependencies/
+└── build/                            # course-release/ 빌드, local-demo/ 실행본, course-submission/ 제출본
 ```
 
 ## 팀별 작업 범위
@@ -318,7 +348,7 @@ Advanced_OOP/
 
 ## 구형 빌드와 평가 기록
 
-발표 패키지는 `dist/`, 기본 MinGW 빌드는 `build/release/`를 사용합니다. 기본 빌드가 사용하는 로컬 도구와 SDK는 `build/dependencies/cmake/`와 `build/dependencies/onnxruntime/`에 있습니다. 선택한 연구 도구는 `experiments/tools-build/`에서 별도로 빌드합니다. 이전 실험의 모델, 비교 조건 및 결과는 [실험 기록](log/)에서 확인할 수 있습니다.
+발표 패키지는 `dist/`, 기본 MinGW 빌드는 `build/course-release/`를 사용합니다. 기본 빌드가 사용하는 로컬 도구와 SDK는 `build/dependencies/cmake/`와 `build/dependencies/onnxruntime/`에 있습니다. 선택한 연구 도구는 `experiments/tools-build/`에서 별도로 빌드합니다. 이전 실험의 모델, 비교 조건 및 결과는 [실험 기록](log/)에서 확인할 수 있습니다.
 
 구형 히스토그램 DLL과 평가 기록의 위치·해시는 보관 로그에 기록되어 있습니다. [보관 로그](archive/archive-log.csv)
 
@@ -342,9 +372,9 @@ DLL의 `iType` 매핑은 FVC용 1·2·3과 KISA 안내서의 센서용 5·7·8·
 
 ### DeepPrint DLL과 평가 앱 빌드
 
-Visual Studio에서는 위의 [새 PC에서 처음부터 실행](#새-pc에서-처음부터-실행-visual-studio-20222026-공통) 절차와 `deepprint-release` 프리셋을 사용합니다. 아래는 VS Code와 MSYS2 UCRT64의 `g++`, `mingw32-make`, CMake·CTest 3.20 이상을 사용하는 방법입니다. DeepPrint 빌드에는 `models/release/deepprint_texminu_512.onnx`와 `build/dependencies/onnxruntime/`가 필요합니다. [DeepPrint 최초 빌드 준비](#deepprint-최초-빌드-준비)
+Visual Studio에서는 위의 [새 PC에서 처음부터 실행](#새-pc에서-처음부터-실행-visual-studio-20222026-공통) 절차와 `deepprint-release` 프리셋을 사용합니다. 아래는 VS Code와 MSYS2 UCRT64의 `g++`, `mingw32-make`, CMake·CTest 3.20 이상을 사용하는 방법입니다. 정식 빌드는 `models/release/deepprint_ft_ordinary_gate.onnx`와 `build/dependencies/onnxruntime/`를 사용합니다. 제출본에는 둘 다 들어 있습니다. 새 클론에서 모델을 복원하는 절차도 제공합니다. [DeepPrint 최초 빌드 준비](#deepprint-최초-빌드-준비)
 
-개발용 MinGW 빌드는 PowerShell에서 아래처럼 설치 경로를 지정합니다. VS Code의 기본 빌드 작업은 같은 스크립트의 기본값인 `dist/`에 설치합니다. [빌드 스크립트](tools/build-release.ps1)
+개발용 MinGW 빌드는 PowerShell에서 아래처럼 설치 경로를 지정합니다. VS Code의 기본 빌드 작업도 `build/local-demo/`에 설치합니다. [빌드 스크립트](tools/build-release.ps1)
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File tools/build-release.ps1 -InstallPrefix build/local-demo
@@ -359,7 +389,7 @@ $cmake = if ($installedCmake) { $installedCmake.Source } else {
 }
 ```
 
-위 MinGW 명령은 GUI와 두 DLL을 `build/local-demo/`에 설치합니다. 명령줄 도구의 빌드 경로는 `build/release/`입니다.
+위 MinGW 명령은 GUI와 두 DLL을 `build/local-demo/`에 설치합니다. 명령줄 도구의 빌드 경로는 `build/course-release/`입니다.
 
 | 산출물 | 역할 |
 | --- | --- |
@@ -367,7 +397,8 @@ $cmake = if ($installedCmake) { $installedCmake.Source } else {
 | `IndustryAlgorithm.dll` | 내장 DeepPrint 모델, KISA 함수 구현과 FVC2002·FVC2004 전처리 |
 | `onnxruntime.dll` | 내장 모델을 실행하는 CPU 추론 런타임 |
 | `augment_fvc.exe`, `evaluate_noise.exe` | 영상 증강과 명령줄 일괄 평가 |
-| `tune_weights.exe` | 저장된 DeepPrint 템플릿으로 질감·특징점 가중치 비교 |
+| `verify_fvc.exe` | 전체 10-ID의 공식 93셀 검증 |
+| `tune_weights.exe` (연구 빌드) | 저장된 DeepPrint 템플릿으로 질감·특징점 가중치 비교 |
 
 외부 평가 시스템으로 복사할 때는 두 DLL을 함께 전달합니다.
 
@@ -391,7 +422,7 @@ $cmake = if ($installedCmake) { $installedCmake.Source } else {
 위의 PowerShell 빌드 명령을 실행한 터미널에서 CTest를 실행합니다.
 
 ```powershell
-& (Join-Path (Split-Path -Parent $cmake) 'ctest.exe') --test-dir build/release --output-on-failure
+& (Join-Path (Split-Path -Parent $cmake) 'ctest.exe') --test-dir build/course-release --output-on-failure
 ```
 
 Visual Studio 프리셋으로 빌드했다면 `ctest --preset deepprint-release`를 실행합니다.
@@ -460,18 +491,18 @@ $screenSplit = 'log/weight-tuning-20261124-164133/dll-verification/split.csv'
 
 기준 모델로 학습부터 실험용 DLL 빌드, KISA 대조까지 한 번에 실행하려면 저장소 루트에서 `cmake -DSTUDY=branches -P tools/deepprint/replay.cmake` 또는 `cmake -DSTUDY=augmentation -P tools/deepprint/replay.cmake`를 사용합니다. 기본 모델은 `models/release/deepprint_texminu_512.onnx`, 기본 출력은 `experiments/<실험명>/`입니다. 다른 기준 모델은 `-DMODEL=<경로>`로 지정합니다. 이미 학습한 경로는 `-DVERIFY_ONLY=ON -DOUTPUT=<결과 폴더>`로 지정합니다.
 
-각 결과 폴더의 `selection.csv`에서 질감 비중을 읽습니다. 실험용 DLL을 새 빌드 폴더에서 `-DFINGERPRINT_TEXTURE_WEIGHT=<선택한 비중>`, `-DFINGERPRINT_DEEPPRINT_MODEL=<후보 ONNX 절대 경로>`로 빌드한 뒤 `deepprint_research verify`의 마지막 인수에도 같은 비중을 지정합니다.
+각 결과 폴더의 `selection.csv`에서 질감 비중을 읽습니다. 연구용 DLL은 별도 빌드 폴더에 `-DFINGERPRINT_BUILD_RESEARCH=ON -DFINGERPRINT_DEEPPRINT=ON`을 설정하고 `-DFINGERPRINT_TEXTURE_WEIGHT=<선택한 비중>`, `-DFINGERPRINT_DEEPPRINT_MODEL=<후보 ONNX 절대 경로>`로 빌드한 뒤 `deepprint_research verify`의 마지막 인수에도 같은 비중을 지정합니다.
 
 
 ### 노이즈 TIFF 생성 및 일괄 평가
 
-아래 명령의 `build\release`는 MinGW 빌드 경로입니다. Visual Studio 프리셋으로 빌드했다면 `build\deepprint-release`로 바꿉니다.
+아래 명령의 `build\course-release`는 MinGW 빌드 경로입니다. Visual Studio 프리셋으로 빌드했다면 `build\deepprint-release`로 바꿉니다.
 
-아래 예시는 등록은 원본으로 고정하고 인증 쪽에만 시드 `42`의 가우시안 노이즈 `σ=2, 5, 10`을 적용합니다. 각 실행의 출력은 새 폴더에 저장합니다. 배포 성능표의 양측 6조건 평가는 별도 검증 스크립트로 실행합니다. [배포 EER 측정과 재현](#eer-측정과-재현)
+아래 예시는 등록은 원본으로 고정하고 인증 쪽에만 시드 `42`의 가우시안 노이즈 `σ=2, 5, 10`을 적용합니다. 각 실행의 출력은 새 폴더에 저장합니다. 배포 성능표의 양측 6조건 평가는 C++ 평가기 `verify_fvc.exe`로 실행합니다. [배포 EER 측정과 재현](#eer-측정과-재현)
 
 ```powershell
-.\build\release\augment_fvc.exe data/fvc experiments/augmentation/fvc-seed42 42 2 5 10
-.\build\release\evaluate_noise.exe data/fvc experiments/augmentation/fvc-seed42 dist/IndustryAlgorithm.dll experiments/evaluation/deepprint-seed42
+.\build\course-release\augment_fvc.exe data/fvc experiments/augmentation/fvc-seed42 42 2 5 10
+.\build\course-release\evaluate_noise.exe data/fvc experiments/augmentation/fvc-seed42 dist/IndustryAlgorithm.dll experiments/evaluation/deepprint-seed42
 ```
 
 `experiments/augmentation/fvc-seed42/manifest.csv`가 이미 있으면 같은 증강본을 재사용할 수 있습니다. 평가만 반복할 때는 두 번째 명령의 마지막 인자에 새 결과 폴더를 지정합니다.
@@ -484,8 +515,8 @@ $screenSplit = 'log/weight-tuning-20261124-164133/dll-verification/split.csv'
 저장소 루트에서 아래 명령을 실행합니다. 출력 폴더에는 새 이름을 지정합니다.
 
 ```powershell
-.\build\release\augment_fvc.exe data/fvc experiments/augmentation/fvc-robustness --robustness
-.\build\release\evaluate_noise.exe data/fvc experiments/augmentation/fvc-robustness dist/IndustryAlgorithm.dll experiments/evaluation/deepprint-robustness
+.\build\course-release\augment_fvc.exe data/fvc experiments/augmentation/fvc-robustness --robustness
+.\build\course-release\evaluate_noise.exe data/fvc experiments/augmentation/fvc-robustness dist/IndustryAlgorithm.dll experiments/evaluation/deepprint-robustness
 ```
 
 `--robustness`는 원본 한 장마다 가우시안 노이즈 6종(`σ = 2, 5, 10`과 시드 `42, 43`), 회전 4종(`−10°, −5°, +5°, +10°`), 밝기 2종(픽셀값 `−15, +15`)을 각각 생성합니다. 양수 각도는 반시계 방향이며, 회전 영상은 원본 크기를 유지하고 바깥쪽을 흰색으로 채웁니다. FVC 원본 240장 기준 증강본은 2,880장입니다. `--robustness --flip`은 좌우 반전 240장을 추가합니다.
@@ -498,7 +529,7 @@ $screenSplit = 'log/weight-tuning-20261124-164133/dll-verification/split.csv'
 
 ```powershell
 $run = 'run-1795498198097-1824-1'
-.\build\release\tune_weights.exe data/fvc "experiments/app-results/logs/$run/pairs.csv" `
+.\build\course-release\tune_weights.exe data/fvc "experiments/app-results/logs/$run/pairs.csv" `
   "experiments/app-results/templates/$run/worker-1" log/weight-tuning-rerun
 ```
 
@@ -506,7 +537,7 @@ $run = 'run-1795498198097-1824-1'
 
 `log/`의 실험 폴더에서 `split.csv`는 손가락별 분할, `development.csv`는 가중치 후보별 결과, `comparison.csv`는 확인·전체 결과, `summary.txt`는 입력 경로와 선택 기준을 기록합니다. CSV의 오류율 단위는 0~1입니다. [22:78 실험 기록](log/weight-tuning-20261124-164133/summary.txt)
 
-## 촬영본 6:2와 마지막 ID 평가
+## 과거 연구의 촬영본 6:2와 마지막 ID 평가
 
 FVC2002·2004에서 DB별 최대 손가락 ID를 최종 평가용으로 지정합니다. 나머지 9개 ID마다 촬영본 6장을 미세조정에, 2장을 새 촬영본 평가에 사용합니다. 개발 단계에서는 각 ID의 6장 중 5장으로 후보를 학습하고 1장으로 설정과 임계값을 선택합니다. 선택 후에는 6장 전체로 다시 학습합니다.
 
@@ -531,15 +562,14 @@ $cache = 'experiments/cache'
 
 기본 설정으로 빌드한 `IndustryAlgorithm.dll`은 FVC2002(`iType=2`)에 3×3 중값 필터를 적용합니다.
 FVC2004(`iType=3`)는 지문 전경에 각 방향 20% 여백을 둔 영역을 사용하고, 299×299 입력을 축별 최대 18픽셀까지 중심 보정합니다.
-전경이 충분히 검출되지 않으면 전체 프레임을 사용합니다. 평가 앱의 **알고리즘 DLL 선택**에서 빌드한 DLL을 지정하고,
-이전 빌드에서 저장한 등록·비교 템플릿은 업데이트한 DLL로 다시 생성합니다.
+전경이 충분히 검출되지 않으면 전체 프레임을 사용합니다. 평가 앱의 **알고리즘 DLL 선택**에서 빌드한 DLL을 지정합니다. FVC2004의 복원·반전 정보를 새로 포함하려면 해당 원본에서 템플릿을 다시 추출합니다. 이전 형식의 템플릿도 원래 방향으로 비교할 수 있습니다.
 
-FVC2004에 전체 프레임을 사용하려면 별도 빌드 디렉터리에서 `-DFINGERPRINT_FVC2004_ROI=OFF`를 지정합니다.
+FVC2004 전체 프레임 실험은 별도 연구 빌드에서 `-DFINGERPRINT_BUILD_RESEARCH=ON -DFINGERPRINT_DEEPPRINT=ON -DFINGERPRINT_FVC2004_ROI=OFF`를 지정합니다.
 발표 설정의 회귀 테스트는 DB별 첫 TIFF에 대해 등록·비교 템플릿과 발표 모델의 임베딩 기준 벡터를 검사합니다. [기준 벡터](tests/fixtures/deepprint/ft-ordinary-gate/)
 [전처리 후보 비교](log/fvc-preprocessing-screen-20261126/conclusion.txt)
 
 ## 평가 보고서
 
-평가 앱의 **보고서 저장**은 실행한 DB, 비교 규칙, 완료 쌍 수와 지표를 함께 기록합니다. FVC2002 전체 원본 3,160쌍에서 11월 26일 구버전의 EER은 6.48%, 현재 배포 DLL은 0.6870%입니다. [이전 GUI 보고서의 점수 분포](reports/fingerprint-report-20261126-153655.html-graphs/score-distribution.svg) · [현재 배포 DLL의 셀별 실측](log/fvc2004-reflection-deployment/cells.csv)
+평가 앱의 **보고서 저장**은 실행한 DB, 비교 규칙, 완료 쌍 수와 지표를 함께 기록합니다. FVC2002 전체 원본 3,160쌍에서 11월 26일 구버전의 EER은 6.48%, 현재 배포 DLL은 0.3348%입니다. [이전 GUI 보고서의 점수 분포](reports/fingerprint-report-20261126-153655.html-graphs/score-distribution.svg) · [현재 배포 DLL의 셀별 실측](log/fvc-lr-refinement/deployment/cells.csv)
 
 DB별 전처리를 갱신하기 전 평가 그래프도 보관하고 있습니다. [이전 평가의 DET 곡선](reports/assets/det-curves.svg)

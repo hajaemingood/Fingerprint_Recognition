@@ -1,0 +1,14 @@
+{
+    "phase":  "development",
+    "population":  "FVC2004_DB1_B 101-110, 8 shots each",
+    "native_arms":  5,
+    "cells_per_arm":  13,
+    "comparisons_per_arm":  41080,
+    "native_comparisons":  205400,
+    "verified_u16_score_sets":  65,
+    "archive_sha256":  "abb592fe62096cda3f8f0beba6fb58098c7cc2093b9d981d3769b56ad2aac41f",
+    "control_score_differences":  0,
+    "dist_sha256_after":  "9294c8d4e4217ed4a611a549878337010e4e34a997cf6770d004641abf41274e",
+    "passed_candidates":  0,
+    "official_candidate_cells":  0
+}

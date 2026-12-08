@@ -1,0 +1,16 @@
+{
+    "unique_binaries":  9,
+    "cells_per_binary":  93,
+    "pairs_per_binary":  293880,
+    "native_comparisons":  2644920,
+    "published_baseline_cells_reproduced":  93,
+    "failed_extractions":  0,
+    "failed_comparisons":  0,
+    "verified_score_vectors":  837,
+    "archive_sha256":  "30b5cf9de05d75fb539e8fcb4597043320628c2bc2298f1079ad96665f5ff866",
+    "protocol_sha256":  "d0a2c5c36b1955b86c22366622231986f64940ebfb5d57e2bbacc393f0834cf9",
+    "deployed_sha256":  "9294c8d4e4217ed4a611a549878337010e4e34a997cf6770d004641abf41274e",
+    "replacement_candidates":  [
+
+                               ]
+}
