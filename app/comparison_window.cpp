@@ -4,6 +4,7 @@
 #include <commctrl.h>
 #include <commdlg.h>
 #include <shobjidl.h>
+#include <shellapi.h>
 #include <wincodec.h>
 #include <windowsx.h>
 #include <algorithm>
@@ -77,7 +78,7 @@ enum Id
     DistributionBins,
     OutputFolders,
     Home,
-    StartQuick,
+    OpenRegistration,
     StartEvaluation,
     ResumeWork,
     QuickEnrollment,
@@ -101,6 +102,9 @@ enum Id
     BatchNext,
     BatchNavSetup,
     BatchNavResults,
+    BatchNavRanking,
+    BatchNextRules,
+    BatchNextRanking,
     BatchListStep,
     BatchRulesStep,
     BatchDllStep,
@@ -128,6 +132,7 @@ enum Font
     SplashWordmark,
     TableNumber,
     HeaderWordmark,
+    QuickScore,
     FontCount
 };
 struct PreviewImage
@@ -146,26 +151,31 @@ struct ErrorGallery
 };
 
 HICON createApplicationIcon(int size, COLORREF tone = kAccent);
+HICON createHomeWordmark(int width, int height, COLORREF tone);
 
 struct SizedIcon
 {
     HICON handle = nullptr;
     int size = 0;
     COLORREF tone = 0;
+    bool isWordmark = false;
 
     ~SizedIcon() { if (handle) DestroyIcon(handle); }
 
-    void draw(HDC dc, int x, int y, int pixels, COLORREF color)
+    void draw(HDC dc, int x, int y, int pixels, COLORREF color, bool wordmark = false)
     {
         if (pixels <= 0) return;
-        if (pixels != size || color != tone)
+        const int width = wordmark ? pixels * 520 / 125 : pixels;
+        if (pixels != size || color != tone || wordmark != isWordmark)
         {
             if (handle) DestroyIcon(handle);
-            handle = createApplicationIcon(pixels, color);
+            handle = wordmark ? createHomeWordmark(width, pixels, color)
+                              : createApplicationIcon(pixels, color);
+            isWordmark = wordmark;
             size = pixels;
             tone = color;
         }
-        if (handle) DrawIconEx(dc, x, y, handle, pixels, pixels, 0, nullptr, DI_NORMAL);
+        if (handle) DrawIconEx(dc, x, y, handle, width, pixels, 0, nullptr, DI_NORMAL);
     }
 };
 
@@ -178,6 +188,7 @@ struct DllComparison
     double eer = NAN, fmr = NAN, fnmr = NAN, seconds = NAN;
 };
 enum class BatchStep { Data, Rules, Dlls };
+enum class BatchPage { Setup, Results, Ranking };
 struct DllBatch
 {
     fs::path database;
@@ -185,9 +196,11 @@ struct DllBatch
     BatchStep step = BatchStep::Data;
     bool rulesDirty = false;
     std::vector<DllComparison> rows;
+    std::vector<size_t> ranking;
     size_t offset = 0, active = 0;
+    BatchPage page = BatchPage::Setup;
     double threshold = .85;
-    bool running = false, resultsPage = false, hasRun = false;
+    bool running = false, hasRun = false;
     std::atomic<bool> cancel{false}, finished{false};
     std::atomic<size_t> completed{0};
 };
@@ -223,7 +236,8 @@ struct AppState
     DllBatch batch;
     int hoveredSummaryCard = -1;
     double navigationX=24, navigationFromX=24, navigationTargetX=24;
-    bool navigationInitialized=false, navigationMoving=false, navigationQuickMode=false;
+    bool navigationInitialized=false, navigationMoving=false;
+    int navigationMode=-1;
     std::chrono::steady_clock::time_point navigationStarted;
     double setupX=36,setupFromX=36,setupTargetX=36;
     bool setupInitialized=false,setupMoving=false;
@@ -405,12 +419,15 @@ void syncNavigation(AppState &s)
         s.navigationInitialized=false;s.navigationMoving=false;
         KillTimer(s.window,kNavigationTimer);return;
     }
-    const double target=s.quickMode?24.+416.*(s.page==5?2:s.page):24.+208.*s.page;
-    if (!s.navigationInitialized || s.navigationQuickMode!=s.quickMode)
+    const int mode = s.batchMode ? 2 : s.quickMode ? 1 : 0;
+    const double target = s.batchMode ? 24. + 416. * static_cast<int>(s.batch.page)
+                        : s.quickMode ? 24. + 416. * (s.page == 5 ? 2 : s.page)
+                                      : 24. + 208. * s.page;
+    if (!s.navigationInitialized || s.navigationMode!=mode)
     {
         KillTimer(s.window,kNavigationTimer);
         s.navigationX=s.navigationFromX=s.navigationTargetX=target;
-        s.navigationInitialized=true;s.navigationMoving=false;s.navigationQuickMode=s.quickMode;
+        s.navigationInitialized=true;s.navigationMoving=false;s.navigationMode=mode;
         return;
     }
     if (s.navigationTargetX==target) return;
@@ -437,14 +454,18 @@ void advanceSetupNavigation(AppState &s)
 }
 void syncSetupNavigation(AppState &s)
 {
-    if (s.home || s.quickMode || (s.page!=0 && s.page!=2))
+    const int section = s.batchMode ? (s.batch.page == BatchPage::Setup ? 3 : -1)
+                                   : (!s.quickMode && (s.page == 0 || s.page == 2) ? s.page : -1);
+    if (s.home || section < 0)
     {
         s.setupInitialized=false;s.setupMoving=false;KillTimer(s.window,kSetupTimer);return;
     }
-    const double target=s.page==2?36.+612.*s.chart:36.+408.*s.setupStage;
-    if (!s.setupInitialized || s.secondaryPage!=s.page)
+    const double target = s.batchMode ? 36. + 408. * static_cast<int>(s.batch.step)
+                        : s.page == 2 ? 36. + 612. * s.chart
+                                      : 36. + 408. * s.setupStage;
+    if (!s.setupInitialized || s.secondaryPage!=section)
     {
-        s.setupX=s.setupFromX=s.setupTargetX=target;s.setupInitialized=true;s.secondaryPage=s.page;return;
+        s.setupX=s.setupFromX=s.setupTargetX=target;s.setupInitialized=true;s.secondaryPage=section;s.setupMoving=false;KillTimer(s.window,kSetupTimer);return;
     }
     if (s.setupTargetX==target) return;
     advanceSetupNavigation(s);
@@ -669,7 +690,7 @@ void releaseDialogTypeface(HWND dialog)
 }
 void makeFonts(AppState &s)
 {
-    const int heights[]{11,13,15,25,27,16,21,22,13,52,12,13};
+    const int heights[]{11,13,15,25,27,16,21,22,13,52,12,13,42};
     const double scale=(std::min)(s.sx,s.sy);
     if (s.fonts[Body] && std::abs(s.fontScale-scale)<.0001) return;
     std::array<HFONT,FontCount> replacement{};
@@ -716,7 +737,7 @@ void updatePageVisibility(AppState &s)
         if (s.splashVisible) { showIfChanged(control,false);continue; }
         if (s.home)
         {
-            const bool visible = id == StartQuick || id == StartEvaluation || id == StartBatch ||
+            const bool visible = id == OpenRegistration || id == StartEvaluation || id == StartBatch ||
                 (id == ResumeWork && (!s.plan.pairs.empty() || !s.database.empty() || !s.quickEnrollment.empty()));
             showIfChanged(control,visible);
             continue;
@@ -724,11 +745,15 @@ void updatePageVisibility(AppState &s)
         if (s.batchMode)
         {
             const auto &batch = s.batch;
-            bool visible = id == Home || id == BatchNavSetup || id == BatchNavResults;
-            if (batch.resultsPage || batch.step == BatchStep::Dlls)
-                visible = visible || id == BatchRun || ((id == BatchPrevious || id == BatchNext) &&
-                                                       batch.rows.size() > kBatchRowsPerPage);
-            if (!batch.resultsPage)
+            bool visible = id == Home || (id >= BatchNavSetup && id <= BatchNavRanking);
+            if (batch.page == BatchPage::Results || (batch.page == BatchPage::Setup && batch.step == BatchStep::Dlls))
+                visible = visible || id == BatchRun;
+            if (batch.page == BatchPage::Results)
+                visible = visible || id == BatchNextRanking;
+            const size_t rowCount = batch.page == BatchPage::Ranking ? batch.ranking.size() : batch.rows.size();
+            if (batch.page != BatchPage::Setup || batch.step == BatchStep::Dlls)
+                visible = visible || ((id == BatchPrevious || id == BatchNext) && rowCount > kBatchRowsPerPage);
+            if (batch.page == BatchPage::Setup)
             {
                 visible = visible || (id >= BatchListStep && id <= BatchDllStep);
                 if (batch.step == BatchStep::Dlls)
@@ -742,7 +767,7 @@ void updatePageVisibility(AppState &s)
                               (id == BatchImpostorIndex && selected(s, BatchImpostor) == 3);
                 }
                 else
-                    visible = visible || id == BatchDatabase || id == BatchLoadPairs;
+                    visible = visible || id == BatchDatabase || id == BatchLoadPairs || id == BatchNextRules;
             }
             showIfChanged(control, visible);
             continue;
@@ -811,6 +836,10 @@ void updateEnabled(AppState &s)
         const auto &batch = s.batch;
         enableIfChanged(s.controls.at(BatchNavSetup), !batch.running);
         enableIfChanged(s.controls.at(BatchNavResults), batch.hasRun);
+        const bool rankingReady = batch.hasRun && !batch.running;
+        enableIfChanged(s.controls.at(BatchNavRanking), rankingReady);
+        enableIfChanged(s.controls.at(BatchNextRanking), rankingReady);
+        enableIfChanged(s.controls.at(BatchNextRules), !batch.database.empty());
         enableIfChanged(s.controls.at(BatchListStep), !batch.running);
         enableIfChanged(s.controls.at(BatchRulesStep), !batch.running && !batch.database.empty());
         enableIfChanged(s.controls.at(BatchDllStep), !batch.running && !batch.plan.pairs.empty() && !batch.rulesDirty);
@@ -824,9 +853,10 @@ void updateEnabled(AppState &s)
         enableIfChanged(s.controls.at(BatchRun), batch.running ? !batch.cancel.load() :
             !batch.rulesDirty && !batch.plan.pairs.empty() && batch.rows.size() >= 2);
         enableIfChanged(s.controls.at(BatchPrevious), batch.offset > 0);
-        enableIfChanged(s.controls.at(BatchNext), batch.offset + kBatchRowsPerPage < batch.rows.size());
+        const size_t rowCount = batch.page == BatchPage::Ranking ? batch.ranking.size() : batch.rows.size();
+        enableIfChanged(s.controls.at(BatchNext), batch.offset + kBatchRowsPerPage < rowCount);
         setTextIfChanged(s.controls.at(BatchRun), batch.running ? L"비교 중지" :
-            batch.resultsPage ? L"다시 비교" : L"다음 · 비교 실행  →");
+            batch.page == BatchPage::Results ? L"다시 비교" : L"다음 · 비교 실행  →");
         updatePageVisibility(s);
         return;
     }
@@ -841,7 +871,6 @@ void updateEnabled(AppState &s)
     for (int stage=0;stage<3;++stage)
         enableIfChanged(s.controls.at(SetupData+stage), !s.running && (stage==0 ||
             (stage==1 ? !s.database.empty() : !s.database.empty() && !s.algorithm.empty())));
-    enableIfChanged(s.controls.at(StartQuick), !s.running);
     enableIfChanged(s.controls.at(StartEvaluation), !s.running);
     enableIfChanged(s.controls.at(QuickEnrollment), !s.running);
     enableIfChanged(s.controls.at(QuickAttempt), !s.running);
@@ -864,6 +893,8 @@ void updateEnabled(AppState &s)
             s.running ? L"비교 중지" : results ? L"보고서 구성  →" : L"다시 비교  →");
         updatePageVisibility(s); return;
     }
+    enableIfChanged(s.controls.at(NavSettings), true);
+    enableIfChanged(s.controls.at(NavResults), true);
     for (int id :
          {Db, BrowseDb, DllPath, BrowseDll, Registration, Genuine, Impostor, RegistrationIndex,
           GenuineIndex, ImpostorIndex, RandomCount, Generate, Parallel, LoadPairs, OutputFolders})
@@ -967,9 +998,12 @@ void layout(AppState &s)
     place(s, Home, 1208, 24, 48, 44);
     place(s, StartEvaluation, 68, 498, 310, 44);
     place(s, StartBatch, 482, 498, 334, 44);
-    place(s, StartQuick, 920, 498, 292, 44);
-    place(s, BatchNavSetup, 24, 126, 608, 44);
-    place(s, BatchNavResults, 648, 126, 608, 44);
+    place(s, OpenRegistration, 920, 498, 292, 44);
+    place(s, BatchNavSetup, 24, 126, 400, 44);
+    place(s, BatchNavResults, 440, 126, 400, 44);
+    place(s, BatchNavRanking, 856, 126, 400, 44);
+    place(s, BatchNextRules, 1016, 818, 240, 36);
+    place(s, BatchNextRanking, 1016, 818, 240, 36);
     place(s, BatchListStep, 36, 214, 392, 44);
     place(s, BatchRulesStep, 444, 214, 392, 44);
     place(s, BatchDllStep, 852, 214, 392, 44);
@@ -987,7 +1021,8 @@ void layout(AppState &s)
     place(s, BatchAddDlls, 48, 334, 216, 36);
     place(s, BatchClearDlls, 280, 334, 216, 36);
     place(s, BatchSavePairs, 1016, 334, 216, 36);
-    place(s, BatchRun, 1016, 818, 240, 36);
+    const bool batchResults = s.batch.page == BatchPage::Results;
+    place(s, BatchRun, batchResults ? 824 : 1016, 818, batchResults ? 176 : 240, 36);
     place(s, BatchPrevious, 24, 818, 140, 36);
     place(s, BatchNext, 176, 818, 140, 36);
     place(s, ResumeWork, 1000, 660, 204, 42);
@@ -1478,7 +1513,24 @@ void startDllBatch(AppState &s)
     });
     batch.running = true;
     batch.hasRun = true;
-    batch.resultsPage = true;
+    batch.page = BatchPage::Results;
+}
+double rankingValue(const DllComparison &row)
+{
+    return std::round(row.eer * 1000000.) / 1000000.;
+}
+void rankDllBatch(DllBatch &batch)
+{
+    batch.ranking.clear();
+    for (size_t i = 0; i < batch.rows.size(); ++i)
+    {
+        const auto &row = batch.rows[i];
+        if (std::isfinite(row.eer)) batch.ranking.push_back(i);
+    }
+    std::stable_sort(batch.ranking.begin(), batch.ranking.end(), [&](size_t first, size_t second)
+    {
+        return rankingValue(batch.rows[first]) < rankingValue(batch.rows[second]);
+    });
 }
 void pollDllBatch(AppState &s)
 {
@@ -1489,6 +1541,7 @@ void pollDllBatch(AppState &s)
         if (s.batch.cancel)
             for (auto &row : s.batch.rows)
                 if (row.status == L"대기") row.status = L"미실행";
+        rankDllBatch(s.batch);
         updateEnabled(s);
     }
     invalidate(s);
@@ -1521,6 +1574,12 @@ void drawHeadingIcon(const AppState &s,HDC dc,int x,int y,const std::wstring &gr
             segment(3,3,3,21);segment(3,21,22,21);
             const POINT trend[]{{24,64},{44,44},{60,52},{84,20}};
             Polyline(canvas,trend,4);segment(17,5,21,5);segment(21,5,21,9);
+        }
+        else if(group==L"대회 등록")
+        {
+            segment(11,5,4,5);segment(4,5,4,20);
+            segment(4,20,19,20);segment(19,20,19,13);
+            segment(11,13,21,3);segment(21,3,15,3);segment(21,3,21,9);
         }
         else if(group==L"1:1 비교")
         {
@@ -1696,7 +1755,7 @@ void drawSetupPage(AppState &s, HDC dc)
         drawCard(s,dc,280,322,720,296);
         const bool data=s.setupStage==0;
         write(s,dc,data?L"테스트 데이터 선택":L"알고리즘 DLL 선택",312,350,656,32,SectionTitle,kNavy);
-        write(s,dc,data?L"비교할 지문이 들어 있는 DB 폴더":L"평가에 사용할 KISA 호환 x64 DLL",312,394,656,26,Body,kMuted);
+        write(s,dc,data?L"비교할 지문이 들어 있는 DB 폴더":L"평가할 내 알고리즘 DLL (KISA 호환 x64)",312,394,656,26,Body,kMuted);
         if (data && !s.database.empty())
             write(s,dc,std::to_wstring(s.plan.images.size())+L"장 · "+std::to_wstring(s.plan.fingers)+L"개 손가락",312,554,656,26,Body,kMuted);
         return;
@@ -1734,35 +1793,37 @@ void drawPreviewImage(const AppState &s, HDC dc, const PreviewImage &image,
 void drawBrandHeader(AppState &s, HDC dc)
 {
     constexpr int headerWidth = 1280;
-    constexpr int brandLeft = 72;
-    constexpr int iconSize = 50;
+    constexpr int brandLeft = 32;
+    constexpr int logoHeight = 47;
+    constexpr int logoWidth = logoHeight * 520 / 125;
     constexpr UINT centered = DT_CENTER | DT_VCENTER | DT_SINGLELINE | DT_NOCLIP;
 
     band(s, dc, 0, 184, s.home ? kNavy : kCard);
     line(s, dc, 0, 184, headerWidth, 184, s.home ? kNavy : RGB(211, 216, 230));
-    const RECT icon = box(s, 100 - iconSize / 2, 15, iconSize, iconSize);
-    s.headerIcon.draw(dc, icon.left, icon.top, icon.right - icon.left, s.home ? kCard : kAccent);
+    const RECT wordmark = box(s, brandLeft, 17, logoWidth, logoHeight);
+    s.headerIcon.draw(dc, wordmark.left, wordmark.top, wordmark.bottom - wordmark.top,
+                      s.home ? kCard : kAccent, true);
     if (s.home)
     {
         constexpr UINT leftAligned = DT_LEFT | DT_VCENTER | DT_SINGLELINE | DT_NOCLIP;
         constexpr int textWidth = headerWidth - brandLeft - 24;
-        write(s, dc, L"지문 인식 프로그램 Fingerprint Lab", brandLeft, 76, textWidth, 44, Heading, kCard, leftAligned);
-        write(s, dc, L"인식 성능·처리 속도·안정성을 평가하고, 개별 지문 쌍도 1:1 비교로 확인합니다.",
-              brandLeft, 123, textWidth, 32, Body, RGB(204,217,234), leftAligned);
+        write(s, dc, L"과학수사 지문 챌린지", brandLeft, 82, textWidth, 48, Heading, kCard, leftAligned);
+        write(s, dc, L"내 알고리즘을 평가하고 제출할 버전을 선택하세요.",
+              brandLeft, 134, textWidth, 30, Body, RGB(204,217,234), leftAligned);
         return;
     }
-    write(s, dc, s.batchMode ? L"여러 DLL 비교" : s.quickMode ? L"빠른 1:1 비교" : L"알고리즘 성능 분석",
-          10, 72, 180, 32, HeaderWordmark, kAccent, centered);
+    write(s, dc, s.batchMode ? L"내 DLL 순위 비교" : s.quickMode ? L"지문 1:1 확인" : L"단일 DLL 성능 평가",
+          brandLeft, 72, logoWidth, 32, HeaderWordmark, kAccent, centered);
     line(s, dc, 0, 107, headerWidth, 107, kBorder);
 }
 void drawHomePage(AppState &s, HDC dc)
 {
-    const wchar_t *titles[]{L"알고리즘 성능 분석", L"여러 DLL 비교", L"빠른 1:1 비교"};
+    const wchar_t *titles[]{L"단일 DLL 성능 평가", L"내 DLL 순위 비교", L"대회 등록"};
     const wchar_t *descriptions[]{
-        L"알고리즘 하나의 인식 정확도, 처리 속도, 실패율을 평가합니다.",
-        L"여러 알고리즘에 같은 지문 쌍을 적용해 성능을 나란히 비교합니다.",
-        L"등록할 지문과 비교할 지문을 한 장씩 골라 점수와 판정을 확인합니다."};
-    const wchar_t *icons[]{L"알고리즘 분석", L"처리 성능", L"1:1 비교"};
+        L"DLL 1개의 인식 정확도, 처리 속도, 실패율을 확인합니다.",
+        L"내 DLL 여러 개를 같은 지문 쌍으로 비교해 EER이 낮은 순으로 순위를 매깁니다.",
+        L"제출할 DLL을 골랐다면 등록하세요."};
+    const wchar_t *icons[]{L"알고리즘 분석", L"처리 성능", L"대회 등록"};
     const int left[]{40, 454, 892}, widths[]{390, 414, 348};
     for (int mode = 0; mode < 3; ++mode)
     {
@@ -1780,7 +1841,7 @@ void drawHomePage(AppState &s, HDC dc)
     std::wstring detail=existing?
         (s.running?L"평가 진행 중 · "+std::to_wstring(s.completed.load())+L" / "+std::to_wstring(s.plan.pairs.size())+L"쌍":
          s.hasRun?L"평가 결과 "+std::to_wstring(s.statistics.completed)+L"쌍 · 화면을 이동해도 결과를 이어서 볼 수 있습니다.":L"진행하던 입력과 설정을 이어서 사용할 수 있습니다."):
-        L"알고리즘 성능 분석으로 전체 평가를 진행하고, 개별 사례는 1:1 비교로 확인하세요.";
+        L"테스트 데이터와 내 DLL을 선택해 첫 평가를 시작하세요.";
     write(s,dc,detail,64,678,900,42,Body,kMuted,DT_WORDBREAK);
 }
 void drawQuickSetup(AppState &s, HDC dc)
@@ -1810,17 +1871,17 @@ void drawPairImages(const AppState &s, HDC dc, const fs::path &registration, con
     for (int side=0;side<2;++side)
     {
         const int x=24+624*side;
-        drawCard(s,dc,x,196,604,428);
+        drawCard(s,dc,x,196,604,344);
         write(s,dc,side?L"비교 이미지":L"등록 이미지",x+24,216,556,30,SectionTitle);
-        drawPreviewImage(s,dc,s.previewImages[side],x+24,264,556,294);
+        drawPreviewImage(s,dc,s.previewImages[side],x+24,258,556,226);
         const auto &path = side ? attempt : registration;
-        write(s,dc,path.filename().wstring(),x+24,576,556,28,Body,kMuted);
+        write(s,dc,path.filename().wstring(),x+24,492,556,28,Body,kMuted);
     }
 }
 void drawQuickResults(AppState &s, HDC dc)
 {
     drawPairImages(s, dc, s.quickEnrollment, s.quickAttempt);
-    drawCard(s,dc,24,648,1232,140);
+    drawCard(s, dc, 24, 560, 1232, 228);
     const Result *result=s.results.empty()?nullptr:&s.results.front();
     std::wstring verdict=L"비교 대기",detail=L"이미지를 선택하고 비교를 실행하세요.";
     COLORREF color=kMuted;
@@ -1837,10 +1898,15 @@ void drawQuickResults(AppState &s, HDC dc)
         verdict=s.cancel?L"비교 중지":L"비교 처리 실패";color=kDanger;
         detail=result && !result->detail.empty()?result->detail:L"입력 이미지와 DLL 상태를 확인하세요.";
     }
-    write(s,dc,verdict,48,666,744,38,Medium,color);
-    write(s,dc,detail,48,716,744,48,Body,kMuted,DT_WORDBREAK);
-    write(s,dc,L"정합 점수",852,664,356,26,Body,kMuted,DT_RIGHT|DT_SINGLELINE|DT_VCENTER);
-    write(s,dc,!s.running && result && result->status==Status::Success?number(result->score,4):L"—",852,704,356,52,Number,kNavy,DT_RIGHT|DT_SINGLELINE|DT_VCENTER);
+    fill(dc, box(s, 48, 586, 36, 4), color);
+    write(s, dc, L"비교 결과", 48, 600, 724, 28, SectionTitle, kNavy);
+    write(s, dc, verdict, 48, 637, 724, 48, Heading, color);
+    write(s, dc, detail, 48, 704, 724, 54, Body, kMuted, DT_WORDBREAK);
+    rounded(dc, box(s, 818, 582, 414, 184), kAccentLight, kAccentLight, 12);
+    constexpr UINT centered = DT_CENTER | DT_SINGLELINE | DT_VCENTER;
+    write(s, dc, L"정합 점수", 838, 604, 374, 32, SectionTitle, kNavy, centered);
+    write(s, dc, !s.running && result && result->status == Status::Success ? number(result->score, 4) : L"—",
+          838, 642, 374, 90, QuickScore, kNavy, centered);
 }
 
 void drawErrorGallery(const AppState &s, HDC dc)
@@ -2543,12 +2609,66 @@ void drawReportPage(AppState &s, HDC dc)
 
 }
 
+void drawDllRanking(const AppState &s, HDC dc)
+{
+    const auto &batch = s.batch;
+    constexpr UINT right = DT_RIGHT | DT_VCENTER | DT_SINGLELINE;
+    drawCard(s, dc, 24, 208, 1232, 588);
+    write(s, dc, L"등오류율(EER) 순위", 48, 230, 680, 40, Heading, kNavy);
+    write(s, dc, L"낮을수록 높은 순위 · 평가가 완료된 DLL만 포함", 48, 278, 748, 26, Body, kMuted);
+    write(s, dc, std::to_wstring(batch.ranking.size()) + L" / " + std::to_wstring(batch.rows.size()) + L"개 DLL",
+          936, 278, 296, 26, Body, kMuted, right);
+    if (batch.ranking.empty())
+    {
+        write(s, dc, L"EER을 계산할 수 있는 완료 결과가 없습니다. 본인·타인 쌍이 모두 포함됐는지 확인하세요.",
+              48, 348, 1184, 38, Body, kMuted);
+        return;
+    }
+
+    const double largest = rankingValue(batch.rows[batch.ranking.back()]);
+    const double scale = (std::max)(.0001, largest);
+    const auto label = [](double value) { return percent(value, 4); };
+    constexpr int chartX = 572, chartWidth = 510;
+    write(s, dc, label(0), chartX, 321, 160, 20, Small, kMuted);
+    write(s, dc, label(scale), chartX + chartWidth - 160, 321, 160, 20, Small, kMuted, right);
+    const size_t end = (std::min)(batch.offset + kBatchRowsPerPage, batch.ranking.size());
+    size_t rank = batch.offset;
+    for (size_t i = batch.offset; i < end; ++i)
+    {
+        const auto &row = batch.rows[batch.ranking[i]];
+        const double value = rankingValue(row);
+        while (rank > 0 && rankingValue(batch.rows[batch.ranking[rank - 1]]) == value) --rank;
+        const int y = 350 + static_cast<int>(i - batch.offset) * 66;
+        write(s, dc, std::to_wstring(rank + 1) + L"위", 48, y, 62, 26, BodyBold, kAccent);
+        write(s, dc, row.algorithm.filename().wstring(), 116, y, 432, 26, BodyBold, kInk);
+        write(s, dc, row.algorithm.parent_path().wstring(), 116, y + 26, 432, 20, Small, kMuted,
+              DT_LEFT | DT_VCENTER | DT_SINGLELINE | DT_PATH_ELLIPSIS);
+        rounded(dc, box(s, chartX, y + 9, chartWidth, 14), kAccentLight, kAccentLight, 5);
+        const int width = static_cast<int>(std::lround(chartWidth * value / scale));
+        if (width > 0) fill(dc, box(s, chartX, y + 9, width, 14), kAccent);
+        write(s, dc, label(value), 1098, y, 134, 32, BodyBold, kNavy, right);
+        line(s, dc, 48, y + 50, 1232, y + 50, kBorder);
+        rank = i + 1;
+    }
+    band(s, dc, 808, 52, kCard);
+    line(s, dc, 24, 808, 1256, 808, kBorder);
+    if (batch.ranking.size() > kBatchRowsPerPage)
+        write(s, dc, std::to_wstring(batch.offset + 1) + L"–" + std::to_wstring(end) + L" / " +
+              std::to_wstring(batch.ranking.size()) + L"개", 336, 818, 220, 36, Body, kMuted);
+}
+
 void drawDllBatch(AppState &s, HDC dc)
 {
     const auto &batch = s.batch;
     const auto &plan = batch.plan;
     constexpr UINT right = DT_RIGHT | DT_VCENTER | DT_SINGLELINE | DT_END_ELLIPSIS;
-    fill(dc, box(s, batch.resultsPage ? 648 : 24, 181, 608, 3), kAccent);
+    fill(dc, box(s, static_cast<int>(std::lround(s.navigationX)), 181, 400, 3), kAccent);
+    if (batch.page == BatchPage::Ranking)
+    {
+        drawDllRanking(s, dc);
+        return;
+    }
+    const bool resultsPage = batch.page == BatchPage::Results;
 
     std::wstring scenario = L"DB를 고르거나 기존 비교 목록을 불러오세요.";
     if (!plan.pairs.empty())
@@ -2556,11 +2676,11 @@ void drawDllBatch(AppState &s, HDC dc)
         scenario = plan.settings.database.filename().wstring() + L" · " + std::to_wstring(plan.pairs.size()) + L"쌍 · ";
         scenario += plan.sourceFile.empty() ? L"직접 생성" : plan.sourceFile.filename().wstring();
     }
-    if (!batch.resultsPage)
+    if (!resultsPage)
     {
         rounded(dc, box(s, 24, 200, 1232, 70), kCard, kCard, 14);
         line(s, dc, 24, 270, 1256, 270, kBorder);
-        fill(dc, box(s, 36 + 408 * static_cast<int>(batch.step), 267, 392, 3), kSecondary);
+        fill(dc, box(s, static_cast<int>(std::lround(s.setupX)), 267, 392, 3), kSecondary);
         if (batch.step == BatchStep::Data)
         {
             drawCard(s, dc, 280, 322, 720, 296);
@@ -2570,6 +2690,8 @@ void drawDllBatch(AppState &s, HDC dc)
             rounded(dc, box(s, 312, 438, 656, 34), kCard, kBorder, 6);
             write(s, dc, batch.database.empty() ? L"DB 폴더를 선택하세요" : batch.database.wstring(),
                   324, 438, 632, 34, Body, kInk, DT_LEFT | DT_VCENTER | DT_SINGLELINE | DT_PATH_ELLIPSIS);
+            band(s, dc, 808, 52, kCard);
+            line(s, dc, 24, 808, 1256, 808, kBorder);
             return;
         }
         if (batch.step == BatchStep::Rules)
@@ -2589,14 +2711,14 @@ void drawDllBatch(AppState &s, HDC dc)
     else
     {
         drawCard(s, dc, 24, 208, 1232, 588);
-        write(s, dc, L"동일 쌍 비교 결과", 48, 224, 500, 32, SectionTitle, kNavy);
+        write(s, dc, L"동일 지문 쌍 평가 결과", 48, 224, 500, 32, SectionTitle, kNavy);
         write(s, dc, scenario, 48, 264, 660, 28, Body, kMuted);
         write(s, dc, L"FMR·FNMR 공통 임계값  " + number(batch.threshold), 728, 264, 504, 28, Body, kMuted, right);
     }
 
     const int positions[]{532, 662, 792, 922, 1052};
     const wchar_t *headers[]{L"EER", L"FMR", L"FNMR", L"경과 (초)", L"처리 실패"};
-    if (batch.resultsPage)
+    if (resultsPage)
     {
         write(s, dc, L"알고리즘 DLL", 48, 314, 460, 28, BodyBold, kMuted);
         for (size_t column = 0; column < std::size(headers); ++column)
@@ -2616,11 +2738,11 @@ void drawDllBatch(AppState &s, HDC dc)
     for (size_t i = 0; i < rows.size(); ++i)
     {
         const auto &row = rows[i];
-        const int y = (batch.resultsPage ? 350 : 390) + static_cast<int>(i) * 52;
+        const int y = (resultsPage ? 350 : 390) + static_cast<int>(i) * 52;
         write(s, dc, row.algorithm.filename().wstring(), 48, y + 2, 450, 24, BodyBold, kInk);
-        write(s, dc, row.algorithm.parent_path().wstring(), 48, y + 26, batch.resultsPage ? 450 : 1184, 22, Small, kMuted,
+        write(s, dc, row.algorithm.parent_path().wstring(), 48, y + 26, resultsPage ? 450 : 1184, 22, Small, kMuted,
               DT_LEFT | DT_VCENTER | DT_SINGLELINE | DT_PATH_ELLIPSIS);
-        if (batch.resultsPage)
+        if (resultsPage)
         {
             auto status = row.status;
             if (batch.running && batch.offset + i == active && status == L"비교 중")
@@ -2651,16 +2773,20 @@ void drawDashboard(AppState &s, HDC dc)
     if (s.splashVisible)
     {
         fill(dc,client,kAccent);
-        const int size=static_cast<int>(std::lround(176*(std::min)(s.sx,s.sy)));
+        const int size=static_cast<int>(std::lround(92*(std::min)(s.sx,s.sy)));
         const int gap=static_cast<int>(std::lround(28*s.sy));
         const int textHeight=static_cast<int>(std::lround(76*s.sy));
-        const int top=(client.bottom-size-gap-textHeight)/2;
-        s.splashIcon.draw(dc, (client.right - size) / 2, top, size, kCard);
+        const int subtitleHeight=static_cast<int>(std::lround(36*s.sy));
+        const int top=(client.bottom-size-gap-textHeight-subtitleHeight)/2;
+        s.splashIcon.draw(dc, (client.right - size * 520 / 125) / 2, top, size, kCard, true);
         RECT caption{static_cast<LONG>(std::lround(24*s.sx)),top+size+gap,
                      client.right-static_cast<LONG>(std::lround(24*s.sx)),top+size+gap+textHeight};
         auto previousFont=SelectObject(dc,s.fonts[SplashWordmark]);
         const auto previousColor=SetTextColor(dc,kCard);const int previousMode=SetBkMode(dc,TRANSPARENT);
-        DrawTextW(dc,L"Fingerprint Lab",-1,&caption,DT_CENTER|DT_VCENTER|DT_SINGLELINE|DT_NOCLIP);
+        DrawTextW(dc,L"지문 챌린지",-1,&caption,DT_CENTER|DT_VCENTER|DT_SINGLELINE|DT_NOCLIP);
+        RECT subtitle{caption.left,caption.bottom,caption.right,caption.bottom+subtitleHeight};
+        SelectObject(dc,s.fonts[Medium]);
+        DrawTextW(dc,L"참가자 워크스페이스",-1,&subtitle,DT_CENTER|DT_VCENTER|DT_SINGLELINE|DT_NOCLIP);
         SetBkMode(dc,previousMode);SetTextColor(dc,previousColor);SelectObject(dc,previousFont);
         return;
     }
@@ -2697,16 +2823,20 @@ void drawButton(AppState &s, const DRAWITEMSTRUCT &item)
 {
     int id = static_cast<int>(item.CtlID);
     bool disabled = (item.itemState & ODS_DISABLED) != 0;
-    bool primary = id == NextPage || id == NextStep || id == RunStop || id == StartEvaluation || id == BatchRun || id == BatchBuildPairs;
+    bool primary = id == NextPage || id == NextStep || id == RunStop || id == StartEvaluation || id == BatchBuildPairs ||
+                   id == BatchNextRules || id == BatchNextRanking ||
+                   (id == BatchRun && (s.batch.page == BatchPage::Setup || s.batch.running));
     const bool galleryArrow = id == PreviousErrorPage || id == NextErrorPage;
     const bool listAction=id==SavePairs || id==LoadPairs || id==ReportSettings || galleryArrow;
-    const bool pageTab = (id >= NavSettings && id <= NavReport) || id == BatchNavSetup || id == BatchNavResults;
+    const bool pageTab = (id >= NavSettings && id <= NavReport) || (id >= BatchNavSetup && id <= BatchNavRanking);
     const bool setupTab = (id >= SetupData && id <= SetupRules) || id==ChartDistribution || id==ChartErrors ||
                           id == BatchListStep || id == BatchRulesStep || id == BatchDllStep;
     const bool stopping = (s.running && (id == RunStop || (id == NextStep && s.page == 1))) ||
                           (s.batch.running && id == BatchRun);
     bool active =
-        (id == BatchNavSetup && !s.batch.resultsPage) || (id == BatchNavResults && s.batch.resultsPage) ||
+        (id == BatchNavSetup && s.batch.page == BatchPage::Setup) ||
+        (id == BatchNavResults && s.batch.page == BatchPage::Results) ||
+        (id == BatchNavRanking && s.batch.page == BatchPage::Ranking) ||
         (id == BatchListStep && s.batch.step == BatchStep::Data) ||
         (id == BatchRulesStep && s.batch.step == BatchStep::Rules) ||
         (id == BatchDllStep && s.batch.step == BatchStep::Dlls) ||
@@ -3313,7 +3443,8 @@ void commandDllBatch(AppState &s, int id)
     if (id == BatchPrevious || id == BatchNext)
     {
         if (id == BatchPrevious && batch.offset > 0) batch.offset -= kBatchRowsPerPage;
-        if (id == BatchNext && batch.offset + kBatchRowsPerPage < batch.rows.size()) batch.offset += kBatchRowsPerPage;
+        const size_t rowCount = batch.page == BatchPage::Ranking ? batch.ranking.size() : batch.rows.size();
+        if (id == BatchNext && batch.offset + kBatchRowsPerPage < rowCount) batch.offset += kBatchRowsPerPage;
         updateEnabled(s);
         invalidate(s);
         return;
@@ -3328,17 +3459,17 @@ void commandDllBatch(AppState &s, int id)
         s.batchMode = false;
         s.home = true;
     }
-    else if (id == BatchNavSetup || id == BatchNavResults)
+    else if ((id >= BatchNavSetup && id <= BatchNavRanking) || id == BatchNextRanking)
     {
-        if (id == BatchNavResults && !batch.hasRun) return;
-        batch.resultsPage = id == BatchNavResults;
+        if (id != BatchNavSetup && !batch.hasRun) return;
+        batch.page = id == BatchNextRanking ? BatchPage::Ranking : static_cast<BatchPage>(id - BatchNavSetup);
         batch.offset = 0;
     }
-    else if (id >= BatchListStep && id <= BatchDllStep)
+    else if ((id >= BatchListStep && id <= BatchDllStep) || id == BatchNextRules)
     {
-        if (id == BatchRulesStep && batch.database.empty()) return;
+        if ((id == BatchRulesStep || id == BatchNextRules) && batch.database.empty()) return;
         if (id == BatchDllStep && (batch.plan.pairs.empty() || batch.rulesDirty)) return;
-        batch.step = static_cast<BatchStep>(id - BatchListStep);
+        batch.step = id == BatchNextRules ? BatchStep::Rules : static_cast<BatchStep>(id - BatchListStep);
         batch.offset = 0;
     }
     else if (id == BatchDatabase)
@@ -3438,7 +3569,7 @@ void command(AppState &s, int id, int code)
         return;
     if (s.batchMode && !s.home)
     {
-        if (s.batch.step == BatchStep::Rules && !s.batch.resultsPage &&
+        if (s.batch.step == BatchStep::Rules && s.batch.page == BatchPage::Setup &&
             ((code == CBN_SELCHANGE && ((id >= BatchRegistration && id <= BatchImpostor) || id == BatchParallel)) ||
              (code == EN_CHANGE && id >= BatchRegistrationIndex && id <= BatchRandomCount)))
         {
@@ -3496,17 +3627,45 @@ void command(AppState &s, int id, int code)
     }
     if (id == Home) { s.home=true; layout(s); return; }
     if (id == ResumeWork) { if(s.page==5)prepareReportView(s);s.home=false; layout(s); return; }
-    if (id == StartQuick || id == StartEvaluation)
+    if (id == OpenRegistration)
+    {
+        wchar_t url[2048]{};
+        const DWORD length = GetEnvironmentVariableW(L"FVC2026_REGISTRATION_URL", url, ARRAYSIZE(url));
+        std::wstring destination;
+        if (length > 8 && length < ARRAYSIZE(url) && std::wstring_view(url).substr(0, 8) == L"https://")
+            destination = url;
+        else
+        {
+            wchar_t executable[32768]{};
+            const DWORD size = GetModuleFileNameW(nullptr, executable, ARRAYSIZE(executable));
+            std::error_code error;
+            if (size > 0 && size < ARRAYSIZE(executable))
+            {
+                const auto demo = fs::path(executable).parent_path() / L"fvc2026-submission.html";
+                if (fs::is_regular_file(demo, error)) destination = demo.wstring();
+            }
+        }
+        if (destination.empty())
+        {
+            MessageBoxW(s.window, L"대회 등록 사이트가 아직 준비 중입니다.", L"대회 등록", MB_OK | MB_ICONINFORMATION);
+            return;
+        }
+        if (reinterpret_cast<INT_PTR>(ShellExecuteW(s.window, L"open", destination.c_str(), nullptr, nullptr, SW_SHOWNORMAL)) <= 32)
+            MessageBoxW(s.window, L"대회 등록 사이트를 열 수 없습니다.", L"대회 등록", MB_OK | MB_ICONWARNING);
+        return;
+    }
+    if (id == StartEvaluation)
     {
         if (s.running) return;
-        s.home=false;
-        if (s.quickMode!=(id==StartQuick)) { s.reportCustomized=false;s.reportOptions={};s.reportDirty=true; }
-        s.quickMode=id==StartQuick;
-        s.page=0;
-        s.setupStage=0;
-        if (!s.quickMode && s.plan.singlePair) s.dirty=true;
-        s.status=s.quickMode?L"1:1 비교에 사용할 알고리즘 DLL을 선택하세요.":L"DB와 DLL을 선택한 뒤 평가 규칙을 설정하세요.";
-        layout(s);return;
+        s.home = false;
+        if (s.quickMode) { s.reportCustomized=false;s.reportOptions={};s.reportDirty=true; }
+        s.quickMode = false;
+        s.page = 0;
+        s.setupStage = 0;
+        if (s.plan.singlePair) s.dirty = true;
+        s.status = L"DB와 DLL을 선택한 뒤 평가 규칙을 설정하세요.";
+        layout(s);
+        return;
     }
     if (id == QuickEnrollment || id == QuickAttempt)
     {
@@ -3864,6 +4023,61 @@ fs::path findRoot()
     return directory;
 }
 // User-provided fingerprint artwork, embedded for portable UI branding.
+HICON createTintedArtworkIcon(BYTE *png, DWORD pngSize, int width, int height, COLORREF tone)
+{
+    struct Decoder
+    {
+        IWICImagingFactory *factory=nullptr;IWICStream *stream=nullptr;
+        IWICBitmapDecoder *decoder=nullptr;IWICBitmapFrameDecode *frame=nullptr;
+        IWICBitmapScaler *scaler=nullptr;IWICFormatConverter *converter=nullptr;
+        ~Decoder()
+        {
+            if(converter)converter->Release();if(scaler)scaler->Release();
+            if(frame)frame->Release();if(decoder)decoder->Release();
+            if(stream)stream->Release();if(factory)factory->Release();
+        }
+    } image;
+    if (FAILED(CoCreateInstance(CLSID_WICImagingFactory,nullptr,CLSCTX_INPROC_SERVER,
+            IID_PPV_ARGS(&image.factory))) ||
+        FAILED(image.factory->CreateStream(&image.stream)) ||
+        FAILED(image.stream->InitializeFromMemory(png,pngSize)) ||
+        FAILED(image.factory->CreateDecoderFromStream(image.stream,nullptr,WICDecodeMetadataCacheOnLoad,&image.decoder)) ||
+        FAILED(image.decoder->GetFrame(0,&image.frame)) ||
+        FAILED(image.factory->CreateBitmapScaler(&image.scaler)) ||
+        FAILED(image.scaler->Initialize(image.frame,width,height,WICBitmapInterpolationModeFant)) ||
+        FAILED(image.factory->CreateFormatConverter(&image.converter)) ||
+        FAILED(image.converter->Initialize(image.scaler,GUID_WICPixelFormat32bppPBGRA,
+            WICBitmapDitherTypeNone,nullptr,0.,WICBitmapPaletteTypeCustom))) return nullptr;
+    BITMAPINFO info{};info.bmiHeader.biSize=sizeof(BITMAPINFOHEADER);
+    info.bmiHeader.biWidth=width;info.bmiHeader.biHeight=-height;
+    info.bmiHeader.biPlanes=1;info.bmiHeader.biBitCount=32;info.bmiHeader.biCompression=BI_RGB;
+    void *pixels=nullptr;
+    HBITMAP color=CreateDIBSection(nullptr,&info,DIB_RGB_COLORS,&pixels,nullptr,0);
+    if (!color) return nullptr;
+    const UINT stride = static_cast<UINT>(width) * 4;
+    if (FAILED(image.converter->CopyPixels(nullptr,stride,stride * height,static_cast<BYTE *>(pixels))))
+    { DeleteObject(color);return nullptr; }
+    // Preserve the artwork's alpha coverage when applying the selected icon color.
+    auto *bgra=static_cast<BYTE *>(pixels);
+    for (size_t i=0;i<static_cast<size_t>(width)*height;++i)
+    {
+        const unsigned alpha=bgra[i*4+3];
+        bgra[i*4]=static_cast<BYTE>(GetBValue(tone)*alpha/255);
+        bgra[i*4+1]=static_cast<BYTE>(GetGValue(tone)*alpha/255);
+        bgra[i*4+2]=static_cast<BYTE>(GetRValue(tone)*alpha/255);
+    }
+    const size_t maskStride = (static_cast<size_t>(width) + 15) / 16 * 2;
+    const std::vector<BYTE> maskBits(maskStride * height);
+    HBITMAP mask=CreateBitmap(width,height,1,1,maskBits.data());
+    HICON icon=nullptr;
+    if (mask)
+    {
+        ICONINFO iconInfo{};iconInfo.fIcon=TRUE;iconInfo.hbmColor=color;iconInfo.hbmMask=mask;
+        icon=CreateIconIndirect(&iconInfo);DeleteObject(mask);
+    }
+    DeleteObject(color);return icon;
+}
+
 HICON createApplicationIcon(int size, COLORREF tone)
 {
     static BYTE png[]{
@@ -4730,57 +4944,15 @@ HICON createApplicationIcon(int size, COLORREF tone)
         0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x9a,0xcc,0xff,0x00,0xba,0xb1,0xa6,0xd6,
         0x44,0xaf,0x23,0xe6,0x00,0x00,0x00,0x00,0x49,0x45,0x4e,0x44,0xae,0x42,0x60,0x82,
     };
-    struct Decoder
-    {
-        IWICImagingFactory *factory=nullptr;IWICStream *stream=nullptr;
-        IWICBitmapDecoder *decoder=nullptr;IWICBitmapFrameDecode *frame=nullptr;
-        IWICBitmapScaler *scaler=nullptr;IWICFormatConverter *converter=nullptr;
-        ~Decoder()
-        {
-            if(converter)converter->Release();if(scaler)scaler->Release();
-            if(frame)frame->Release();if(decoder)decoder->Release();
-            if(stream)stream->Release();if(factory)factory->Release();
-        }
-    } image;
-    if (FAILED(CoCreateInstance(CLSID_WICImagingFactory,nullptr,CLSCTX_INPROC_SERVER,
-            IID_PPV_ARGS(&image.factory))) ||
-        FAILED(image.factory->CreateStream(&image.stream)) ||
-        FAILED(image.stream->InitializeFromMemory(png,static_cast<DWORD>(sizeof(png)))) ||
-        FAILED(image.factory->CreateDecoderFromStream(image.stream,nullptr,WICDecodeMetadataCacheOnLoad,&image.decoder)) ||
-        FAILED(image.decoder->GetFrame(0,&image.frame)) ||
-        FAILED(image.factory->CreateBitmapScaler(&image.scaler)) ||
-        FAILED(image.scaler->Initialize(image.frame,size,size,WICBitmapInterpolationModeFant)) ||
-        FAILED(image.factory->CreateFormatConverter(&image.converter)) ||
-        FAILED(image.converter->Initialize(image.scaler,GUID_WICPixelFormat32bppPBGRA,
-            WICBitmapDitherTypeNone,nullptr,0.,WICBitmapPaletteTypeCustom))) return nullptr;
-    BITMAPINFO info{};info.bmiHeader.biSize=sizeof(BITMAPINFOHEADER);
-    info.bmiHeader.biWidth=size;info.bmiHeader.biHeight=-size;
-    info.bmiHeader.biPlanes=1;info.bmiHeader.biBitCount=32;info.bmiHeader.biCompression=BI_RGB;
-    void *pixels=nullptr;
-    HBITMAP color=CreateDIBSection(nullptr,&info,DIB_RGB_COLORS,&pixels,nullptr,0);
-    if (!color) return nullptr;
-    const UINT stride = static_cast<UINT>(size) * 4;
-    if (FAILED(image.converter->CopyPixels(nullptr,stride,stride * size,static_cast<BYTE *>(pixels))))
-    { DeleteObject(color);return nullptr; }
-    // Preserve the artwork's alpha coverage when applying the selected icon color.
-    auto *bgra=static_cast<BYTE *>(pixels);
-    for (size_t i=0;i<static_cast<size_t>(size)*size;++i)
-    {
-        const unsigned alpha=bgra[i*4+3];
-        bgra[i*4]=static_cast<BYTE>(GetBValue(tone)*alpha/255);
-        bgra[i*4+1]=static_cast<BYTE>(GetGValue(tone)*alpha/255);
-        bgra[i*4+2]=static_cast<BYTE>(GetRValue(tone)*alpha/255);
-    }
-    const size_t maskStride = (static_cast<size_t>(size) + 15) / 16 * 2;
-    const std::vector<BYTE> maskBits(maskStride * size);
-    HBITMAP mask=CreateBitmap(size,size,1,1,maskBits.data());
-    HICON icon=nullptr;
-    if (mask)
-    {
-        ICONINFO iconInfo{};iconInfo.fIcon=TRUE;iconInfo.hbmColor=color;iconInfo.hbmMask=mask;
-        icon=CreateIconIndirect(&iconInfo);DeleteObject(mask);
-    }
-    DeleteObject(color);return icon;
+    return createTintedArtworkIcon(png, sizeof(png), size, size, tone);
+}
+
+HICON createHomeWordmark(int width, int height, COLORREF tone)
+{
+    static BYTE png[] = {
+#include "fvc2026_logo.inc"
+    };
+    return createTintedArtworkIcon(png, sizeof(png), width, height, tone);
 }
 
 void createControls(AppState &s)
@@ -4834,23 +5006,26 @@ void createControls(AppState &s)
     addButton(s, LoadPairs, L"비교 목록 불러오기");
     addButton(s, OutputFolders, L"저장 폴더 설정…");
     addButton(s, Home, L"시작 화면");
-    addButton(s, StartQuick, L"빠른 1:1 비교 시작  →");
-    addButton(s, StartBatch, L"여러 DLL 비교 시작  →");
+    addButton(s, OpenRegistration, L"대회 사이트에서 등록  ↗");
+    addButton(s, StartBatch, L"내 DLL 순위 비교 시작  →");
     addButton(s, BatchDatabase, L"DB 폴더 선택…");
     addButton(s, BatchLoadPairs, L"비교 목록 불러오기");
     addButton(s, BatchSavePairs, L"비교 목록 저장");
     addButton(s, BatchAddDlls, L"DLL 추가…");
     addButton(s, BatchClearDlls, L"DLL 목록 비우기");
-    addButton(s, BatchRun, L"동일 쌍 비교 실행");
+    addButton(s, BatchRun, L"같은 지문 쌍으로 평가");
     addButton(s, BatchPrevious, L"← 이전 DLL");
     addButton(s, BatchNext, L"다음 DLL →");
     addButton(s, BatchNavSetup, L"01  비교 설정");
     addButton(s, BatchNavResults, L"02  비교 결과");
+    addButton(s, BatchNavRanking, L"03  EER 순위");
+    addButton(s, BatchNextRules, L"다음 · 비교 설정  →");
+    addButton(s, BatchNextRanking, L"다음 · EER 순위  →");
     addButton(s, BatchListStep, L"데이터 선택");
     addButton(s, BatchRulesStep, L"비교·실행 설정");
     addButton(s, BatchDllStep, L"비교 DLL 추가");
-    addButton(s, BatchBuildPairs, L"비교 목록 만들기  →");
-    addButton(s, StartEvaluation, L"성능 분석 시작  →");
+    addButton(s, BatchBuildPairs, L"다음 · 비교 목록 만들기  →");
+    addButton(s, StartEvaluation, L"단일 DLL 성능 평가 시작  →");
     addButton(s, ResumeWork, L"작업 이어가기  →");
     addButton(s, QuickEnrollment, L"등록 이미지 선택…");
     addButton(s, QuickAttempt, L"비교 이미지 선택…");
@@ -5210,7 +5385,7 @@ int runComparisonWindow(HINSTANCE instance, int showCommand)
         h = (std::min)(bounds.bottom - bounds.top, work.bottom - work.top);
     HWND window =
         RegisterClassW(&type)
-            ? CreateWindowExW(WS_EX_CONTROLPARENT, kClassName, L"Fingerprint Lab · 평가 워크스페이스",
+            ? CreateWindowExW(WS_EX_CONTROLPARENT, kClassName, L"FVC2026 · 참가자 워크스페이스",
                               style, work.left + (work.right - work.left - w) / 2,
                               work.top + (work.bottom - work.top - h) / 2, w, h, nullptr, nullptr,
                               instance, &state)
