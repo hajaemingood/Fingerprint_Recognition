@@ -1,4 +1,4 @@
-"""Re-enroll the FVC2004 originals, then score the frozen protocol using the installed DLL."""
+"""Verify the installed DLL on all ten fingers per DB and report full-dataset metrics."""
 import csv
 import ctypes as ct
 import gzip
@@ -46,7 +46,8 @@ def main():
     historic = Frames('final')
     archive_receipts = {r['path']:r for r in read(STUDY/'final-archives.csv')}
     templates = {r['input_sha256']:r for r in read(STUDY/'final-templates.csv')}
-    expected_cells = {(r['db'],r['mode'],int(r['seed']),r['split'],r['arm']):r for r in read(STUDY/'final-cells.csv')}
+    expected_cells = {(r['db'], r['mode'], int(r['seed']), r['arm']): r
+                      for r in read(STUDY/'final-cells.csv') if r['split'] == 'all-10'}
     cells, fresh, enrollments, verified = [], [], [], []
     for db in (DB, *[d for d in DBS if d != DB]):
         archive = STUDY/(db+'-final-pairs.csv.gz')
@@ -104,21 +105,17 @@ def main():
                     assert value == int(rec['candidate']) and cut == int(rec['cutoff'])
                     old = int(rec['dist'])
                     changes += int(old!=value)
-                    held = finger(i)%2==1 and finger(j)%2==1
-                    assert int(held)==int(rec['held'])
                     for arm,score in [('dist',old),('candidate',value)]:
-                        observation = (i,j,score,cut)
-                        observations['all-10',arm].append(observation)
-                        if held:observations['held-5',arm].append(observation)
+                        observations[arm].append((i,j,score,cut))
                 if db != DB:assert changes==0
-                for (split,arm),obs in observations.items():
+                for arm,obs in observations.items():
                     metrics = counts(obs)
-                    before = expected_cells.pop((db,mode,seed,split,arm))
-                    assert len(obs)==(780 if split=='held-5' else 3160)
+                    before = expected_cells.pop((db,mode,seed,arm))
+                    assert len(obs)==3160 and metrics['genuine']==280 and metrics['impostor']==2880
                     assert all(abs(v-float(before[k]))<1e-10 for k,v in metrics.items())
-                    cells.append(dict(db=db,mode=mode,seed=seed,split=split,arm=arm,
+                    cells.append(dict(db=db,mode=mode,seed=seed,split='all-10',arm=arm,
                                       fixed_threshold=cut/1000,**metrics))
-                verified.append(dict(db=db,mode=mode,seed=seed,all_pairs=3160,held_pairs=780,
+                verified.append(dict(db=db,mode=mode,seed=seed,all_pairs=3160,
                                      mismatches_from_approved=0,changes_from_previous=changes))
             assert next(scores,None) is None
         print(db,'97,960 installed-DLL comparisons verified',flush=True)
@@ -128,7 +125,7 @@ def main():
     runtime = get_handle('onnxruntime.dll')
     assert runtime and module_path(runtime).samefile(LIVE.with_name('onnxruntime.dll'))
     assert not expected_cells and len(verified)==93 and len(enrollments)==80
-    summary = summarize(cells)
+    summary = summarize(cells, splits=('all-10',))
     for row in summary:
         row['version']='installed' if row.pop('arm')=='candidate' else 'previous'
     save(HERE/'summary.csv',summary)
@@ -137,7 +134,7 @@ def main():
     save(HERE/'fresh-api.csv',fresh)
     save(HERE/'fvc2004-enrollments.csv',enrollments)
     save(HERE/'package.csv',assets)
-    print('Verified 93 cells and 293,880 pairs, including 72,540 held pairs.',flush=True)
+    print('Verified all 10 fingers per DB: 93 cells and 293,880 comparisons.',flush=True)
 
 
 if __name__=='__main__':

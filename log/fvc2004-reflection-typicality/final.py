@@ -42,9 +42,9 @@ def regression_images(db,table,bank,api):
     save(OUT/(db+'-template-regression.csv'),records)
     return len(records)
 
-def summarize(cells):
+def summarize(cells, splits=('held-5', 'all-10')):
     result=[]
-    for split in ('held-5','all-10'):
+    for split in splits:
         for arm in ('dist','candidate'):
             macro=[]
             for db in DBS:

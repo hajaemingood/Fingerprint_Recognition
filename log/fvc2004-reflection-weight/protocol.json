@@ -1,0 +1,14 @@
+{
+  "database": "FVC2004_DB1_B",
+  "live_dll": "9294c8d4e4217ed4a611a549878337010e4e34a997cf6770d004641abf41274e",
+  "runtime": "4cb41e89b8bf30578e1dd95e9c40292d61974a4bfcd666409302c4f0c5aa8ce0",
+  "baseline_mirror_weight": 0.25,
+  "candidate_mirror_weight": 0.50,
+  "hypothesis": "The reflected comparison can recover low genuine scores when the unreflected comparison is weak. Give the two already-extracted orientations equal weight. Only the multiplier of (reflected-original) changes; retain the existing +/-30 limit, rounding, crop, extractor, adapter, and compatibility fallback.",
+  "score": "clip_0_1000(original + clip_minus30_plus30(floor(weight*(reflected-original)+offset+0.5))). Same offset for both arms in each comparison. No threshold or weight sweep.",
+  "development": "Even IDs 102,104,106,108,110 only; ten folds holding out two fingers. Use the existing control's reflection offset independently determined from complementary three clean fingers. Set the fold operating cutoff at the EER cutoff of the cap-30, weight-0.25 reference on precisely those same three clean fingers. No new fitted parameters or training noise. Distinct captures only. Pool folds within clean and each of six bilateral noise conditions on each of seeds 13217,13219. Report counts and gains/losses using the same cutoff for both arms.",
+  "deployed_control": "Separately check the installed DLL on every unique even-ID development pair against the formula at its shipped offset +7. Show both formulas on 780 pairs per cell at the installed cutoff 855, with no duplicated genuine observations. This descriptive check shares the five IDs formerly used to set the shipped offset.",
+  "diagnostics": "For each baseline error count whether both uncorrected orientation scores lie on the wrong side of the same operating cutoff, or only one or neither. Show newly created/recovered errors. These counts describe mechanisms and do not select settings.",
+  "promotion": "Against the fold-specific reference: clean EER, each seed's 6-condition mean and both seed-specific g5 EERs must not increase; summed FA and FR must each not increase; clean or overall noise must strictly improve. Tolerance 1e-10 percentage points. If rejected stop without new final scoring or changing dist. If passed, implement the frozen multiplier with the existing deployed offset +7 in a separate DLL, verify native parity, then score the odd five IDs and five held seeds; report all ten separately. Do not revisit the choice after held scoring.",
+  "targets": "Judge strictly less than 1% on FVC2004 held-five clean EER. Report bilateral six-noise mean against 1% separately. Quote previously verified deployment metrics separately from this experiment. No deployment or push."
+}
