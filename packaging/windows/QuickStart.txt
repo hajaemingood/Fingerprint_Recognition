@@ -1,6 +1,7 @@
 Fingerprint Lab · Windows x64 설치 확인
 
-1. 시작 메뉴에서 Fingerprint Lab을 열고 ‘성능 분석 시작’을 누릅니다.
+1. 시작 메뉴에서 Fingerprint Lab을 열고 FVC2026 참가자 워크스페이스에서
+   ‘단일 DLL 성능 평가 시작’을 누릅니다.
 2. ‘DB 폴더 선택’에서 설치 폴더 아래 samples\FVC2004_DB1_B를 선택합니다.
    설치 마법사에서 선택한 폴더를 사용합니다. 첫 설치의 기본값은
    %LOCALAPPDATA%\Programs\FingerprintLab 입니다.
@@ -19,4 +20,6 @@ Fingerprint Lab · Windows x64 설치 확인
 6. Windows 설정에서 ‘앱 → 설치된 앱 → Fingerprint Lab → 제거’를 선택합니다.
    같은 설치 파일로 재설치한 뒤 1~4단계를 반복할 수 있습니다.
 
-두 비교는 설치 상태 확인용입니다. 수업 프로젝트의 전체 EER은 저장소 README에 있습니다.
+‘내 DLL 순위 비교’에서는 같은 지문 쌍을 평가한 DLL들의 EER 순위를 볼 수 있습니다.
+‘대회 사이트에서 등록’은 기본적으로 설치 폴더의 오프라인 제출 데모를 엽니다.
+샘플 두 비교는 설치 상태 확인용입니다. 전체 10-ID EER은 저장소 README에 있습니다.

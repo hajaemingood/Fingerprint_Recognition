@@ -7,9 +7,10 @@ $root = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
 $crt = (Resolve-Path -LiteralPath $CrtDir).Path
 $iscc = (Get-Command $Compiler -CommandType Application -ErrorAction Stop).Source
 
-# Package the three exact binaries used for the published evaluation.
+# Pin the participant GUI and offline registration page independently of the recognition DLL.
 $release = @{
-    'fingerprint_compare.exe' = 'AB213303EC15DF33C29DB43FD8BABF76BEB050293EA1A1660E2505D9EB2073EA'
+    'fingerprint_compare.exe' = '0A7C8766CD224526519410911063AEFC3C7474C23C5C7C11B3D15940CFF7311A'
+    'fvc2026-submission.html' = '254C80250CE6FF962E4FA9D0A2957D82A5531698077A6F69B4B8AC692A904D06'
     'IndustryAlgorithm.dll' = '979EA897C96DFDE6BFD03DAD1D1189C7DC4BDB2D08B04F179D337D56164467E5'
     'onnxruntime.dll' = '4CB41E89B8BF30578E1DD95E9C40292D61974A4BFCD666409302C4F0C5AA8CE0'
 }

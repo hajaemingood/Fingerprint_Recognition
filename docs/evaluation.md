@@ -1,15 +1,15 @@
 # 배포 GUI 설치와 평가
 
-이 안내는 Windows x64 설치본 v1.0.0을 기준으로 합니다. 설치 후 **성능 분석 시작**으로 샘플을 실행하면 다른 노트북에서도 같은 두 점수를 대조할 수 있습니다. [전체 10-ID 공식 성능](../README.md#최종-배포-dll의-전체-10-id-eer)
+Windows x64 설치본 v1.1.0은 `69392b9`의 FVC2026 참가자 GUI를 사용합니다. 시작 메뉴의 **Fingerprint Lab**에서 **단일 DLL 성능 평가 시작**을 누르면 샘플을 비교할 수 있습니다. [GUI 소스 커밋](https://github.com/hajaemingood/Fingerprint_Recognition/commit/69392b9c89875df78313e134b6c1e37363e57bee) · [전체 10-ID 공식 성능](../README.md#최종-배포-dll의-전체-10-id-eer)
 
 ## Windows 설치 및 첫 실행
 
-**[Windows x64 설치 파일 다운로드 (v1.0.0 · 242.0 MiB)](https://github.com/hajaemingood/Fingerprint_Recognition/releases/download/windows-v1.0.0/FingerprintLab-Setup-x64.exe)**
+**현재 설치 파일(v1.1.0)**은 빌드 PC의 `dist\installer\FingerprintLab-Setup-x64.exe`입니다. [이전 공개 릴리스 v1.0.0](https://github.com/hajaemingood/Fingerprint_Recognition/releases/tag/windows-v1.0.0)
 
-Windows 10/11 x64 노트북에서 위 링크를 눌러 `FingerprintLab-Setup-x64.exe`를 내려받습니다. 설치 파일 하나에 배포 GUI, 인식 DLL, ONNX·Visual C++ 런타임, 글꼴, 검증용 지문 3장과 비교 목록이 들어 있습니다. 다운로드 후에는 오프라인으로 설치하고 실행할 수 있습니다. [v1.0.0 릴리스 정보](https://github.com/hajaemingood/Fingerprint_Recognition/releases/tag/windows-v1.0.0)
+위 EXE 하나를 Windows 10/11 x64 노트북에 복사해 설치합니다. GUI·인식 DLL·런타임·글꼴·오프라인 제출 페이지·샘플 지문 3장과 비교 목록이 포함됩니다.
 
 1. **설치** — EXE를 실행합니다. **대상 위치 선택**에서 경로를 직접 입력하거나 **찾아보기**로 폴더를 고른 뒤 **다음**을 누릅니다. **설치 준비 완료**에서 경로를 확인하고 **설치**를 누릅니다. 첫 설치의 기본값은 `%LOCALAPPDATA%\Programs\FingerprintLab`입니다. 현재 사용자가 쓸 수 있는 폴더를 선택하세요.
-2. **실행** — 시작 메뉴에서 **Fingerprint Lab → Fingerprint Lab**을 열고 **성능 분석 시작**을 누릅니다. 시작 메뉴의 **Fingerprint Lab Quick Start**에서도 아래 절차를 볼 수 있습니다.
+2. **실행** — 시작 메뉴에서 **Fingerprint Lab → Fingerprint Lab**을 열고 **단일 DLL 성능 평가 시작**을 누릅니다. 시작 메뉴의 **Fingerprint Lab Quick Start**에서도 아래 절차를 볼 수 있습니다.
 3. **샘플 불러오기** — **DB 폴더 선택**에서 설치 폴더의 `samples\FVC2004_DB1_B`를 선택합니다. 다음 화면에서 **알고리즘 DLL 선택…**을 눌러 설치 폴더의 `IndustryAlgorithm.dll`을 지정합니다. **비교·실행 설정 → 비교 목록 불러오기**에서 `samples\sample-pairs.csv`를 엽니다.
 4. **결과 확인** — **비교 목록 확인 → 비교 실행**을 누르고 두 행이 모두 성공하는지 확인합니다. 기본 임계값 0.850에서 기대하는 점수와 판정은 아래와 같습니다.
 5. **보고서 저장** — **보고서 구성 → 보고서 저장**에서 HTML 또는 Word 호환 RTF를 선택합니다. 저장한 파일을 열어 두 점수와 그래프를 확인합니다. 기본 보고서 위치는 `%LOCALAPPDATA%\FingerprintLab\Outputs\reports`입니다.
@@ -20,27 +20,30 @@ Windows 10/11 x64 노트북에서 위 링크를 눌러 `FingerprintLab-Setup-x64
 | `101_1.tif` ↔ `101_2.tif` | 본인 | 0.922 | 수락 |
 | `101_1.tif` ↔ `102_1.tif` | 타인 | 0.712 | 거부 |
 
-**파일 확인** — 수업용 설치 파일은 코드 서명 없이 생성했습니다. 이번 설치 파일의 SHA-256은 `c416a345b3ab27c8fdf185d7520eaf8f86b528cb14cc2061d924a153372bfc27`입니다. 설치 파일이 있는 폴더에서 다음 명령을 실행해 대조할 수 있습니다.
+**파일 확인** — 수업용 설치 파일은 코드 서명 없이 생성했습니다. 이번 설치 파일의 SHA-256은 `bf30917f69f0019b6bbc2e22fbd3a0135e7c4a9edee060645d42b3461fc46a5d`입니다. 설치 파일이 있는 폴더에서 다음 명령을 실행해 대조할 수 있습니다.
 
 ```cmd
 certutil -hashfile FingerprintLab-Setup-x64.exe SHA256
 ```
 
-**실측 결과** — Windows 11 Education x64 빌드 26300.9974에서 관리자 권한 없이 설치하고 시작 메뉴로 실행했습니다. 설치된 19개 파일의 해시가 원본과 일치했습니다. 첫 설치와 재설치 모두 본인 0.922·타인 0.712였고 처리 실패는 0건이었습니다. HTML은 Edge에서 렌더링하고 RTF는 Windows RichEdit로 다시 열어 확인했습니다. 제거 후 앱·바로가기·제거 항목이 사라졌고 사용자 보고서 2개와 그래프 PDF 2개의 해시는 유지됐습니다. [검증 항목별 결과](../reports/windows-installer/verification.csv) · [실측 점수](../reports/windows-installer/sample-scores.csv) · [설치 파일별 해시](../reports/windows-installer/installed-files.csv)
+**v1.1.0 검증** — 설치 마법사에서 한글·공백이 들어간 경로를 입력하고 설치 준비 화면에서 확인했습니다. 최종 EXE에서 패키지 파일 20개를 추출해 원본과 SHA-256을 대조했습니다. 이 GUI에서 샘플 본인 0.922·타인 0.712, HTML·RTF 보고서의 점수와 그래프를 확인했습니다. 동일 DLL을 두 경로로 등록해 비교를 완료하고 **03 EER 순위** 화면으로 이동했습니다. 동봉한 등록 HTML은 Edge에서 로컬 제출 폼으로 열렸습니다. [패키지 파일별 해시](../reports/windows-installer/payload-v1.1.0.csv)
+
+**이전 공개 버전 v1.0.0 설치·제거 기록** — Windows 11 Education x64 빌드 26300.9974에서 관리자 권한 없이 설치하고 시작 메뉴로 실행했습니다. 설치된 19개 파일의 해시가 원본과 일치했습니다. 첫 설치와 재설치 모두 본인 0.922·타인 0.712였고 처리 실패는 0건이었습니다. HTML은 Edge에서 렌더링하고 RTF는 Windows RichEdit로 다시 열어 확인했습니다. 제거 후 앱·바로가기·제거 항목이 사라졌고 사용자 보고서 2개와 그래프 PDF 2개의 해시는 유지됐습니다. [검증 항목별 결과](../reports/windows-installer/verification.csv) · [실측 점수](../reports/windows-installer/sample-scores.csv) · [설치 파일별 해시](../reports/windows-installer/installed-files.csv)
 
 **별도 노트북 검증은 아직 남아 있습니다.** 개발 도구가 없는 Windows x64 노트북에 같은 EXE를 복사하고 네트워크를 끊은 뒤 1~6단계를 수행합니다. Windows 버전, 두 실측 점수, 보고서 저장·제거·재설치 결과를 기록합니다. 설치부터 보고서를 여는 장면까지 녹화하면 해당 노트북에서의 실사용 증빙이 됩니다. 전체 DB의 인식 성능은 프로젝트 README의 10-ID EER 표를 참조합니다.
 
 **설치 위치 변경(v1.0.1)** — 저장소에서 빌드한 v1.0.1은 기존 설치가 있어도 **대상 위치 선택** 화면을 표시합니다. 이전 설치 경로가 있으면 그 경로를 기본값으로 제안합니다. 기존 설치를 다른 위치로 옮길 때는 앱을 닫고 Windows 설정에서 이전 설치를 제거한 다음 원하는 폴더에 설치하세요. v1.0.1 설치 마법사에서 한글과 공백을 포함한 경로를 입력하고 **설치 준비 완료**에 같은 경로가 표시되는 것을 확인했습니다.
 
-**설치본 재생성** — 제작 PC에서 Inno Setup 6과 Microsoft의 재배포용 x64 CRT 폴더를 준비합니다. 저장소 루트에서 아래 두 경로를 실제 위치로 지정해 실행합니다. 스크립트가 기존 `dist` 세 파일의 해시와 CRT의 아키텍처·서명을 확인한 뒤 `dist\installer`에 EXE를 만듭니다. 새로 만든 설치 파일은 전달 전에 해시를 다시 기록합니다. [패키징 스크립트](../packaging/windows/build.ps1) · [Inno Setup 설정](../packaging/windows/FingerprintLab.iss) · [Microsoft 런타임 배포 안내](https://learn.microsoft.com/en-us/cpp/windows/choosing-a-deployment-method?view=msvc-170)
+**설치본 재생성** — Git, MSYS2 UCRT64의 g++와 `mingw32-make`, CMake, Inno Setup 6, Microsoft의 x64 재배포 CRT가 필요합니다. 저장소 루트에서 첫 명령은 지정한 Git 커밋의 GUI만 빌드해 `dist`에 EXE·HTML·글꼴을 복사합니다. 두 번째 명령은 확정 GUI·HTML·인식 DLL·런타임의 해시와 CRT를 확인한 뒤 설치 파일을 생성합니다. 이 패키지는 MSYS2 UCRT64 GCC 16.2.0과 Inno Setup 6.7.4로 제작했습니다. 재빌드한 설치 파일은 배포 전에 해시를 기록합니다. [GUI 빌드](../packaging/windows/build-gui.ps1) · [패키징 스크립트](../packaging/windows/build.ps1) · [설치 설정](../packaging/windows/FingerprintLab.iss)
 
 ```cmd
+powershell -NoProfile -ExecutionPolicy Bypass -File packaging\windows\build-gui.ps1
 powershell -NoProfile -ExecutionPolicy Bypass -File packaging\windows\build.ps1 -Compiler "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" -CrtDir "C:\path\to\x64\Microsoft.VC143.CRT"
 ```
 
 ## 저장소의 배포본 실행
 
-저장소에 배포 패키지가 준비돼 있으면 `dist\fingerprint_compare.exe`를 열고 같은 폴더의 `IndustryAlgorithm.dll`을 선택합니다. 외부 x64 KISA 평가기에 전달할 때는 `IndustryAlgorithm.dll`과 `onnxruntime.dll`을 함께 복사합니다. 새 소스를 빌드한 GUI는 `build\local-demo`에 설치되며 시작 화면과 메뉴 구성이 다릅니다. [배포 파일 해시](../log/fvc-lr-refinement/deployment/package.csv) · [소스 빌드](course.md)
+`dist\fingerprint_compare.exe`를 열고 같은 폴더의 `IndustryAlgorithm.dll`을 선택합니다. 제출 데모는 GUI와 같은 폴더의 `fvc2026-submission.html`을 사용합니다. `FVC2026_REGISTRATION_URL`에 HTTPS 주소를 지정하면 그 주소가 우선합니다. 외부 x64 KISA 평가기에는 `IndustryAlgorithm.dll`과 `onnxruntime.dll`을 함께 전달합니다. `main`의 수업용 소스에는 이후 추가한 평가 세션과 보고서 작성기도 들어 있습니다. [배포 DLL 해시](../log/fvc-lr-refinement/deployment/package.csv) · [수업용 소스 빌드](course.md)
 
 ## 평가 앱 사용
 
