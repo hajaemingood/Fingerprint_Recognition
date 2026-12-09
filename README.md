@@ -10,7 +10,7 @@
 
 Windows 10/11 x64용 설치 파일에는 배포 GUI, 인식 DLL과 런타임, 샘플 지문 3장과 비교 목록이 들어 있습니다. 다운로드한 뒤에는 현재 사용자 권한으로 설치할 수 있습니다. [릴리스 정보 및 파일](https://github.com/hajaemingood/Fingerprint_Recognition/releases/tag/windows-v1.0.0)
 
-1. 설치 파일을 실행합니다. 기본 설치 위치는 `%LOCALAPPDATA%\Programs\FingerprintLab`입니다.
+1. 설치 파일을 실행합니다. 첫 설치의 기본 폴더는 `%LOCALAPPDATA%\Programs\FingerprintLab`입니다. **대상 위치 선택 → 찾아보기**에서 폴더를 바꿀 수 있습니다. 저장소에서 빌드한 v1.0.1은 재설치 때도 이 화면을 표시합니다.
 2. 시작 메뉴에서 **Fingerprint Lab**을 열고 **성능 분석 시작**을 누릅니다.
 3. **DB 폴더 선택**에서 설치 폴더의 `samples\FVC2004_DB1_B`를, **알고리즘 DLL 선택…**에서 `IndustryAlgorithm.dll`을 선택합니다.
 4. **비교·실행 설정 → 비교 목록 불러오기**에서 `samples\sample-pairs.csv`를 열고 **비교 목록 확인 → 비교 실행**을 누릅니다.

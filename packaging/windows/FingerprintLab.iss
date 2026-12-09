@@ -6,9 +6,10 @@
 [Setup]
 AppId=SME3007.FingerprintLab
 AppName=Fingerprint Lab
-AppVersion=1.0.0
+AppVersion=1.0.1
 AppPublisher=SME3007 Fingerprint Lab
 DefaultDirName={localappdata}\Programs\FingerprintLab
+DisableDirPage=no
 DefaultGroupName=Fingerprint Lab
 DisableProgramGroupPage=yes
 PrivilegesRequired=lowest
@@ -21,7 +22,7 @@ Compression=lzma2/normal
 SolidCompression=yes
 WizardStyle=modern
 UninstallDisplayIcon={app}\fingerprint_compare.exe
-VersionInfoVersion=1.0.0.0
+VersionInfoVersion=1.0.1.0
 
 [Languages]
 Name: "ko"; MessagesFile: "compiler:Languages\Korean.isl"

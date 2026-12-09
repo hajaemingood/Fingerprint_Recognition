@@ -8,7 +8,7 @@
 
 Windows 10/11 x64 노트북에서 위 링크를 눌러 `FingerprintLab-Setup-x64.exe`를 내려받습니다. 설치 파일 하나에 배포 GUI, 인식 DLL, ONNX·Visual C++ 런타임, 글꼴, 검증용 지문 3장과 비교 목록이 들어 있습니다. 다운로드 후에는 오프라인으로 설치하고 실행할 수 있습니다. [v1.0.0 릴리스 정보](https://github.com/hajaemingood/Fingerprint_Recognition/releases/tag/windows-v1.0.0)
 
-1. **설치** — EXE를 실행하고 언어와 설치 위치를 확인합니다. 기본 위치는 `%LOCALAPPDATA%\Programs\FingerprintLab`이며 현재 사용자 권한으로 설치됩니다.
+1. **설치** — EXE를 실행합니다. **대상 위치 선택**에서 경로를 직접 입력하거나 **찾아보기**로 폴더를 고른 뒤 **다음**을 누릅니다. **설치 준비 완료**에서 경로를 확인하고 **설치**를 누릅니다. 첫 설치의 기본값은 `%LOCALAPPDATA%\Programs\FingerprintLab`입니다. 현재 사용자가 쓸 수 있는 폴더를 선택하세요.
 2. **실행** — 시작 메뉴에서 **Fingerprint Lab → Fingerprint Lab**을 열고 **성능 분석 시작**을 누릅니다. 시작 메뉴의 **Fingerprint Lab Quick Start**에서도 아래 절차를 볼 수 있습니다.
 3. **샘플 불러오기** — **DB 폴더 선택**에서 설치 폴더의 `samples\FVC2004_DB1_B`를 선택합니다. 다음 화면에서 **알고리즘 DLL 선택…**을 눌러 설치 폴더의 `IndustryAlgorithm.dll`을 지정합니다. **비교·실행 설정 → 비교 목록 불러오기**에서 `samples\sample-pairs.csv`를 엽니다.
 4. **결과 확인** — **비교 목록 확인 → 비교 실행**을 누르고 두 행이 모두 성공하는지 확인합니다. 기본 임계값 0.850에서 기대하는 점수와 판정은 아래와 같습니다.
@@ -29,6 +29,8 @@ certutil -hashfile FingerprintLab-Setup-x64.exe SHA256
 **실측 결과** — Windows 11 Education x64 빌드 26300.9974에서 관리자 권한 없이 설치하고 시작 메뉴로 실행했습니다. 설치된 19개 파일의 해시가 원본과 일치했습니다. 첫 설치와 재설치 모두 본인 0.922·타인 0.712였고 처리 실패는 0건이었습니다. HTML은 Edge에서 렌더링하고 RTF는 Windows RichEdit로 다시 열어 확인했습니다. 제거 후 앱·바로가기·제거 항목이 사라졌고 사용자 보고서 2개와 그래프 PDF 2개의 해시는 유지됐습니다. [검증 항목별 결과](../reports/windows-installer/verification.csv) · [실측 점수](../reports/windows-installer/sample-scores.csv) · [설치 파일별 해시](../reports/windows-installer/installed-files.csv)
 
 **별도 노트북 검증은 아직 남아 있습니다.** 개발 도구가 없는 Windows x64 노트북에 같은 EXE를 복사하고 네트워크를 끊은 뒤 1~6단계를 수행합니다. Windows 버전, 두 실측 점수, 보고서 저장·제거·재설치 결과를 기록합니다. 설치부터 보고서를 여는 장면까지 녹화하면 해당 노트북에서의 실사용 증빙이 됩니다. 전체 DB의 인식 성능은 프로젝트 README의 10-ID EER 표를 참조합니다.
+
+**설치 위치 변경(v1.0.1)** — 저장소에서 빌드한 v1.0.1은 기존 설치가 있어도 **대상 위치 선택** 화면을 표시합니다. 이전 설치 경로가 있으면 그 경로를 기본값으로 제안합니다. 기존 설치를 다른 위치로 옮길 때는 앱을 닫고 Windows 설정에서 이전 설치를 제거한 다음 원하는 폴더에 설치하세요. v1.0.1 설치 마법사에서 한글과 공백을 포함한 경로를 입력하고 **설치 준비 완료**에 같은 경로가 표시되는 것을 확인했습니다.
 
 **설치본 재생성** — 제작 PC에서 Inno Setup 6과 Microsoft의 재배포용 x64 CRT 폴더를 준비합니다. 저장소 루트에서 아래 두 경로를 실제 위치로 지정해 실행합니다. 스크립트가 기존 `dist` 세 파일의 해시와 CRT의 아키텍처·서명을 확인한 뒤 `dist\installer`에 EXE를 만듭니다. 새로 만든 설치 파일은 전달 전에 해시를 다시 기록합니다. [패키징 스크립트](../packaging/windows/build.ps1) · [Inno Setup 설정](../packaging/windows/FingerprintLab.iss) · [Microsoft 런타임 배포 안내](https://learn.microsoft.com/en-us/cpp/windows/choosing-a-deployment-method?view=msvc-170)
 
