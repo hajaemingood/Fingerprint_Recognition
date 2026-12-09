@@ -4,9 +4,9 @@ Windows x64 설치본 v1.1.0은 `69392b9`의 FVC2026 참가자 GUI를 사용합�
 
 ## Windows 설치 및 첫 실행
 
-**현재 설치 파일(v1.1.0)**은 빌드 PC의 `dist\installer\FingerprintLab-Setup-x64.exe`입니다. [이전 공개 릴리스 v1.0.0](https://github.com/hajaemingood/Fingerprint_Recognition/releases/tag/windows-v1.0.0)
+**[Windows x64 설치 파일 다운로드 · FVC2026 GUI v1.1.0](https://github.com/hajaemingood/Fingerprint_Recognition/releases/download/windows-v1.1.0/FingerprintLab-Setup-x64.exe)** · [릴리스 정보](https://github.com/hajaemingood/Fingerprint_Recognition/releases/tag/windows-v1.1.0)
 
-위 EXE 하나를 Windows 10/11 x64 노트북에 복사해 설치합니다. GUI·인식 DLL·런타임·글꼴·오프라인 제출 페이지·샘플 지문 3장과 비교 목록이 포함됩니다.
+위 링크에서 `FingerprintLab-Setup-x64.exe`를 내려받아 Windows 10/11 x64 PC에서 실행합니다. GUI·인식 DLL·런타임·글꼴·오프라인 제출 페이지·샘플 지문 3장과 비교 목록이 포함됩니다.
 
 1. **설치** — EXE를 실행합니다. **대상 위치 선택**에서 경로를 직접 입력하거나 **찾아보기**로 폴더를 고른 뒤 **다음**을 누릅니다. **설치 준비 완료**에서 경로를 확인하고 **설치**를 누릅니다. 첫 설치의 기본값은 `%LOCALAPPDATA%\Programs\FingerprintLab`입니다. 현재 사용자가 쓸 수 있는 폴더를 선택하세요.
 2. **실행** — 시작 메뉴에서 **Fingerprint Lab → Fingerprint Lab**을 열고 **단일 DLL 성능 평가 시작**을 누릅니다. 시작 메뉴의 **Fingerprint Lab Quick Start**에서도 아래 절차를 볼 수 있습니다.

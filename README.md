@@ -6,11 +6,11 @@
 
 ## Windows 설치 및 첫 실행
 
-**FVC2026 참가자 GUI · Windows x64 v1.1.0** — 설치 파일은 `dist\installer\FingerprintLab-Setup-x64.exe`입니다. [설치 파일 빌드 및 검증](docs/evaluation.md#windows-설치-및-첫-실행) · [이전 공개 설치본 v1.0.0](https://github.com/hajaemingood/Fingerprint_Recognition/releases/tag/windows-v1.0.0)
+**[Windows x64 설치 파일 다운로드 · FVC2026 GUI v1.1.0](https://github.com/hajaemingood/Fingerprint_Recognition/releases/download/windows-v1.1.0/FingerprintLab-Setup-x64.exe)**
 
 Windows 10/11 x64용 설치 파일에는 GUI, 인식 DLL과 런타임, 오프라인 대회 등록 데모, 샘플 지문 3장과 비교 목록이 들어 있습니다. 현재 사용자 권한으로 설치할 수 있습니다.
 
-1. 설치 파일을 실행합니다. 첫 설치의 기본 폴더는 `%LOCALAPPDATA%\Programs\FingerprintLab`입니다. **대상 위치 선택 → 찾아보기**에서 설치·재설치할 폴더를 지정합니다.
+1. 위 링크에서 내려받은 `FingerprintLab-Setup-x64.exe`를 실행합니다. **대상 위치 선택 → 찾아보기**에서 원하는 폴더를 지정합니다. 첫 설치의 기본 위치는 `%LOCALAPPDATA%\Programs\FingerprintLab`입니다.
 2. 시작 메뉴에서 **Fingerprint Lab**을 열고 **단일 DLL 성능 평가 시작**을 누릅니다.
 3. **DB 폴더 선택**에서 설치 폴더의 `samples\FVC2004_DB1_B`를, **알고리즘 DLL 선택…**에서 `IndustryAlgorithm.dll`을 선택합니다.
 4. **비교·실행 설정 → 비교 목록 불러오기**에서 `samples\sample-pairs.csv`를 열고 **비교 목록 확인 → 비교 실행**을 누릅니다.
