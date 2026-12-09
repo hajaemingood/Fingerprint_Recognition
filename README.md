@@ -4,6 +4,40 @@
 
 현재 배포 DLL은 DeepPrint TexMinu(`ft-ordinary-gate`)를 ONNX Runtime CPU에서 실행합니다. 등록·인증 영상마다 질감과 특징점 임베딩을 추출하고, FVC2004에서는 원래 방향과 좌우 반전 방향의 정합 점수를 결합합니다. FVC2002에는 고정 학습률 0.0015로 60스텝 학습한 보정기를 적용합니다. [알고리즘 기술 문서](src/README.md) · [학습 및 배포 검증](log/fvc-lr-refinement/README.md)
 
+## Windows 설치 및 첫 실행
+
+**[Windows x64 설치 파일 다운로드 (v1.0.0 · 242.0 MiB)](https://github.com/hajaemingood/Fingerprint_Recognition/releases/download/windows-v1.0.0/FingerprintLab-Setup-x64.exe)**
+
+Windows 10/11 x64 노트북에서 위 링크를 눌러 `FingerprintLab-Setup-x64.exe`를 내려받습니다. 설치 파일 하나에 배포 GUI, 인식 DLL, ONNX·Visual C++ 런타임, 글꼴, 검증용 지문 3장과 비교 목록이 들어 있습니다. 다운로드 후에는 오프라인으로 설치하고 실행할 수 있습니다. [v1.0.0 릴리스 정보](https://github.com/hajaemingood/Fingerprint_Recognition/releases/tag/windows-v1.0.0)
+
+1. **설치** — EXE를 실행하고 언어와 설치 위치를 확인합니다. 기본 위치는 `%LOCALAPPDATA%\Programs\FingerprintLab`이며 현재 사용자 권한으로 설치됩니다.
+2. **실행** — 시작 메뉴에서 **Fingerprint Lab → Fingerprint Lab**을 열고 **성능 분석 시작**을 누릅니다. 시작 메뉴의 **Fingerprint Lab Quick Start**에서도 아래 절차를 볼 수 있습니다.
+3. **샘플 불러오기** — **DB 폴더 선택**에서 설치 폴더의 `samples\FVC2004_DB1_B`를 선택합니다. 다음 화면에서 **알고리즘 DLL 선택…**을 눌러 설치 폴더의 `IndustryAlgorithm.dll`을 지정합니다. **비교·실행 설정 → 비교 목록 불러오기**에서 `samples\sample-pairs.csv`를 엽니다.
+4. **결과 확인** — **비교 목록 확인 → 비교 실행**을 누르고 두 행이 모두 성공하는지 확인합니다. 기본 임계값 0.850에서 기대하는 점수와 판정은 아래와 같습니다.
+5. **보고서 저장** — **보고서 구성 → 보고서 저장**에서 HTML 또는 Word 호환 RTF를 선택합니다. 저장한 파일을 열어 두 점수와 그래프를 확인합니다. 기본 보고서 위치는 `%LOCALAPPDATA%\FingerprintLab\Outputs\reports`입니다.
+6. **제거·재설치** — 앱을 닫고 Windows **설정 → 앱 → 설치된 앱 → Fingerprint Lab → 제거**를 선택합니다. 설치 폴더 밖에 저장한 보고서는 보존됩니다. 같은 EXE로 재설치한 뒤 2~4단계를 반복합니다.
+
+| FVC2004 DB1_B 설치 검증 쌍 | 관계 | 기대 점수 | 기대 판정 |
+|---|---|---:|---|
+| `101_1.tif` ↔ `101_2.tif` | 본인 | 0.922 | 수락 |
+| `101_1.tif` ↔ `102_1.tif` | 타인 | 0.712 | 거부 |
+
+**파일 확인** — 수업용 설치 파일은 코드 서명 없이 생성했습니다. 이번 설치 파일의 SHA-256은 `c416a345b3ab27c8fdf185d7520eaf8f86b528cb14cc2061d924a153372bfc27`입니다. 설치 파일이 있는 폴더에서 다음 명령을 실행해 대조할 수 있습니다.
+
+```cmd
+certutil -hashfile FingerprintLab-Setup-x64.exe SHA256
+```
+
+**실측 결과** — Windows 11 Education x64 빌드 26300.9974에서 관리자 권한 없이 설치하고 시작 메뉴로 실행했습니다. 설치된 19개 파일의 해시가 원본과 일치했습니다. 첫 설치와 재설치 모두 본인 0.922·타인 0.712였고 처리 실패는 0건이었습니다. HTML은 Edge에서 렌더링하고 RTF는 Windows RichEdit로 다시 열어 확인했습니다. 제거 후 앱·바로가기·제거 항목이 사라졌고 사용자 보고서 2개와 그래프 PDF 2개의 해시는 유지됐습니다. [검증 항목별 결과](reports/windows-installer/verification.csv) · [실측 점수](reports/windows-installer/sample-scores.csv) · [설치 파일별 해시](reports/windows-installer/installed-files.csv)
+
+**별도 노트북 검증은 아직 남아 있습니다.** 개발 도구가 없는 Windows x64 노트북에 같은 EXE를 복사하고 네트워크를 끊은 뒤 1~6단계를 수행합니다. Windows 버전, 두 실측 점수, 보고서 저장·제거·재설치 결과를 기록합니다. 설치부터 보고서를 여는 장면까지 녹화하면 해당 노트북에서의 실사용 증빙이 됩니다. 전체 DB의 인식 성능은 아래의 10-ID EER 표를 참조합니다.
+
+**설치본 재생성** — 제작 PC에서 Inno Setup 6과 Microsoft의 재배포용 x64 CRT 폴더를 준비합니다. 저장소 루트에서 아래 두 경로를 실제 위치로 지정해 실행합니다. 스크립트가 기존 `dist` 세 파일의 해시와 CRT의 아키텍처·서명을 확인한 뒤 `dist\installer`에 EXE를 만듭니다. 새로 만든 설치 파일은 전달 전에 해시를 다시 기록합니다. [패키징 스크립트](packaging/windows/build.ps1) · [Inno Setup 설정](packaging/windows/FingerprintLab.iss) · [Microsoft 런타임 배포 안내](https://learn.microsoft.com/en-us/cpp/windows/choosing-a-deployment-method?view=msvc-170)
+
+```cmd
+powershell -NoProfile -ExecutionPolicy Bypass -File packaging\windows\build.ps1 -Compiler "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" -CrtDir "C:\path\to\x64\Microsoft.VC143.CRT"
+```
+
 ## 최종 시연 구성
 
 저장소 루트에서 `.\dist\fingerprint_compare.exe`를 실행한 뒤 **01 실험 설정 → 알고리즘 DLL 선택…**에서 같은 폴더의 `IndustryAlgorithm.dll`을 선택합니다. 외부 Windows x64 KISA 평가기에는 `dist/`의 `IndustryAlgorithm.dll`과 `onnxruntime.dll` 두 파일을 함께 전달합니다.

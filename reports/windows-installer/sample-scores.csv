@@ -1,0 +1,5 @@
+﻿"installation","database","enroll","attempt","relation","expected_1000","measured_1000","threshold_1000","decision","status"
+"initial","FVC2004_DB1_B","101_1.tif","101_2.tif","genuine","922","922","850","accept","OK"
+"initial","FVC2004_DB1_B","101_1.tif","102_1.tif","impostor","712","712","850","reject","OK"
+"reinstalled","FVC2004_DB1_B","101_1.tif","101_2.tif","genuine","922","922","850","accept","OK"
+"reinstalled","FVC2004_DB1_B","101_1.tif","102_1.tif","impostor","712","712","850","reject","OK"

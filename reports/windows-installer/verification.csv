@@ -1,0 +1,13 @@
+environment,check,status,observation
+Windows 11 Education x64 build 26300.9974,installer SHA-256,PASS,c416a345b3ab27c8fdf185d7520eaf8f86b528cb14cc2061d924a153372bfc27
+Windows 11 Education x64 build 26300.9974,per-user installation,PASS,Inno log reports User privileges None and Administrative install mode No
+Windows 11 Education x64 build 26300.9974,installed payload,PASS,All 19 installed files matched the source SHA-256 on initial installation and reinstallation
+Windows 11 Education x64 build 26300.9974,Start menu and Installed apps,PASS,Shortcut launched the installed executable and the per-user uninstall entry identified version 1.0.0
+Windows 11 Education x64 build 26300.9974,worker dependencies,PASS,Observed IndustryAlgorithm and ONNX Runtime and four Microsoft CRT libraries loaded from the installation directory in both runs
+Windows 11 Education x64 build 26300.9974,installed GUI sample evaluation,PASS,Installed three TIFFs and relative CSV produced genuine 922 and impostor 712 with both rows OK
+Windows 11 Education x64 build 26300.9974,HTML and RTF reports,PASS,Both included the two scores and graphs; Edge rendered the HTML and Windows RichEdit read both RTF scores
+Windows 11 Education x64 build 26300.9974,uninstall,PASS,Application directory and Start menu group and HKCU uninstall entry removed
+Windows 11 Education x64 build 26300.9974,preserve reports,PASS,Both user reports and their two graph PDFs retained their original SHA-256 after uninstall
+Windows 11 Education x64 build 26300.9974,reinstall and run,PASS,Identical installer reproduced 922 and 712 and saved both report formats again
+Clean offline Windows,offline installation and execution,PENDING,No clean Windows VM or Sandbox was available on the test host
+Second physical Windows laptop,installation through reinstallation,PENDING,Awaiting a run on a separate laptop

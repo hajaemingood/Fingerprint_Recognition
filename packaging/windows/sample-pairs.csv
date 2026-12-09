@@ -1,0 +1,5 @@
+#fingerprint_demo,1
+#database,FVC2004_DB1_B
+enroll,attempt,relation
+101_1.tif,101_2.tif,genuine
+101_1.tif,102_1.tif,impostor
