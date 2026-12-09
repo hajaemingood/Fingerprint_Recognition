@@ -21,6 +21,8 @@ endfunction()
 foreach(item CMakeLists.txt CMakePresets.json .vscode/tasks.json .vscode/launch.json
         app/main.cpp app/comparison_window.cpp app/comparison_window.h
         app/fingerprint_image.cpp app/fingerprint_image.h app/fvc2026_logo.inc
+        app/evaluation_session.cpp app/evaluation_session.h app/report_data.h
+        app/evaluation_report.cpp app/html_report_writer.cpp app/rtf_report_writer.cpp app/report_charts.cpp
         app/fvc2026-submission.html app/fonts
         include/deepprint_resource.h include/image_format.h include/kisa_api.h
         src/api/kisa_api.cpp src/api/reflection_offset.h
@@ -42,7 +44,7 @@ foreach(item CMakeLists.txt CMakePresets.json .vscode/tasks.json .vscode/launch.
         tools/evaluation/full_fvc.cpp
         tools/evaluation/kisa_library.h tools/evaluation/noise_evaluation.cpp
         tools/evaluation/verification_metrics.h tools/evaluation/verification_metrics.cpp
-        tests/test_deepprint.cpp tests/test_noise.cpp tests/fixtures/full-fvc
+        tests/test_deepprint.cpp tests/test_noise.cpp tests/test_evaluation_session.cpp tests/fixtures/full-fvc
         tests/fixtures/deepprint/1.input.f32 tests/fixtures/deepprint/2.bilateral12.input.f32
         tests/fixtures/deepprint/3.roi20.input.f32 tests/fixtures/deepprint/ft-ordinary-gate
         data/fvc models/release/deepprint_ft_ordinary_gate.onnx

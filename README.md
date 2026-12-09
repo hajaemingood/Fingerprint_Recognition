@@ -222,7 +222,7 @@ enroll,attempt,relation
 
 ### 보고서와 실행 환경
 
-보고서에 넣을 항목을 선택하고 EER 집계 방식을 **처리 실패 포함 / 성공한 비교만 / 두 방식 모두** 중에서 고릅니다. 문서 형식은 UTF-8 HTML 또는 Microsoft Word에서 열 수 있는 RTF입니다. 그래프를 포함하면 문서 옆의 `<문서 파일명>-graphs/`에도 SVG 세 장을 저장합니다. 브라우저의 인쇄 명령(Ctrl+P)으로 전체 문서를 PDF로 저장할 수 있습니다.
+보고서에 넣을 항목을 선택하고 EER 집계 방식을 **처리 실패 포함 / 성공한 비교만 / 두 방식 모두** 중에서 고릅니다. 문서 형식은 UTF-8 HTML 또는 Microsoft Word에서 열 수 있는 RTF입니다. 그래프를 포함하면 문서 옆의 `<문서 파일명>-graphs/`에 세 그래프를 담은 `evaluation-graphs.pdf`도 저장합니다. 브라우저의 인쇄 명령(Ctrl+P)으로 전체 문서를 PDF로 저장할 수 있습니다.
 
 앱에서 **DB 폴더**와 **알고리즘 DLL**을 직접 선택합니다. DLL은 x64이며 공통 KISA
 `KISA_Enroll`, `KISA_Attempt`, `KISA_Compare` C ABI와 `__cdecl` 호출 규약을 따라야 합니다.
@@ -236,7 +236,16 @@ DB는 한 폴더의 `손가락번호_촬영번호.tif` 또는 `.tiff` 파일을 
 
 앱은 매 비교마다 테스트 이미지의 특징을 추출합니다. CSV의 원래 DB 경로를 찾을 수 없으면 같은 이름의 DB 폴더를 먼저 선택한 뒤 불러옵니다. 평가할 DLL은 UI에서 따로 선택합니다.
 
-진행 중이거나 중단된 평가에는 완료 쌍 기준의 잠정 지표를 표시합니다. 보고서는 처리 실패와 미완료 행을 보존합니다. 현재 앱은 DLL을 GUI 프로세스에서 실행하므로 **비교 중지**는 진행 중인 비교가 반환된 뒤 적용됩니다. 과제가 요구하는 DLL 타임아웃·크래시 감지와 알고리즘 강제 종료는 보완할 항목입니다.
+진행 중이거나 중단된 평가에는 완료 쌍 기준의 잠정 지표를 표시합니다. 보고서는 처리 실패와 미완료 행을 보존합니다. GUI는 별도 작업 프로세스에서 알고리즘 DLL을 실행합니다. API 호출이 120초를 넘으면 해당 프로세스를 종료합니다. **비교 중지**를 눌러도 작업이 5초 안에 응답하지 않으면 작업 프로세스를 종료하고 결과를 회수합니다.
+
+### 평가 GUI의 객체지향 설계
+
+| 설계 원리 | 코드에서 확인할 동작 |
+| --- | --- |
+| 캡슐화와 객체 수명 | `EvaluationSession`은 실행할 비교 목록의 사본, 스레드, 중지 요청과 결과를 관리합니다. GUI는 `start`, `requestStop`, `snapshot`으로 실행을 제어합니다. 각 결과는 원래 쌍의 행에 기록되고 세션이 소멸할 때 작업 스레드도 종료됩니다. 단일 DLL 평가와 여러 DLL의 순차 평가가 이 클래스를 공유합니다. [평가 세션](app/evaluation_session.cpp) |
+| 추상 인터페이스와 다형성 | `ReportData`가 해당 실행의 통계, 지표, 오류 쌍과 선택한 항목을 구성합니다. 저장할 확장자에 따라 `ReportWriter::write`가 HTML 또는 RTF 구현을 호출합니다. 두 형식은 같은 점수와 지표를 읽고, 표·그래프 배치는 각 작성기가 담당합니다. [공통 형식과 인터페이스](app/report_data.h) · [HTML](app/html_report_writer.cpp) · [RTF](app/rtf_report_writer.cpp) |
+
+CTest의 `gui_evaluation_session`은 실제 DLL로 순차·병렬 점수와 행 순서, 중지 후 재실행, 중복 시작과 DLL 오류 처리를 확인합니다. [회귀 테스트](tests/test_evaluation_session.cpp)
 
 ---
 
@@ -289,7 +298,13 @@ Advanced_OOP/
 │       └── sensor_matcher.{h,cpp}      # 센서별 보정 계수와 분기 비율 적용
 ├── app/
 │   ├── main.cpp                      # Windows GUI 진입점
-│   ├── comparison_window.{h,cpp}     # 다섯 페이지 UI, 비교 실행·중지, 보고서 저장
+│   ├── comparison_window.{h,cpp}     # Win32 화면, 평가 조작과 결과 표시
+│   ├── evaluation_session.{h,cpp}    # 평가 수명, 중지·진행 상태와 결과 회수
+│   ├── report_data.h                 # 공통 보고서 데이터와 ReportWriter 인터페이스
+│   ├── evaluation_report.cpp         # 지표와 문서 항목 구성, 파일 저장
+│   ├── html_report_writer.cpp        # HTML 문서 출력
+│   ├── rtf_report_writer.cpp         # RTF 문서 출력
+│   ├── report_charts.cpp             # 문서 내 그래프와 별도 PDF
 │   └── fingerprint_image.{h,cpp}     # TIFF 읽기, DLL 로드, 비교 목록·지표 계산
 ├── tools/
 │   ├── deepprint/                   # C++ ONNX 변환기, 전처리·미세조정·검증 도구
@@ -344,7 +359,7 @@ Advanced_OOP/
 | `tools/` | DeepPrint 모델 변환, TIFF 노이즈 생성, KISA DLL 일괄 평가 |
 | `reports/` | 이전 평가 HTML과 실험 SVG 그래프 |
 
-평가 앱은 선택한 x64 DLL을 임시 폴더에 복사한 뒤 앱 프로세스에서 동적으로 불러옵니다. 명령줄 평가기는 실행 인자로 받은 DLL을 사용합니다. 두 평가기는 공개 KISA 함수로 템플릿을 만들고 비교합니다. 평가 팀은 `FINGERPRINT_DEEPPRINT=OFF`(`ui-release` 프리셋)로 앱을 독립적으로 빌드할 수 있습니다.
+평가 앱의 작업 프로세스는 선택한 x64 DLL을 임시 폴더에 복사한 뒤 동적으로 불러옵니다. 명령줄 평가기는 실행 인자로 받은 DLL을 사용합니다. 두 평가기는 공개 KISA 함수로 템플릿을 만들고 비교합니다. 평가 팀은 `FINGERPRINT_DEEPPRINT=OFF`(`ui-release` 프리셋)로 앱을 독립적으로 빌드할 수 있습니다.
 
 ## 구형 빌드와 평가 기록
 

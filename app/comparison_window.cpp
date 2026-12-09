@@ -1,5 +1,6 @@
-﻿#include "comparison_window.h"
+#include "comparison_window.h"
 #include "fingerprint_image.h"
+#include "evaluation_session.h"
 #include "image_format.h"
 #include <commctrl.h>
 #include <commdlg.h>
@@ -12,10 +13,8 @@
 #include <cmath>
 #include <iomanip>
 #include <fstream>
-#include <mutex>
 #include <map>
 #include <sstream>
-#include <thread>
 #include <chrono>
 #include <random>
 #include <tuple>
@@ -200,9 +199,8 @@ struct DllBatch
     size_t offset = 0, active = 0;
     BatchPage page = BatchPage::Setup;
     double threshold = .85;
-    bool running = false, hasRun = false;
-    std::atomic<bool> cancel{false}, finished{false};
-    std::atomic<size_t> completed{0};
+    bool hasRun = false;
+    EvaluationSession session;
 };
 
 struct AppState
@@ -218,7 +216,8 @@ struct AppState
     double sx = 1, sy = 1, offsetX = 0, offsetY = 0, fontScale = 0, threshold = .85;
     fs::path root, database, algorithm, algorithmOutput, logFolder, reportFolder;
     Plan plan;
-    std::vector<Result> results, liveResults;
+    EvaluationSession session;
+    EvaluationSnapshot snapshot;
     std::vector<size_t> visible, replaySelection;
     fs::path replayFile, lastReport;
     ReportOptions reportOptions;
@@ -228,9 +227,6 @@ struct AppState
     bool previewPinned = false;
     ErrorGallery errorGallery;
     std::array<PreviewImage, 2> previewImages;
-    EvaluationTiming timing;
-    std::chrono::steady_clock::time_point runStarted;
-    double elapsedMilliseconds = 0;
     int filter = 0, chart = 0, page = 0, setupStage = 0;
     bool home = true, quickMode = false, batchMode = false;
     DllBatch batch;
@@ -251,19 +247,12 @@ struct AppState
     int tableRowPixels=0;
     int sortColumn = 0;
     bool sortAscending = true;
-    bool dirty = false, running = false, ready = false, hasRun = false;
+    bool dirty = false, ready = false, hasRun = false;
     std::wstring status = L"준비 완료 · 규칙을 확인하고 비교를 실행하세요.";
-    std::thread worker;
-    std::mutex mutex;
-    std::atomic<bool> cancel{false}, finished{false};
-    std::atomic<size_t> completed{0};
-    std::wstring workerError;
     ~AppState()
     {
-        cancel = true;
-        batch.cancel = true;
-        if (worker.joinable())
-            worker.join();
+        session.requestStop();
+        batch.session.requestStop();
         for (auto font : fonts)
             if (font)
                 DeleteObject(font);
@@ -789,7 +778,7 @@ void updatePageVisibility(AppState &s)
             continue;
         }
         bool visible = navigation || id == NextStep;
-        if (s.page >= 2 && s.running && id == RunStop)
+        if (s.page >= 2 && s.session.running() && id == RunStop)
             visible = true;
         if (s.page == 0)
         {
@@ -820,42 +809,42 @@ void updatePageVisibility(AppState &s)
 }
 bool canBrowseErrorPairs(const AppState &s)
 {
-    return s.page == 1 && !s.quickMode && !s.running && !s.dirty && s.statistics.completed > 0;
+    return s.page == 1 && !s.quickMode && !s.session.running() && !s.dirty && s.statistics.completed > 0;
 }
 bool isErrorPair(const AppState &s, size_t index)
 {
-    return index < s.plan.pairs.size() && index < s.results.size() &&
-           evaluationIssue(s.plan.pairs[index], s.results[index], s.threshold) != EvaluationIssue::None;
+    return index < s.plan.pairs.size() && index < s.snapshot.results.size() &&
+           evaluationIssue(s.plan.pairs[index], s.snapshot.results[index], s.threshold) != EvaluationIssue::None;
 }
 void updateEnabled(AppState &s)
 {
-    enableIfChanged(s.controls.at(Home), !s.batch.running);
-    enableIfChanged(s.controls.at(StartBatch), !s.running);
+    enableIfChanged(s.controls.at(Home), !s.batch.session.running());
+    enableIfChanged(s.controls.at(StartBatch), !s.session.running());
     if (s.batchMode && !s.home)
     {
         const auto &batch = s.batch;
-        enableIfChanged(s.controls.at(BatchNavSetup), !batch.running);
+        enableIfChanged(s.controls.at(BatchNavSetup), !batch.session.running());
         enableIfChanged(s.controls.at(BatchNavResults), batch.hasRun);
-        const bool rankingReady = batch.hasRun && !batch.running;
+        const bool rankingReady = batch.hasRun && !batch.session.running();
         enableIfChanged(s.controls.at(BatchNavRanking), rankingReady);
         enableIfChanged(s.controls.at(BatchNextRanking), rankingReady);
         enableIfChanged(s.controls.at(BatchNextRules), !batch.database.empty());
-        enableIfChanged(s.controls.at(BatchListStep), !batch.running);
-        enableIfChanged(s.controls.at(BatchRulesStep), !batch.running && !batch.database.empty());
-        enableIfChanged(s.controls.at(BatchDllStep), !batch.running && !batch.plan.pairs.empty() && !batch.rulesDirty);
-        enableIfChanged(s.controls.at(BatchBuildPairs), !batch.running && !batch.database.empty());
+        enableIfChanged(s.controls.at(BatchListStep), !batch.session.running());
+        enableIfChanged(s.controls.at(BatchRulesStep), !batch.session.running() && !batch.database.empty());
+        enableIfChanged(s.controls.at(BatchDllStep), !batch.session.running() && !batch.plan.pairs.empty() && !batch.rulesDirty);
+        enableIfChanged(s.controls.at(BatchBuildPairs), !batch.session.running() && !batch.database.empty());
         const bool random = selected(s, BatchRegistration) == 1 || selected(s, BatchGenuine) == 2 || selected(s, BatchImpostor) == 2;
         enableIfChanged(s.controls.at(BatchRandomCount), random);
         for (int id : {BatchDatabase, BatchLoadPairs, BatchAddDlls})
-            enableIfChanged(s.controls.at(id), !batch.running);
-        enableIfChanged(s.controls.at(BatchSavePairs), !batch.running && !batch.plan.pairs.empty());
-        enableIfChanged(s.controls.at(BatchClearDlls), !batch.running && !batch.rows.empty());
-        enableIfChanged(s.controls.at(BatchRun), batch.running ? !batch.cancel.load() :
+            enableIfChanged(s.controls.at(id), !batch.session.running());
+        enableIfChanged(s.controls.at(BatchSavePairs), !batch.session.running() && !batch.plan.pairs.empty());
+        enableIfChanged(s.controls.at(BatchClearDlls), !batch.session.running() && !batch.rows.empty());
+        enableIfChanged(s.controls.at(BatchRun), batch.session.running() ? !batch.session.stopRequested() :
             !batch.rulesDirty && !batch.plan.pairs.empty() && batch.rows.size() >= 2);
         enableIfChanged(s.controls.at(BatchPrevious), batch.offset > 0);
         const size_t rowCount = batch.page == BatchPage::Ranking ? batch.ranking.size() : batch.rows.size();
         enableIfChanged(s.controls.at(BatchNext), batch.offset + kBatchRowsPerPage < rowCount);
-        setTextIfChanged(s.controls.at(BatchRun), batch.running ? L"비교 중지" :
+        setTextIfChanged(s.controls.at(BatchRun), batch.session.running() ? L"비교 중지" :
             batch.page == BatchPage::Results ? L"다시 비교" : L"다음 · 비교 실행  →");
         updatePageVisibility(s);
         return;
@@ -864,33 +853,33 @@ void updateEnabled(AppState &s)
     enableIfChanged(s.controls.at(PreviousErrorPage), s.errorGallery.offset > 0);
     enableIfChanged(s.controls.at(NextErrorPage), s.errorGallery.offset + kErrorPairsPerPage < s.errorGallery.rows.size());
     bool errorPairs = false;
-    for (size_t i=0;i<(std::min)(s.plan.pairs.size(),s.results.size());++i)
-        if (evaluationIssue(s.plan.pairs[i],s.results[i],s.threshold)!=EvaluationIssue::None) { errorPairs=true;break; }
-    enableIfChanged(s.controls.at(SaveErrorPairs), !s.running && !s.dirty && errorPairs);
-    const bool canExport = !s.running && !s.dirty && s.workerError.empty() && (s.statistics.completed > 0 || hasAlgorithmFaults(s.timing));
+    for (size_t i=0;i<(std::min)(s.plan.pairs.size(),s.snapshot.results.size());++i)
+        if (evaluationIssue(s.plan.pairs[i],s.snapshot.results[i],s.threshold)!=EvaluationIssue::None) { errorPairs=true;break; }
+    enableIfChanged(s.controls.at(SaveErrorPairs), !s.session.running() && !s.dirty && errorPairs);
+    const bool canExport = !s.session.running() && !s.dirty && s.snapshot.error.empty() && (s.statistics.completed > 0 || hasAlgorithmFaults(s.snapshot.timing));
     for (int stage=0;stage<3;++stage)
-        enableIfChanged(s.controls.at(SetupData+stage), !s.running && (stage==0 ||
+        enableIfChanged(s.controls.at(SetupData+stage), !s.session.running() && (stage==0 ||
             (stage==1 ? !s.database.empty() : !s.database.empty() && !s.algorithm.empty())));
-    enableIfChanged(s.controls.at(StartEvaluation), !s.running);
-    enableIfChanged(s.controls.at(QuickEnrollment), !s.running);
-    enableIfChanged(s.controls.at(QuickAttempt), !s.running);
+    enableIfChanged(s.controls.at(StartEvaluation), !s.session.running());
+    enableIfChanged(s.controls.at(QuickEnrollment), !s.session.running());
+    enableIfChanged(s.controls.at(QuickAttempt), !s.session.running());
     if (s.home) { updatePageVisibility(s); return; }
     if (s.quickMode)
     {
-        enableIfChanged(s.controls.at(BrowseDll), !s.running);
-        enableIfChanged(s.controls.at(OutputFolders), !s.running);
-        enableIfChanged(s.controls.at(PreviousStep), !s.running);
-        enableIfChanged(s.controls.at(NavSettings), !s.running);
+        enableIfChanged(s.controls.at(BrowseDll), !s.session.running());
+        enableIfChanged(s.controls.at(OutputFolders), !s.session.running());
+        enableIfChanged(s.controls.at(PreviousStep), !s.session.running());
+        enableIfChanged(s.controls.at(NavSettings), !s.session.running());
         enableIfChanged(s.controls.at(NavResults), !s.plan.pairs.empty() && s.plan.singlePair);
-        const bool results = s.statistics.completed > 0 || hasAlgorithmFaults(s.timing);
+        const bool results = s.statistics.completed > 0 || hasAlgorithmFaults(s.snapshot.timing);
         enableIfChanged(s.controls.at(NextStep), s.page == 0 ?
-            !s.running && s.setupStage == 1 && !s.algorithm.empty() && !s.quickEnrollment.empty() && !s.quickAttempt.empty() :
-            s.page == 5 ? canExport : s.running || (!s.dirty && !s.plan.pairs.empty()));
+            !s.session.running() && s.setupStage == 1 && !s.algorithm.empty() && !s.quickEnrollment.empty() && !s.quickAttempt.empty() :
+            s.page == 5 ? canExport : s.session.running() || (!s.dirty && !s.plan.pairs.empty()));
         setTextIfChanged(s.controls.at(PreviousStep), s.page == 0 ? (s.setupStage == 0 ? L"← 시작 화면" : L"← DLL 선택") :
             s.page == 5 ? L"← 비교 결과" : L"← 이미지 선택");
         setTextIfChanged(s.controls.at(NextStep), s.page == 0 ? (s.setupStage == 0 ? L"이미지 선택  →" : L"다음 · 비교 실행  →") :
             s.page == 5 ? L"보고서 저장  ↓" :
-            s.running ? L"비교 중지" : results ? L"보고서 구성  →" : L"다시 비교  →");
+            s.session.running() ? L"비교 중지" : results ? L"보고서 구성  →" : L"다시 비교  →");
         updatePageVisibility(s); return;
     }
     enableIfChanged(s.controls.at(NavSettings), true);
@@ -898,24 +887,24 @@ void updateEnabled(AppState &s)
     for (int id :
          {Db, BrowseDb, DllPath, BrowseDll, Registration, Genuine, Impostor, RegistrationIndex,
           GenuineIndex, ImpostorIndex, RandomCount, Generate, Parallel, LoadPairs, OutputFolders})
-        enableIfChanged(s.controls.at(id), !s.running);
-    enableIfChanged(s.controls.at(Generate), !s.running && !s.database.empty());
-    enableIfChanged(s.controls.at(SavePairs), !s.running && !s.database.empty());
+        enableIfChanged(s.controls.at(id), !s.session.running());
+    enableIfChanged(s.controls.at(Generate), !s.session.running() && !s.database.empty());
+    enableIfChanged(s.controls.at(SavePairs), !s.session.running() && !s.database.empty());
     enableIfChanged(s.controls.at(NextPage), !s.dirty && !s.plan.pairs.empty());
     enableIfChanged(s.controls.at(RunStop),
-                 s.running || (!s.dirty && !s.plan.pairs.empty() && !s.algorithm.empty()));
+                 s.session.running() || (!s.dirty && !s.plan.pairs.empty() && !s.algorithm.empty()));
     bool random =
         selected(s, Registration) == 1 || selected(s, Genuine) == 2 || selected(s, Impostor) == 2;
-    enableIfChanged(s.controls.at(RandomCount), !s.running && random);
-    enableIfChanged(s.controls.at(PreviousStep), s.page > 0 || !s.running);
+    enableIfChanged(s.controls.at(RandomCount), !s.session.running() && random);
+    enableIfChanged(s.controls.at(PreviousStep), s.page > 0 || !s.session.running());
     setTextIfChanged(s.controls.at(PreviousStep),
                    !s.errorGallery.rows.empty() ? L"← 비교 목록" :
                    s.page == 0 ? (s.setupStage==0?L"← 시작 화면":s.setupStage==1?L"← 데이터 선택":L"← DLL 선택") :
                    s.page == 2 && s.chart == 1 ? L"← 점수 분포" : L"← 이전 단계");
-    bool nextEnabled = s.page == 0   ? !s.running && !s.database.empty() && (s.setupStage==0 || !s.algorithm.empty())
-                       : s.page == 1 ? s.running || (!s.dirty && !s.plan.pairs.empty() && !s.algorithm.empty())
+    bool nextEnabled = s.page == 0   ? !s.session.running() && !s.database.empty() && (s.setupStage==0 || !s.algorithm.empty())
+                       : s.page == 1 ? s.session.running() || (!s.dirty && !s.plan.pairs.empty() && !s.algorithm.empty())
                        : s.page == 4 ? true : s.page == 5 ? canExport
-                                     : s.running || s.statistics.completed > 0 || hasAlgorithmFaults(s.timing);
+                                     : s.session.running() || s.statistics.completed > 0 || hasAlgorithmFaults(s.snapshot.timing);
     enableIfChanged(s.controls.at(NextStep), nextEnabled);
     const std::array<const wchar_t *,6> nextLabels{L"비교 목록 확인  →", L"인식 성능 보기  →",
                                 L"처리 성능 보기  →", L"평가 요약 보기  →", L"보고서 구성  →", L"보고서 저장  ↓"};
@@ -923,11 +912,11 @@ void updateEnabled(AppState &s)
     setTextIfChanged(s.controls.at(NextStep),
                    s.page == 0 ? setupLabels.at(static_cast<size_t>((std::clamp)(s.setupStage,0,2))) :
                    s.page == 2 && s.chart == 0 ? L"DET·오류율 곡선  →" :
-                   s.page == 1 ? (s.running ? L"비교 중지" :
-                       (s.statistics.completed > 0 || hasAlgorithmFaults(s.timing)) && !s.dirty ? L"인식 성능 보기  →" : L"비교 실행  →") :
+                   s.page == 1 ? (s.session.running() ? L"비교 중지" :
+                       (s.statistics.completed > 0 || hasAlgorithmFaults(s.snapshot.timing)) && !s.dirty ? L"인식 성능 보기  →" : L"비교 실행  →") :
                    nextLabels.at(static_cast<size_t>((std::clamp)(s.page,0,5))));
-    setTextIfChanged(s.controls.at(RunStop), s.running ? L"비교 중지" :
-                   (s.statistics.completed > 0 || hasAlgorithmFaults(s.timing)) && !s.dirty ? L"다시 비교" : L"비교 실행  →");
+    setTextIfChanged(s.controls.at(RunStop), s.session.running() ? L"비교 중지" :
+                   (s.statistics.completed > 0 || hasAlgorithmFaults(s.snapshot.timing)) && !s.dirty ? L"다시 비교" : L"비교 실행  →");
     setTextIfChanged(s.controls.at(LoadPairs), L"비교 목록 불러오기");
     updatePageVisibility(s);
 }
@@ -1185,7 +1174,7 @@ void loadErrorGalleryPage(AppState &s)
 }
 void syncPreview(AppState &s)
 {
-    const size_t count = (std::min)(s.plan.pairs.size(), s.results.size());
+    const size_t count = (std::min)(s.plan.pairs.size(), s.snapshot.results.size());
     if (!count)
     {
         s.previewPair = std::numeric_limits<size_t>::max();
@@ -1200,7 +1189,7 @@ void syncPreview(AppState &s)
         bool foundRunning = false;
         for (size_t i = 0; i < count; ++i)
         {
-            const auto &result = s.results[i];
+            const auto &result = s.snapshot.results[i];
             if (result.completionOrder > latest)
             {
                 latest = result.completionOrder;
@@ -1220,7 +1209,7 @@ void syncPreview(AppState &s)
 }
 std::wstring comparisonVerdict(const AppState &s, size_t index)
 {
-    const auto &result = s.results[index];
+    const auto &result = s.snapshot.results[index];
     const auto &pair = s.plan.pairs[index];
     if (result.status == Status::Running) return L"비교 중";
     if (result.status == Status::Pending) return L"대기";
@@ -1240,7 +1229,7 @@ void refreshTable(AppState &s)
     for (size_t i = 0; i < s.plan.pairs.size(); ++i)
     {
         const auto &p = s.plan.pairs[i];
-        const auto &r = s.results[i];
+        const auto &r = s.snapshot.results[i];
         if (s.filter == 1 && !p.genuine)
             continue;
         if (s.filter == 2 && p.genuine)
@@ -1280,7 +1269,7 @@ void refreshTable(AppState &s)
     SendMessageW(s.controls.at(PairTable), LVM_SETITEMCOUNT, s.visible.size(), LVSICF_NOSCROLL);
     updatePageVisibility(s);
     InvalidateRect(s.controls.at(PairTable), nullptr, FALSE);
-    s.statistics = summarize(s.plan, s.results, s.threshold);
+    s.statistics = summarize(s.plan, s.snapshot.results, s.threshold);
     if (s.page == 1) syncPreview(s);
     invalidate(s);
 }
@@ -1289,16 +1278,16 @@ void generate(AppState &s)
     auto plan = buildPlan(settings(s));
     s.plan = std::move(plan);
     s.replaySelection.clear(); s.replayFile.clear(); s.lastReport.clear(); s.reportDirty=true;
-    s.results.assign(s.plan.pairs.size(), {});
+    s.snapshot.results.assign(s.plan.pairs.size(), {});
     s.hasRun = false;
     s.previewPinned = false;
     s.previewPair = std::numeric_limits<size_t>::max();
     s.previewImages = {};
     s.dirty = false;
     s.filter = 0;
-    s.completed = 0;
-    s.timing = {};
-    s.elapsedMilliseconds = 0;
+    s.snapshot.completed = 0;
+    s.snapshot.timing = {};
+    s.snapshot.elapsedMilliseconds = 0;
     s.statistics = {};
     s.status = L"비교 목록을 만들었습니다. 같은 이미지끼리의 비교는 제외했습니다.";
     refreshTable(s);
@@ -1306,39 +1295,27 @@ void generate(AppState &s)
 }
 void startOrStop(AppState &s)
 {
-    if (s.running)
-    {
-        s.cancel = true;
+    if (s.session.running()) {
+        s.session.requestStop();
         s.status = L"진행 중인 비교가 끝나면 중지합니다…";
         invalidate(s);
         return;
     }
-    if (s.dirty || s.plan.pairs.empty() || s.algorithm.empty())
-        return;
+    if (s.dirty || s.plan.pairs.empty() || s.algorithm.empty()) return;
     s.plan.settings.algorithm = s.algorithm;
     s.plan.settings.algorithmOutput = s.algorithmOutput;
     s.plan.settings.logFolder = s.logFolder;
     s.plan.settings.reportFolder = s.reportFolder;
     s.plan.settings.parallelism = positiveInput(s, Parallel, 16);
     s.plan.settings.reuseFeatures = false;
-    if (s.worker.joinable())
-        s.worker.join();
-    s.replaySelection.clear(); s.replayFile.clear(); s.lastReport.clear(); s.reportDirty=true;
-    s.results.assign(s.plan.pairs.size(), {});
-    s.hasRun = false;
+    s.session.start(s.plan);
+    s.snapshot = {};
+    s.snapshot.results.resize(s.plan.pairs.size());
+    s.replaySelection.clear(); s.replayFile.clear(); s.lastReport.clear(); s.reportDirty = true;
     s.previewPinned = false;
     s.previewPair = std::numeric_limits<size_t>::max();
     s.previewImages = {};
-    s.liveResults = s.results;
-    s.workerError.clear();
-    s.cancel = false;
-    s.finished = false;
-    s.completed = 0;
-    s.timing = {};
-    s.elapsedMilliseconds = 0;
-    s.running = true;
     s.hasRun = true;
-    s.runStarted = std::chrono::steady_clock::now();
     s.filter = 0;
     s.status = L"동시 실행 " + std::to_wstring(s.plan.settings.parallelism) +
                L"개 · 등록 준비 후 비교 목록을 평가합니다.";
@@ -1346,172 +1323,48 @@ void startOrStop(AppState &s)
     updateEnabled(s);
     for (int id : {ChartDistribution, ChartErrors})
         InvalidateRect(s.controls.at(id), nullptr, FALSE);
-    try
-    {
-        s.worker = std::thread(
-            [&s]
-            {
-                try
-                {
-                    auto timing = evaluate(
-                        s.plan, s.cancel,
-                        [&s](size_t row, const Result &result)
-                        {
-                            {
-                                std::lock_guard<std::mutex> guard(s.mutex);
-                                s.liveResults[row] = result;
-                            }
-                            if (result.status != Status::Aborted && result.status != Status::Cancelled)
-                                ++s.completed;
-                        },
-                        [&s](size_t row, int slot)
-                        {
-                            std::lock_guard<std::mutex> guard(s.mutex);
-                            s.liveResults[row].status = Status::Running;
-                            s.liveResults[row].worker = slot;
-                        });
-                    try { saveEvaluationLog(s.plan, s.liveResults, timing); }
-                    catch (...) { ++timing.logWriteErrors; }
-                    std::lock_guard<std::mutex> guard(s.mutex);
-                    s.timing = timing;
-                }
-                catch (const std::exception &error)
-                {
-                    std::lock_guard<std::mutex> guard(s.mutex);
-                    s.workerError = fromUtf8(error.what());
-                }
-                s.finished = true;
-            });
-    }
-    catch (...)
-    {
-        s.running = false;
-        s.hasRun = false;
-        s.previewPinned = false;
-        s.previewPair = std::numeric_limits<size_t>::max();
-        s.previewImages = {};
-        updateEnabled(s);
-        throw;
-    }
 }
 void pollResults(AppState &s)
 {
-    if (!s.running)
-        return;
-    {
-        std::lock_guard<std::mutex> guard(s.mutex);
-        s.results = s.liveResults;
-    }
-    s.elapsedMilliseconds =
-        std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - s.runStarted)
-            .count();
-    if (s.finished)
-    {
-        s.worker.join();
-        s.running = false;
-        if (s.timing.totalMilliseconds > 0)
-            s.elapsedMilliseconds = s.timing.totalMilliseconds;
-        {
-            std::lock_guard<std::mutex> guard(s.mutex);
-            s.results = s.liveResults;
-        }
-        for (auto &result : s.results)
-            if (result.status == Status::Pending || result.status == Status::Running)
-            {
-                if (s.cancel)
-                    result.status = Status::Cancelled;
-                else if (!s.workerError.empty())
-                {
-                    result.status = Status::ImageError;
-                    result.detail = s.workerError;
-                }
-            }
-        if (!s.workerError.empty())
-            s.status = L"실행 오류: " + s.workerError;
-        else if (hasAlgorithmFaults(s.timing))
-            s.status = L"알고리즘 오류 · 시간 초과 " + std::to_wstring(s.timing.timeoutCount) +
-                L" · 비정상 종료 " + std::to_wstring(s.timing.crashCount) +
-                L" · 출력 이상 " + std::to_wstring(s.timing.invalidOutputCount) +
-                L" · 기타 " + std::to_wstring(s.timing.environmentErrorCount);
-        else if (s.cancel)
+    if (!s.session.running()) return;
+    s.snapshot = s.session.snapshot();
+    if (!s.session.running()) {
+        if (!s.snapshot.error.empty())
+            s.status = L"실행 오류: " + s.snapshot.error;
+        else if (hasAlgorithmFaults(s.snapshot.timing))
+            s.status = L"알고리즘 오류 · 시간 초과 " + std::to_wstring(s.snapshot.timing.timeoutCount) +
+                L" · 비정상 종료 " + std::to_wstring(s.snapshot.timing.crashCount) +
+                L" · 출력 이상 " + std::to_wstring(s.snapshot.timing.invalidOutputCount) +
+                L" · 기타 " + std::to_wstring(s.snapshot.timing.environmentErrorCount);
+        else if (s.session.stopRequested())
             s.status = L"비교를 중지했습니다. 그래프는 완료된 비교만 보여 줍니다.";
         else
             s.status = L"비교 완료 · 인식 성능과 평가 요약을 확인하세요.";
-        if (s.timing.logWriteErrors) s.status += L" · 생성물 또는 로그 저장 실패: 저장 폴더를 확인하세요.";
-        updateEnabled(s);
+        if (s.snapshot.timing.logWriteErrors) s.status += L" · 생성물 또는 로그 저장 실패: 저장 폴더를 확인하세요.";
     }
     refreshTable(s);
-    updateEnabled(s); // Includes evaluations that finish before the first timer tick.
+    updateEnabled(s);
+}
+
+void startBatchEntry(DllBatch& batch) {
+    auto plan = batch.plan;
+    auto& row = batch.rows.at(batch.active);
+    plan.settings.algorithm = row.algorithm;
+    batch.session.start(std::move(plan));
+    row.status = L"비교 중";
 }
 
 void startDllBatch(AppState &s)
 {
-    auto &batch = s.batch;
-    if (batch.running || batch.rulesDirty || batch.plan.pairs.empty() || batch.rows.size() < 2) return;
-    if (s.worker.joinable()) s.worker.join();
-
-    auto fixedPlan = batch.plan;
-    fixedPlan.settings.algorithmOutput = s.algorithmOutput;
-    fixedPlan.settings.logFolder = s.logFolder;
-    fixedPlan.settings.reuseFeatures = false;
-    std::vector<fs::path> algorithms;
-    algorithms.reserve(batch.rows.size());
-    for (auto &row : batch.rows)
-    {
-        algorithms.push_back(row.algorithm);
-        row = DllComparison{row.algorithm};
-    }
+    auto& batch = s.batch;
+    if (batch.session.running() || batch.rulesDirty || batch.plan.pairs.empty() || batch.rows.size() < 2) return;
+    batch.plan.settings.algorithmOutput = s.algorithmOutput;
+    batch.plan.settings.logFolder = s.logFolder;
+    batch.plan.settings.reuseFeatures = false;
+    for (auto& row : batch.rows) row = DllComparison{row.algorithm};
     batch.threshold = s.threshold;
     batch.offset = batch.active = 0;
-    batch.cancel = false;
-    batch.finished = false;
-    batch.completed = 0;
-    s.worker = std::thread([&s, plan = std::move(fixedPlan), algorithms = std::move(algorithms), threshold = batch.threshold]() mutable
-    {
-        for (size_t i = 0; i < algorithms.size() && !s.batch.cancel; ++i)
-        {
-            DllComparison row{algorithms[i]};
-            {
-                std::lock_guard<std::mutex> lock(s.mutex);
-                s.batch.active = i;
-                s.batch.completed = 0;
-                s.batch.rows[i].status = L"비교 중";
-            }
-            try
-            {
-                plan.settings.algorithm = row.algorithm;
-                std::vector<Result> results(plan.pairs.size());
-                const auto timing = evaluate(plan, s.batch.cancel, [&](size_t index, const Result &result)
-                {
-                    results.at(index) = result;
-                    if (result.status != Status::Cancelled && result.status != Status::Aborted)
-                        ++s.batch.completed;
-                }, {});
-                const auto stats = summarize(plan, results, threshold);
-                row.completed = stats.completed;
-                row.failures = stats.failed;
-                if (stats.completed == plan.pairs.size() && timing.environmentErrorCount == 0)
-                {
-                    row.eer = stats.eer;
-                    row.fmr = stats.fmr;
-                    row.fnmr = stats.fnmr;
-                    row.seconds = timing.totalMilliseconds / 1000.;
-                    row.status = stats.failed ? L"완료 · 처리 실패 포함" : L"완료";
-                }
-                else row.status = s.batch.cancel ? L"중지" : L"미완료 · 실행 오류";
-                try { saveEvaluationLog(plan, results, timing); }
-                catch (...) { row.status += L" · 로그 저장 실패"; }
-            }
-            catch (const std::exception &error)
-            {
-                row.status = L"실행 오류: " + fromUtf8(error.what());
-            }
-            std::lock_guard<std::mutex> lock(s.mutex);
-            s.batch.rows[i] = std::move(row);
-        }
-        s.batch.finished = true;
-    });
-    batch.running = true;
+    startBatchEntry(batch);
     batch.hasRun = true;
     batch.page = BatchPage::Results;
 }
@@ -1534,14 +1387,34 @@ void rankDllBatch(DllBatch &batch)
 }
 void pollDllBatch(AppState &s)
 {
-    if (s.batch.finished)
-    {
-        s.worker.join();
-        s.batch.running = false;
-        if (s.batch.cancel)
-            for (auto &row : s.batch.rows)
-                if (row.status == L"대기") row.status = L"미실행";
-        rankDllBatch(s.batch);
+    auto& batch = s.batch;
+    if (batch.session.finished()) {
+        auto run = batch.session.snapshot();
+        auto& row = batch.rows.at(batch.active);
+        if (!run.error.empty()) {
+            row.status = L"실행 오류: " + run.error;
+        } else {
+            const auto stats = summarize(batch.plan, run.results, batch.threshold);
+            row.completed = stats.completed;
+            row.failures = stats.failed;
+            if (stats.completed == batch.plan.pairs.size() && run.timing.environmentErrorCount == 0) {
+                row.eer = stats.eer;
+                row.fmr = stats.fmr;
+                row.fnmr = stats.fnmr;
+                row.seconds = run.timing.totalMilliseconds / 1000.;
+                row.status = stats.failed ? L"완료 · 처리 실패 포함" : L"완료";
+            } else {
+                row.status = batch.session.stopRequested() ? L"중지" : L"미완료 · 실행 오류";
+            }
+            if (run.logWriteFailed) row.status += L" · 로그 저장 실패";
+        }
+        if (!batch.session.stopRequested() && batch.active + 1 < batch.rows.size()) {
+            ++batch.active;
+            startBatchEntry(batch);
+        } else {
+            for (auto& pending : batch.rows) if (pending.status == L"대기") pending.status = L"미실행";
+            rankDllBatch(batch);
+        }
         updateEnabled(s);
     }
     invalidate(s);
@@ -1714,7 +1587,7 @@ LatencySummary latencySummary(const AppState &s)
     LatencySummary summary;
     std::vector<double> times;
     double sum = 0;
-    for (const auto &r : s.results)
+    for (const auto &r : s.snapshot.results)
         if (r.status == Status::Success)
         {
             times.push_back(r.milliseconds);
@@ -1727,8 +1600,8 @@ LatencySummary latencySummary(const AppState &s)
         summary.mean = sum / times.size();
         summary.p95 = times[static_cast<size_t>(std::ceil(times.size() * .95)) - 1];
     }
-    if (s.elapsedMilliseconds > 0)
-        summary.throughput = summary.successful * 1000. / s.elapsedMilliseconds;
+    if (s.snapshot.elapsedMilliseconds > 0)
+        summary.throughput = summary.successful * 1000. / s.snapshot.elapsedMilliseconds;
     return summary;
 }
 void drawComparisonRules(const AppState &s, HDC dc)
@@ -1839,7 +1712,7 @@ void drawHomePage(AppState &s, HDC dc)
     const bool existing=!s.plan.pairs.empty() || !s.database.empty() || !s.quickEnrollment.empty();
     write(s,dc,existing?L"현재 작업":L"처음 사용하는 경우",64,632,890,30,SectionTitle);
     std::wstring detail=existing?
-        (s.running?L"평가 진행 중 · "+std::to_wstring(s.completed.load())+L" / "+std::to_wstring(s.plan.pairs.size())+L"쌍":
+        (s.session.running()?L"평가 진행 중 · "+std::to_wstring(s.snapshot.completed)+L" / "+std::to_wstring(s.plan.pairs.size())+L"쌍":
          s.hasRun?L"평가 결과 "+std::to_wstring(s.statistics.completed)+L"쌍 · 화면을 이동해도 결과를 이어서 볼 수 있습니다.":L"진행하던 입력과 설정을 이어서 사용할 수 있습니다."):
         L"테스트 데이터와 내 DLL을 선택해 첫 평가를 시작하세요.";
     write(s,dc,detail,64,678,900,42,Body,kMuted,DT_WORDBREAK);
@@ -1882,10 +1755,10 @@ void drawQuickResults(AppState &s, HDC dc)
 {
     drawPairImages(s, dc, s.quickEnrollment, s.quickAttempt);
     drawCard(s, dc, 24, 560, 1232, 228);
-    const Result *result=s.results.empty()?nullptr:&s.results.front();
+    const Result *result=s.snapshot.results.empty()?nullptr:&s.snapshot.results.front();
     std::wstring verdict=L"비교 대기",detail=L"이미지를 선택하고 비교를 실행하세요.";
     COLORREF color=kMuted;
-    if (s.running) { verdict=L"지문 비교 중";detail=L"특징 추출 및 정합 결과를 기다리고 있습니다.";color=kAccent; }
+    if (s.session.running()) { verdict=L"지문 비교 중";detail=L"특징 추출 및 정합 결과를 기다리고 있습니다.";color=kAccent; }
     else if (result && result->status==Status::Success)
     {
         const bool matched=result->score>=s.threshold;
@@ -1895,7 +1768,7 @@ void drawQuickResults(AppState &s, HDC dc)
     }
     else if (s.hasRun)
     {
-        verdict=s.cancel?L"비교 중지":L"비교 처리 실패";color=kDanger;
+        verdict=s.session.stopRequested()?L"비교 중지":L"비교 처리 실패";color=kDanger;
         detail=result && !result->detail.empty()?result->detail:L"입력 이미지와 DLL 상태를 확인하세요.";
     }
     fill(dc, box(s, 48, 586, 36, 4), color);
@@ -1905,7 +1778,7 @@ void drawQuickResults(AppState &s, HDC dc)
     rounded(dc, box(s, 818, 582, 414, 184), kAccentLight, kAccentLight, 12);
     constexpr UINT centered = DT_CENTER | DT_SINGLELINE | DT_VCENTER;
     write(s, dc, L"정합 점수", 838, 604, 374, 32, SectionTitle, kNavy, centered);
-    write(s, dc, !s.running && result && result->status == Status::Success ? number(result->score, 4) : L"—",
+    write(s, dc, !s.session.running() && result && result->status == Status::Success ? number(result->score, 4) : L"—",
           838, 642, 374, 90, QuickScore, kNavy, centered);
 }
 
@@ -1925,7 +1798,7 @@ void drawErrorGallery(const AppState &s, HDC dc)
     {
         const size_t index = gallery.rows[gallery.offset + slot];
         const auto &pair = s.plan.pairs[index];
-        const auto &result = s.results[index];
+        const auto &result = s.snapshot.results[index];
         const int x = 76 + 576 * static_cast<int>(slot % 2);
         const int y = 252 + 274 * static_cast<int>(slot / 2);
         drawCard(s, dc, x, y, 552, 254);
@@ -1954,23 +1827,23 @@ void drawResultsPage(AppState &s, HDC dc)
     write(s, dc, std::to_wstring(s.statistics.completed) + L" / " +
           std::to_wstring(s.plan.pairs.size()), 48, 246, 556, 40, Number, kAccent);
     write(s, dc, L"전체 경과 시간", 676, 208, 556, 28, Body, kMuted);
-    write(s, dc, number(s.elapsedMilliseconds / 1000., 3) + L" 초",
+    write(s, dc, number(s.snapshot.elapsedMilliseconds / 1000., 3) + L" 초",
           676, 246, 556, 40, Number);
     const size_t total = s.plan.pairs.size();
-    const size_t done = s.hasRun ? (std::min)(s.completed.load(), total) : 0;
+    const size_t done = s.hasRun ? (std::min)(s.snapshot.completed, total) : 0;
     const double ratio = total && !s.dirty ? static_cast<double>(done) / total : 0.;
-    const bool matching = done > 0 || std::any_of(s.results.begin(), s.results.end(),
+    const bool matching = done > 0 || std::any_of(s.snapshot.results.begin(), s.snapshot.results.end(),
         [](const Result &r) { return r.status == Status::Running; });
-    const bool preparing = s.running && !matching;
+    const bool preparing = s.session.running() && !matching;
     std::wstring phase = L"실행 대기";
     COLORREF progressColor = kAccent;
     if (s.dirty) phase = L"비교 목록 변경됨";
-    else if (s.running)
-        phase = s.cancel ? L"중지 중" : preparing ? L"초기화·등록 준비 중" : L"비교 중";
+    else if (s.session.running())
+        phase = s.session.stopRequested() ? L"중지 중" : preparing ? L"초기화·등록 준비 중" : L"비교 중";
     else if (s.hasRun)
     {
-        if (!s.workerError.empty() || hasAlgorithmFaults(s.timing)) { phase = L"실행 오류 · 05 실패 성능 확인"; progressColor = kDanger; }
-        else if (s.cancel) { phase = L"비교 중지됨"; progressColor = kMuted; }
+        if (!s.snapshot.error.empty() || hasAlgorithmFaults(s.snapshot.timing)) { phase = L"실행 오류 · 05 실패 성능 확인"; progressColor = kDanger; }
+        else if (s.session.stopRequested()) { phase = L"비교 중지됨"; progressColor = kMuted; }
         else if (done == total && total)
         {
             phase = s.statistics.failed ? L"비교 종료 · 처리 실패 " +
@@ -1986,7 +1859,7 @@ void drawResultsPage(AppState &s, HDC dc)
     if (preparing)
     {
         // Preparation has no progress callback; animate without inventing a percentage.
-        const int offset = static_cast<int>(s.elapsedMilliseconds / 8) % (1232 + 180) - 180;
+        const int offset = static_cast<int>(s.snapshot.elapsedMilliseconds / 8) % (1232 + 180) - 180;
         const int begin = (std::max)(0, offset), end = (std::min)(1232, offset + 180);
         if (end > begin) fill(dc, box(s, 24 + begin, 350, end - begin, 10), progressColor);
     }
@@ -1994,11 +1867,11 @@ void drawResultsPage(AppState &s, HDC dc)
         fill(dc, box(s, 24, 350, static_cast<int>(1232 * ratio), 10), progressColor);
     drawCard(s, dc, 24, 382, 448, 406);
     drawCard(s, dc, 492, 434, 764, 354);
-    const bool valid = s.previewPair < s.plan.pairs.size() && s.previewPair < s.results.size();
+    const bool valid = s.previewPair < s.plan.pairs.size() && s.previewPair < s.snapshot.results.size();
     std::wstring previewTitle = L"1:1 지문 비교";
     if (valid)
         previewTitle = s.previewPinned ? L"선택한 비교" :
-            s.results[s.previewPair].completionOrder ? L"최근 완료 비교" : L"현재 비교";
+            s.snapshot.results[s.previewPair].completionOrder ? L"최근 완료 비교" : L"현재 비교";
     write(s, dc, previewTitle, 48, 402, 400, 30, SectionTitle);
     std::wstring enrolled = L"등록", attempted = L"비교";
     if (valid)
@@ -2013,11 +1886,11 @@ void drawResultsPage(AppState &s, HDC dc)
     drawPreviewImage(s, dc, s.previewImages[1], 264, 476, 188, 196);
     write(s, dc, L"정합 점수", 48, 698, 188, 28, Body, kMuted);
     write(s, dc, L"판정", 264, 698, 188, 28, Body, kMuted);
-    const bool scored = valid && s.results[s.previewPair].status == Status::Success;
+    const bool scored = valid && s.snapshot.results[s.previewPair].status == Status::Success;
     COLORREF verdictColor = kMuted;
     if (valid)
     {
-        const auto &result = s.results[s.previewPair];
+        const auto &result = s.snapshot.results[s.previewPair];
         if (failed(result)) verdictColor = kDanger;
         else if (scored)
         {
@@ -2026,7 +1899,7 @@ void drawResultsPage(AppState &s, HDC dc)
             verdictColor = correct ? (genuine ? kGenuine : kImpostor) : kDanger;
         }
     }
-    write(s, dc, scored ? number(s.results[s.previewPair].score) : L"—",
+    write(s, dc, scored ? number(s.snapshot.results[s.previewPair].score) : L"—",
           48, 728, 188, 40, Number, kAccent);
     write(s, dc, valid ? comparisonVerdict(s, s.previewPair) : L"대기",
           264, 734, 188, 30, Medium, verdictColor);
@@ -2328,8 +2201,8 @@ void drawPerformancePage(AppState &s, HDC dc)
 {
     const COLORREF preparationColor=kSecondary, comparisonColor=RGB(204,217,234);
     const auto performance = latencySummary(s);
-    const auto timing = s.running ? EvaluationTiming{} : s.timing;
-    const bool measured = !s.running && timing.totalMilliseconds > 0;
+    const auto timing = s.session.running() ? EvaluationTiming{} : s.snapshot.timing;
+    const bool measured = !s.session.running() && timing.totalMilliseconds > 0;
     const int slots = static_cast<int>(
         (std::min)(s.plan.pairs.size(), static_cast<size_t>(s.plan.settings.parallelism)));
     const int workerRows=(std::max)(1,(slots+3)/4);
@@ -2338,7 +2211,7 @@ void drawPerformancePage(AppState &s, HDC dc)
     drawCard(s,dc,24,626,604,58+workerRows*24);
     drawSectionHeading(s,dc,648,216,608,L"API 평균 처리 시간");
     write(s, dc, L"DLL 함수 1회 호출의 평균 시간", 672, 274, 560, 26, Body, kMuted);
-    const bool apiReady = !s.running && timing.totalMilliseconds > 0;
+    const bool apiReady = !s.session.running() && timing.totalMilliseconds > 0;
     auto average = [&](double total, size_t count)
     { return apiReady && count ? total / count : std::numeric_limits<double>::quiet_NaN(); };
     const double apiMeans[]{average(timing.enrollmentMilliseconds, timing.enrollmentCalls),
@@ -2380,7 +2253,7 @@ void drawPerformancePage(AppState &s, HDC dc)
     const double preparationShare=phaseReady?(std::clamp)(timing.preparationMilliseconds/phases,0.,1.):0.;
     drawPhaseDonut(s,dc,preparationShare,phaseReady);
     write(s,dc,L"전체 경과",108,362,112,24,Small,kMuted,DT_CENTER|DT_VCENTER|DT_SINGLELINE);
-    write(s,dc,measured?number(s.elapsedMilliseconds/1000.,3)+L" 초":L"—",
+    write(s,dc,measured?number(s.snapshot.elapsedMilliseconds/1000.,3)+L" 초":L"—",
           102,390,124,34,PerformanceValue,kInk,DT_CENTER|DT_VCENTER|DT_SINGLELINE);
     const wchar_t *phaseNames[]{L"준비 시간",L"비교 시간"};
     const double phaseTimes[]{timing.preparationMilliseconds,timing.matchingMilliseconds};
@@ -2403,7 +2276,7 @@ void drawPerformancePage(AppState &s, HDC dc)
     {
         size_t done = 0;
         bool active = false;
-        for (const auto &result : s.results)
+        for (const auto &result : s.snapshot.results)
         {
             if (result.worker != slot) continue;
             if (result.status == Status::Running) active = true;
@@ -2422,7 +2295,7 @@ constexpr POINT kSummaryCardOrigins[]{{24,242}, {652,242}, {24,518}, {652,518}};
 
 int summaryCardAt(const AppState &s, POINT position)
 {
-    if (s.home || s.page != 4 || s.splashVisible || (!s.running && !s.workerError.empty()))
+    if (s.home || s.page != 4 || s.splashVisible || (!s.session.running() && !s.snapshot.error.empty()))
         return -1;
     for (int i = 0; i < static_cast<int>(std::size(kSummaryCardOrigins)); ++i)
     {
@@ -2436,7 +2309,7 @@ int summaryCardAt(const AppState &s, POINT position)
 void drawSummaryPage(AppState &s, HDC dc)
 {
     const auto &stats = s.statistics;
-    const auto timing = s.running ? EvaluationTiming{} : s.timing;
+    const auto timing = s.session.running() ? EvaluationTiming{} : s.snapshot.timing;
     const auto metrics = evaluationMetrics(stats, timing);
     const bool hasPlan = !s.plan.pairs.empty();
     const auto &database = hasPlan ? s.plan.settings.database : s.database;
@@ -2445,11 +2318,11 @@ void drawSummaryPage(AppState &s, HDC dc)
     write(s, dc, dbLabel, 24, 192, 1232, 22, BodyBold, kNavy);
     write(s, dc, algorithm.empty() ? L"DLL 미선택" : L"DLL  " + algorithm.wstring(),
           24, 215, 1232, 19, Small, kMuted, DT_LEFT | DT_VCENTER | DT_SINGLELINE | DT_PATH_ELLIPSIS);
-    if (!s.running && !s.workerError.empty())
+    if (!s.session.running() && !s.snapshot.error.empty())
     {
         drawCard(s, dc, 24, 246, 1232, 400);
         write(s, dc, L"평가 실행 오류", 48, 276, 1184, 40, Heading, kDanger);
-        write(s, dc, s.workerError, 48, 341, 1184, 180, Body, kMuted, DT_WORDBREAK);
+        write(s, dc, s.snapshot.error, 48, 341, 1184, 180, Body, kMuted, DT_WORDBREAK);
         return;
     }
     using Row = std::pair<std::wstring, std::wstring>;
@@ -2460,7 +2333,7 @@ void drawSummaryPage(AppState &s, HDC dc)
         {L"같은 손가락 미인식 · FNMR", percent(stats.fnmr, 2)},
         {L"EER 임계값", number(stats.eerPoint.threshold, 6)}};
     std::vector<Row> failures, times{
-        {L"전체 경과 시간", number(s.elapsedMilliseconds / 1000., 3) + L" 초"},
+        {L"전체 경과 시간", number(s.snapshot.elapsedMilliseconds / 1000., 3) + L" 초"},
         {L"준비 단계", number(timing.preparationMilliseconds / 1000., 3) + L" 초"},
         {L"비교 단계", number(timing.matchingMilliseconds / 1000., 3) + L" 초"}}, memory;
     for (const auto &metric : metrics)
@@ -2726,15 +2599,9 @@ void drawDllBatch(AppState &s, HDC dc)
         line(s, dc, 48, 348, 1232, 348, kBorder);
     }
 
-    std::vector<DllComparison> rows;
-    size_t active = 0, progress = 0;
-    {
-        std::lock_guard<std::mutex> lock(s.mutex);
-        const size_t end = (std::min)(batch.offset + kBatchRowsPerPage, batch.rows.size());
-        rows.assign(batch.rows.begin() + batch.offset, batch.rows.begin() + end);
-        active = batch.active;
-        progress = batch.completed.load();
-    }
+    const size_t end = (std::min)(batch.offset + kBatchRowsPerPage, batch.rows.size());
+    std::vector<DllComparison> rows(batch.rows.begin() + batch.offset, batch.rows.begin() + end);
+    const size_t active = batch.active, progress = batch.session.completed();
     for (size_t i = 0; i < rows.size(); ++i)
     {
         const auto &row = rows[i];
@@ -2745,8 +2612,8 @@ void drawDllBatch(AppState &s, HDC dc)
         if (resultsPage)
         {
             auto status = row.status;
-            if (batch.running && batch.offset + i == active && status == L"비교 중")
-                status = (batch.cancel ? L"중지 중 · " : L"비교 중 · ") + std::to_wstring(progress) + L" / " +
+            if (batch.session.running() && batch.offset + i == active && status == L"비교 중")
+                status = (batch.session.stopRequested() ? L"중지 중 · " : L"비교 중 · ") + std::to_wstring(progress) + L" / " +
                     std::to_wstring(plan.pairs.size()) + L"쌍";
             const std::wstring values[]{percent(row.eer, 2), percent(row.fmr, 2), percent(row.fnmr, 2),
                 number(row.seconds, 2), row.completed ? std::to_wstring(row.failures) : L"—"};
@@ -2825,14 +2692,14 @@ void drawButton(AppState &s, const DRAWITEMSTRUCT &item)
     bool disabled = (item.itemState & ODS_DISABLED) != 0;
     bool primary = id == NextPage || id == NextStep || id == RunStop || id == StartEvaluation || id == BatchBuildPairs ||
                    id == BatchNextRules || id == BatchNextRanking ||
-                   (id == BatchRun && (s.batch.page == BatchPage::Setup || s.batch.running));
+                   (id == BatchRun && (s.batch.page == BatchPage::Setup || s.batch.session.running()));
     const bool galleryArrow = id == PreviousErrorPage || id == NextErrorPage;
     const bool listAction=id==SavePairs || id==LoadPairs || id==ReportSettings || galleryArrow;
     const bool pageTab = (id >= NavSettings && id <= NavReport) || (id >= BatchNavSetup && id <= BatchNavRanking);
     const bool setupTab = (id >= SetupData && id <= SetupRules) || id==ChartDistribution || id==ChartErrors ||
                           id == BatchListStep || id == BatchRulesStep || id == BatchDllStep;
-    const bool stopping = (s.running && (id == RunStop || (id == NextStep && s.page == 1))) ||
-                          (s.batch.running && id == BatchRun);
+    const bool stopping = (s.session.running() && (id == RunStop || (id == NextStep && s.page == 1))) ||
+                          (s.batch.session.running() && id == BatchRun);
     bool active =
         (id == BatchNavSetup && s.batch.page == BatchPage::Setup) ||
         (id == BatchNavResults && s.batch.page == BatchPage::Results) ||
@@ -3085,7 +2952,7 @@ INT_PTR CALLBACK errorPairProc(HWND dialog, UINT message, WPARAM wParam, LPARAM 
         SendMessageW(list,WM_SETREDRAW,FALSE,0);
         for (size_t row=0;row<config->candidates.size();++row)
         {
-            const size_t index=config->candidates[row];const auto &pair=config->app->plan.pairs[index];const auto &result=config->app->results[index];
+            const size_t index=config->candidates[row];const auto &pair=config->app->plan.pairs[index];const auto &result=config->app->snapshot.results[index];
             const std::wstring values[]{config->app->plan.images[pair.registration].path.filename().wstring(),
                 config->app->plan.images[pair.attempt].path.filename().wstring(),issueLabel(evaluationIssue(pair,result,config->app->threshold)),
                 result.status==Status::Success?number(result.score,4):L"—",comparisonVerdict(*config->app,index)};
@@ -3114,7 +2981,7 @@ INT_PTR CALLBACK errorPairProc(HWND dialog, UINT message, WPARAM wParam, LPARAM 
         for (size_t row=0;row<config->candidates.size();++row)
         {
             const auto index=config->candidates[row];
-            const auto issue=evaluationIssue(config->app->plan.pairs[index],config->app->results[index],config->app->threshold);
+            const auto issue=evaluationIssue(config->app->plan.pairs[index],config->app->snapshot.results[index],config->app->threshold);
             const bool checked=id==510 || (id==511 && issue!=EvaluationIssue::ProcessingFailure) || (id==512 && issue==EvaluationIssue::ProcessingFailure);
             ListView_SetCheckState(list,static_cast<int>(row),checked);
         }
@@ -3134,10 +3001,10 @@ INT_PTR CALLBACK errorPairProc(HWND dialog, UINT message, WPARAM wParam, LPARAM 
 }
 void saveSelectedErrorPairs(AppState &s)
 {
-    if (s.running || s.dirty) return;
+    if (s.session.running() || s.dirty) return;
     ErrorPairSelection selection;selection.app=&s;
-    for (size_t i=0;i<(std::min)(s.plan.pairs.size(),s.results.size());++i)
-        if (evaluationIssue(s.plan.pairs[i],s.results[i],s.threshold)!=EvaluationIssue::None) selection.candidates.push_back(i);
+    for (size_t i=0;i<(std::min)(s.plan.pairs.size(),s.snapshot.results.size());++i)
+        if (evaluationIssue(s.plan.pairs[i],s.snapshot.results[i],s.threshold)!=EvaluationIssue::None) selection.candidates.push_back(i);
     if (selection.candidates.empty()) return;
     struct alignas(DWORD) Template { DLGTEMPLATE dialog;WORD menu=0,windowClass=0,title=0; } definition{};
     definition.dialog.style=WS_POPUP|WS_CAPTION|WS_SYSMENU|DS_MODALFRAME|DS_CENTER;
@@ -3178,16 +3045,16 @@ void useImportedPlan(AppState &s, Plan plan)
     s.ready = true;
     s.plan = std::move(plan);
     s.replaySelection.clear(); s.replayFile.clear(); s.lastReport.clear(); s.reportDirty=true;
-    s.results.assign(s.plan.pairs.size(), {});
+    s.snapshot.results.assign(s.plan.pairs.size(), {});
     s.hasRun = false;
     s.previewPinned = false;
     s.previewPair = std::numeric_limits<size_t>::max();
     s.previewImages = {};
     s.dirty = false;
     s.filter = 0;
-    s.completed = 0;
-    s.timing = {};
-    s.elapsedMilliseconds = 0;
+    s.snapshot.completed = 0;
+    s.snapshot.timing = {};
+    s.snapshot.elapsedMilliseconds = 0;
     s.status = L"CSV에서 " + std::to_wstring(s.plan.pairs.size()) +
                L"쌍을 불러왔습니다. 이 목록만 평가합니다. 병렬 완료 순서는 달라질 수 있습니다.";
     refreshTable(s);
@@ -3207,7 +3074,7 @@ std::wstring rowText(AppState &s, size_t row, int column)
         return {};
     size_t index = s.visible[row];
     const auto &pair = s.plan.pairs[index];
-    const auto &r = s.results[index];
+    const auto &r = s.snapshot.results[index];
     switch (column)
     {
     case 0:
@@ -3238,7 +3105,7 @@ void selectionDetail(AppState &s)
     s.previewPinned = true;
     syncPreview(s);
     const auto &pair = s.plan.pairs[index];
-    const auto &r = s.results[index];
+    const auto &r = s.snapshot.results[index];
     s.status = s.plan.images[pair.registration].path.filename().wstring() + L" → " +
                s.plan.images[pair.attempt].path.filename().wstring() + L"  ·  " +
                rowText(s, row, 2) + L"  ·  " + rowText(s, row, 4);
@@ -3399,9 +3266,9 @@ void prepareReportView(AppState &s)
     }
     s.reportOptions.replaySelection=s.replaySelection;
     s.reportOptions.replayFile=s.replayFile;
-    const bool canExport = !s.running && !s.dirty && s.workerError.empty() &&
-        (s.statistics.completed > 0 || hasAlgorithmFaults(s.timing));
-    if (!s.running)
+    const bool canExport = !s.session.running() && !s.dirty && s.snapshot.error.empty() &&
+        (s.statistics.completed > 0 || hasAlgorithmFaults(s.snapshot.timing));
+    if (!s.session.running())
         s.status = canExport ? L"보고서 항목을 확인한 뒤 저장 버튼으로 형식과 저장 위치를 선택하세요."
                              : L"보고서 항목은 미리 설정할 수 있습니다. 저장하려면 평가를 완료하세요.";
 }
@@ -3449,9 +3316,9 @@ void commandDllBatch(AppState &s, int id)
         invalidate(s);
         return;
     }
-    if (batch.running)
+    if (batch.session.running())
     {
-        if (id == BatchRun) { batch.cancel = true; updateEnabled(s); }
+        if (id == BatchRun) { batch.session.requestStop(); updateEnabled(s); }
         return;
     }
     if (id == Home)
@@ -3581,7 +3448,7 @@ void command(AppState &s, int id, int code)
         if (code == BN_CLICKED) commandDllBatch(s, id);
         return;
     }
-    if (code==CBN_SELENDOK && !s.quickMode && s.page==0 && !s.running)
+    if (code==CBN_SELENDOK && !s.quickMode && s.page==0 && !s.session.running())
     {
         if (id==Parallel && s.setupStage==2)
         {
@@ -3614,12 +3481,12 @@ void command(AppState &s, int id, int code)
     if (id>=SetupData && id<=SetupRules)
     {
         const int stage=id-SetupData;
-        if (s.running || (stage>0 && s.database.empty()) || (stage>1 && s.algorithm.empty())) return;
+        if (s.session.running() || (stage>0 && s.database.empty()) || (stage>1 && s.algorithm.empty())) return;
         s.setupStage=stage;layout(s);return;
     }
     if (id == StartBatch)
     {
-        if (s.running) return;
+        if (s.session.running()) return;
         s.batchMode = true;
         s.home = false;
         layout(s);
@@ -3656,7 +3523,7 @@ void command(AppState &s, int id, int code)
     }
     if (id == StartEvaluation)
     {
-        if (s.running) return;
+        if (s.session.running()) return;
         s.home = false;
         if (s.quickMode) { s.reportCustomized=false;s.reportOptions={};s.reportDirty=true; }
         s.quickMode = false;
@@ -3669,7 +3536,7 @@ void command(AppState &s, int id, int code)
     }
     if (id == QuickEnrollment || id == QuickAttempt)
     {
-        if (s.running || !s.quickMode || s.page != 0 || s.setupStage != 1) return;
+        if (s.session.running() || !s.quickMode || s.page != 0 || s.setupStage != 1) return;
         std::vector<wchar_t> file(32768);
         OPENFILENAMEW dialog{};
         dialog.lStructSize=sizeof(dialog);dialog.hwndOwner=s.window;
@@ -3682,8 +3549,8 @@ void command(AppState &s, int id, int code)
         const int side=id==QuickEnrollment?0:1;
         (side?s.quickAttempt:s.quickEnrollment)=file.data();
         loadPreviewImage(s.quickImages[side],file.data());
-        s.plan={};s.replaySelection.clear();s.replayFile.clear();s.lastReport.clear();s.reportDirty=true;s.results.clear();s.liveResults.clear();s.statistics={};s.timing={};s.workerError.clear();
-        s.hasRun=false;s.dirty=true;s.completed=0;s.elapsedMilliseconds=0;
+        s.plan={};s.replaySelection.clear();s.replayFile.clear();s.lastReport.clear();s.reportDirty=true;s.snapshot.results.clear();s.statistics={};s.snapshot.timing={};s.snapshot.error.clear();
+        s.hasRun=false;s.dirty=true;s.snapshot.completed=0;s.snapshot.elapsedMilliseconds=0;
         s.status=L"이미지를 선택했습니다. 두 장이 준비되면 비교를 시작하세요.";
         layout(s);return;
     }
@@ -3706,14 +3573,14 @@ void command(AppState &s, int id, int code)
             auto plan=buildPairPlan(settings(s),s.quickEnrollment,s.quickAttempt);
             useImportedPlan(s,std::move(plan));s.page=1;startOrStop(s);layout(s);return;
         }
-        if (s.running || (!s.statistics.completed && !hasAlgorithmFaults(s.timing)))
+        if (s.session.running() || (!s.statistics.completed && !hasAlgorithmFaults(s.snapshot.timing)))
         { startOrStop(s);layout(s);return; }
         prepareReportView(s);s.page=5;layout(s);return;
     }
     if (id == ShowErrorGallery)
     {
         if (!canBrowseErrorPairs(s)) return;
-        const size_t count = (std::min)(s.plan.pairs.size(), s.results.size());
+        const size_t count = (std::min)(s.plan.pairs.size(), s.snapshot.results.size());
         for (size_t i = 0; i < count; ++i)
             if (isErrorPair(s, i)) s.errorGallery.rows.push_back(i);
         if (s.errorGallery.rows.empty())
@@ -3805,7 +3672,7 @@ void command(AppState &s, int id, int code)
         }
         else if (s.page == 1)
         {
-            if (!s.running && !s.dirty && (s.statistics.completed > 0 || hasAlgorithmFaults(s.timing)))
+            if (!s.session.running() && !s.dirty && (s.statistics.completed > 0 || hasAlgorithmFaults(s.snapshot.timing)))
             {
                 s.page = 2;
                 s.chart = 0;
@@ -3827,7 +3694,7 @@ void command(AppState &s, int id, int code)
     if (id == OutputFolders) { chooseOutputFolders(s); return; }
     if (id == SaveReport)
     {
-        if (s.running || s.dirty || !s.workerError.empty() || (!s.statistics.completed && !hasAlgorithmFaults(s.timing)))
+        if (s.session.running() || s.dirty || !s.snapshot.error.empty() || (!s.statistics.completed && !hasAlgorithmFaults(s.snapshot.timing)))
             return;
         ReportDialog config;
         config.word=s.reportWord;
@@ -3862,8 +3729,8 @@ void command(AppState &s, int id, int code)
         if (CompareStringOrdinal(demo::fs::path(path.data()).extension().c_str(), -1,
                                  (std::wstring(L".") + extension).c_str(), -1, TRUE) != CSTR_EQUAL)
             throw std::runtime_error("선택한 문서 형식과 파일 확장자가 다릅니다.");
-        saveEvaluationReport(s.plan, s.results, s.timing, s.threshold, s.elapsedMilliseconds,
-                             s.cancel, path.data(), config.options);
+        saveEvaluationReport(s.plan, s.snapshot.results, s.snapshot.timing, s.threshold, s.snapshot.elapsedMilliseconds,
+                             s.session.stopRequested(), path.data(), config.options);
         s.lastReport=path.data();s.reportDirty=false;s.reportCustomized=true;
         s.reportOptions=config.options;s.reportWord=config.word;
         updateEnabled(s);
@@ -3978,16 +3845,16 @@ void command(AppState &s, int id, int code)
         setTextIfChanged(s.controls.at(DllPath), s.algorithm.c_str());
         SendMessageW(s.controls.at(Parallel),CB_SETCURSEL,0,0);
         s.replaySelection.clear(); s.replayFile.clear(); s.lastReport.clear(); s.reportDirty=true;
-    s.results.assign(s.plan.pairs.size(), {});
+    s.snapshot.results.assign(s.plan.pairs.size(), {});
         s.hasRun = false;
         s.previewPinned = false;
         s.previewPair = std::numeric_limits<size_t>::max();
         s.previewImages = {};
-        s.liveResults.clear();
-        s.timing = {};
-        s.completed = 0;
-        s.elapsedMilliseconds = 0;
-        s.workerError.clear();
+
+        s.snapshot.timing = {};
+        s.snapshot.completed = 0;
+        s.snapshot.elapsedMilliseconds = 0;
+        s.snapshot.error.clear();
         s.status = L"DLL 형식·함수 확인 완료 · 실행 검증은 비교 시 수행합니다. "
                    L"병렬 지원 여부를 "
                    L"확인한 뒤 동시 비교 수를 늘리세요.";
@@ -5139,7 +5006,7 @@ LRESULT CALLBACK windowProcedure(HWND window, UINT message, WPARAM wParam, LPARA
             }
             else if (s && wParam==1)
             {
-                if (s->batch.running) pollDllBatch(*s);
+                if (s->batch.session.running()) pollDllBatch(*s);
                 else pollResults(*s);
             }
             return 0;
@@ -5222,7 +5089,7 @@ LRESULT CALLBACK windowProcedure(HWND window, UINT message, WPARAM wParam, LPARA
                         {
                             const auto index = s->visible[row];
                             const auto &p = s->plan.pairs[index];
-                            const auto &r = s->results[index];
+                            const auto &r = s->snapshot.results[index];
                             if (draw->iSubItem == 2 || draw->iSubItem == 3)
                                 draw->clrText = p.genuine ? kGenuine : kImpostor;
                             if (draw->iSubItem == 4)
@@ -5316,8 +5183,8 @@ LRESULT CALLBACK windowProcedure(HWND window, UINT message, WPARAM wParam, LPARA
         case WM_CLOSE:
             if (s)
             {
-                s->cancel = true;
-                s->batch.cancel = true;
+                s->session.requestStop();
+                s->batch.session.requestStop();
             }
             DestroyWindow(window);
             return 0;

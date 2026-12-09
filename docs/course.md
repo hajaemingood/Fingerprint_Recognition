@@ -14,6 +14,10 @@ build\local-demo\verify_fvc.exe build\local-demo\IndustryAlgorithm.dll build\ful
 
 빌드 스크립트는 CMake, C++ 컴파일러, CTest를 실행하고 `build/local-demo`에 설치한다. GUI에는 같은 폴더의 DLL을 지정한다. 공식 평가기의 마지막 인자는 새 결과 폴더다. 출력은 조건별 `cells.csv`, DB별 `summary.csv`, 바이너리 해시 `package.csv`다. 평가 중 중단된 실행은 `cells.partial.csv`로 구별한다.
 
+## 평가 GUI의 객체지향 설계
+
+평가 GUI의 `EvaluationSession`은 실행 계획 사본과 작업 스레드를 소유하고, 단일·다중 DLL 평가에 시작·중지·결과 조회 인터페이스를 제공한다. `ReportData`는 지표를 한 번 집계한다. `HtmlReportWriter`와 `RtfReportWriter`는 같은 `ReportWriter` 인터페이스로 각 문서를 작성한다. [세션](app/evaluation_session.h) · [보고서 인터페이스](app/report_data.h)
+
 ## 전체 데이터셋 검증
 
 DB마다 101–110 손가락의 8개 촬영본을 사용한다. 원본 및 각 양측 노이즈 조건에서 본인 280쌍, 타인 2,880쌍을 비교한다. 노이즈는 가우시안 σ=5·20·40, 흑백 점, 스페클, 촬영본별 혼합이다. C++ 평가기가 공식 시드 10501·10513·10529·10531·10559로 원본에서 필요한 변형을 재생성한다. 연구 작업공간의 기존 TIFF가 있으면 재사용한다. 두 경로 모두 입력 해시를 확인한다. 확정 DLL에서 등록과 인증은 같은 추출 함수를 호출한다. 원본 전체와 각 노이즈 셀의 첫 촬영본에서 두 API의 바이트 일치를 검사하고, 나머지는 두 API를 번갈아 호출한다. 다른 바이너리는 각 고유 입력에서 양쪽 API를 검사한다. 혼합 조건에서 같은 시드로 이미 추출한 입력은 TIFF 해시가 일치하면 메모리의 템플릿을 재사용한다. 모든 촬영본 쌍은 KISA_Compare로 직접 채점한다.
