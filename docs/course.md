@@ -2,6 +2,8 @@
 
 Windows x64에서 DeepPrint 지문 인식 DLL, Win32 평가 GUI, 전체 데이터셋 검증기 `verify_fvc`를 빌드한다. 공개 함수는 `include/kisa_api.h`, 등록·인증·비교 진입점은 `src/api/kisa_api.cpp`에 있다. `src/feature/fvc2004_template.h`는 원본·복원·좌우 반전 특징의 저장 형식을 읽고 쓴다. `src/matching/sensor_matcher.cpp`는 같은 센서의 특징을 보정한 뒤 질감·특징점 점수를 결합한다. 실험용 학습 도구와 과거 후보 모델은 연구 저장소에 보관한다.
 
+새 Git 클론에서는 먼저 [DeepPrint 최초 빌드 준비](#deepprint-최초-빌드-준비)를 진행합니다. 모델과 SDK가 동봉된 독립 제출본은 아래 빌드 단계에서 시작합니다.
+
 ## 빌드와 실행
 
 검증 환경은 MSYS2 UCRT64의 MinGW g++와 CMake다. `C:\msys64\ucrt64\bin`의 컴파일러·Make를 설치하고 해당 경로와 CMake를 PATH에 추가한다. 제출본에는 원본 240장, 확정 ONNX 모델, 보정 계수, ONNX Runtime SDK 헤더·런타임이 포함된다. 저장소 루트 또는 제출본 루트의 Windows 명령 프롬프트에서 실행한다.
@@ -16,7 +18,7 @@ build\local-demo\verify_fvc.exe build\local-demo\IndustryAlgorithm.dll build\ful
 
 ## 평가 GUI의 객체지향 설계
 
-평가 GUI의 `EvaluationSession`은 실행 계획 사본과 작업 스레드를 소유하고, 단일·다중 DLL 평가에 시작·중지·결과 조회 인터페이스를 제공한다. `ReportData`는 지표를 한 번 집계한다. `HtmlReportWriter`와 `RtfReportWriter`는 같은 `ReportWriter` 인터페이스로 각 문서를 작성한다. [세션](app/evaluation_session.h) · [보고서 인터페이스](app/report_data.h)
+평가 GUI의 `EvaluationSession`은 실행 계획 사본과 작업 스레드를 소유하고, 단일·다중 DLL 평가에 시작·중지·결과 조회 인터페이스를 제공한다. `ReportData`는 지표를 한 번 집계한다. `HtmlReportWriter`와 `RtfReportWriter`는 같은 `ReportWriter` 인터페이스로 각 문서를 작성한다. 소스 패키지의 `app/evaluation_session.h`와 `app/report_data.h`에서 두 인터페이스를 확인할 수 있다.
 
 ## 전체 데이터셋 검증
 
@@ -36,3 +38,51 @@ DB마다 101–110 손가락의 8개 촬영본을 사용한다. 원본 및 각 �
 등록·인증 템플릿, 93개 셀의 293,880개 점수와 지표를 동결된 배포 기록과 대조한다. 합격한 셀은 점수 차이 0건이다. 한 쌍이라도 달라지면 실패로 종료한다. 확정 배포 DLL의 SHA-256은 `979ea897c96dfde6bfd03dad1d1189c7dc4bdb2d08b04f179d337d56164467e5`다.
 
 연구 작업공간에서는 검증 명령 뒤에 기존 템플릿 디렉터리를 추가할 수 있다. 이 모드는 확정 배포 DLL·런타임에만 허용하며, 원본 전체와 각 노이즈 셀의 첫 촬영본을 다시 추출한다. 캐시를 읽을 때도 셀의 템플릿 해시를 검사한 뒤 모든 쌍을 직접 채점한다.
+
+## DeepPrint 최초 빌드 준비
+
+저장소 루트의 x64 Developer PowerShell에서 실행합니다. 체크포인트를 읽어 ONNX를 생성하는 프로그램은 C++17 실행 파일 `export_deepprint`입니다. 아래 명령은 새 클론 기준입니다.
+
+```powershell
+New-Item -ItemType Directory -Force build/dependencies,experiments/dependencies,models/release | Out-Null
+curl.exe -fL 'https://drive.usercontent.google.com/download?id=1R9v73hFBuy0iihz7v8eDlBcGrMDmQ9TH&export=download&confirm=t' -o experiments/dependencies/best_model.pyt
+curl.exe -fL 'https://api.nuget.org/v3-flatcontainer/microsoft.ml.onnxruntime/1.20.1/microsoft.ml.onnxruntime.1.20.1.nupkg' -o build/dependencies/onnxruntime.zip
+Expand-Archive build/dependencies/onnxruntime.zip -DestinationPath build/dependencies/onnxruntime
+cmake -S . -B experiments/tools-build -G Ninja -DCMAKE_BUILD_TYPE=Release -DFINGERPRINT_BUILD_RESEARCH=ON -DFINGERPRINT_BUILD_GUI=OFF
+cmake --build experiments/tools-build --target export_deepprint deepprint_research
+.\experiments\tools-build\export_deepprint.exe experiments/dependencies/best_model.pyt tools/deepprint/architecture models/release/deepprint_texminu_512.onnx
+```
+
+기존 사전학습 ONNX가 있으면 SHA-256이 `a2b34f4d8c588288fb4b6579ca35db18b988cea88b26372d7e60bef11f817ffb`인지 확인해 재사용할 수 있습니다. 발표 프리셋은 이 파일과 Git에 포함된 2.50 MiB의 투영층 파라미터로 `ft-ordinary-gate`를 복원합니다. MSYS2에서는 위의 Ninja 대신 DLL 빌드 예시의 MinGW 생성기·컴파일러를 사용합니다.
+
+변환기는 공개 체크포인트의 SHA-256을 검사하고, 저장소에 포함된 고정 추론 그래프에 학습 텐서 394개를 채웁니다. 합성곱과 추론용 BatchNorm을 결합하고 질감·특징점 출력을 연결합니다. 그래프 파일에는 연산 구조와 고정 필터가 들어 있습니다. CTest는 FVC 원본을 직접 읽어 기존 독립 기준 벡터와 대조합니다. 소수점 연산 순서에 따라 ONNX 파일 해시가 달라질 수 있습니다. [변환기](https://github.com/hajaemingood/Fingerprint_Recognition/blob/main/tools/deepprint/export_model.cpp) · [그래프와 파라미터 배치](https://github.com/hajaemingood/Fingerprint_Recognition/tree/main/tools/deepprint/architecture/) · [기준 벡터](https://github.com/hajaemingood/Fingerprint_Recognition/tree/main/tests/fixtures/deepprint/) · [flx 소스 및 라이선스](https://github.com/tim-rohwedder/fixed-length-fingerprint-extractors/tree/7accfca1f33b9b42bfd220e43cd5bc13b4a7fa13) · [공개 체크포인트](https://drive.google.com/file/d/1R9v73hFBuy0iihz7v8eDlBcGrMDmQ9TH/view)
+
+## Visual Studio에서 빌드
+
+Visual Studio 2022 또는 2026에서 **C++를 사용한 데스크톱 개발** 및 CMake 도구를 설치한다. 저장소 루트의 x64 Developer PowerShell에서 CMake 3.21 이상과 Ninja로 실행한다. `deepprint-release`는 DLL·GUI·평가기·테스트를 함께 빌드한다.
+
+```powershell
+cmake --preset deepprint-release
+cmake --build --preset deepprint-release
+ctest --preset deepprint-release
+cmake --install build/deepprint-release --prefix build/local-demo
+```
+
+| 다른 빌드 구성 | 구성 프리셋 | 빌드 프리셋 |
+| --- | --- | --- |
+| 현재 소스의 GUI만 빌드 (MSVC) | `ui-release` 또는 `ui-debug` | 구성과 같은 이름 |
+| 현재 소스의 GUI만 빌드 (MSYS2) | `ui-release-mingw` | `ui-release-mingw` |
+| VS 2022 전용 GUI | `vs2022-ui-only` | `vs2022-ui-release` |
+| VS 2022 전용 DLL + GUI | `vs2022-x64` | `vs2022-debug` 또는 `vs2022-release` |
+
+각 구성은 `cmake --preset <구성 프리셋>`과 `cmake --build --preset <빌드 프리셋>` 순서로 실행한다. Visual Studio에서 GUI를 디버깅할 때는 저장소를 **로컬 폴더 열기**로 열고 시작 항목에서 `fingerprint_compare.exe`를 선택한다. x86 컴파일러가 선택된 경우 x64 개발자 셸을 열고 CMake 캐시를 다시 구성한다. 외부 x64 평가기에는 `IndustryAlgorithm.dll`과 `onnxruntime.dll`을 함께 전달한다.
+
+## 테스트와 제출본 생성
+
+MinGW 빌드는 `ctest --test-dir build/course-release --output-on-failure`로 테스트를 다시 실행할 수 있다. `noise_and_metrics`는 증강 및 지표를, `deepprint_reference`는 모델 출력을 독립 기준 벡터와 대조한다. `gui_evaluation_session`은 순차·병렬 실행과 오류·중지 후 결과를 검사한다. VS Code에서 기본 빌드 작업(Ctrl+Shift+B)은 빌드·테스트 후 `build/local-demo`에 설치하며, F5는 해당 GUI를 실행한다.
+
+연구 저장소에서 모델과 SDK를 준비한 뒤 다음 명령으로 수업 제출용 소스 패키지를 생성한다. `build/course-submission`은 새 출력 폴더여야 한다. 결과에는 C++ 소스·모델·계수·원본 240장·검증 자료와 이 안내문이 포함된다.
+
+```cmd
+cmake -P cmake\ExportCourse.cmake
+```
