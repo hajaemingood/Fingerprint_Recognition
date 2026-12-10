@@ -6,13 +6,13 @@
 
 ## Windows 설치 및 첫 실행
 
-**[Windows x64 설치 파일 다운로드 · FVC2026 GUI v1.1.0](https://github.com/hajaemingood/Fingerprint_Recognition/releases/download/windows-v1.1.0/FingerprintLab-Setup-x64.exe)**
+**[Windows x64 설치 파일 다운로드 · FVC2026 GUI v1.1.1](https://github.com/hajaemingood/Fingerprint_Recognition/releases/download/windows-v1.1.1/FingerprintLab-Setup-x64-1.1.1.exe)**
 
-Windows 10/11 x64용 설치 파일에는 GUI, 인식 DLL과 런타임, 오프라인 대회 등록 데모, 샘플 지문 3장과 비교 목록이 들어 있습니다. 현재 사용자 권한으로 설치할 수 있습니다.
+Windows 10/11 x64용 설치 파일에는 GUI, 인식 DLL과 런타임, 오프라인 대회 등록 데모, FVC 원본 DB 3종(각 80장)과 샘플 비교 목록이 들어 있습니다. 현재 사용자 권한으로 설치할 수 있습니다.
 
-1. 위 링크에서 내려받은 `FingerprintLab-Setup-x64.exe`를 실행합니다. **대상 위치 선택 → 찾아보기**에서 원하는 폴더를 지정합니다. 첫 설치의 기본 위치는 `%LOCALAPPDATA%\Programs\FingerprintLab`입니다.
+1. 위 링크에서 내려받은 `FingerprintLab-Setup-x64-1.1.1.exe`를 실행합니다. **대상 위치 선택 → 찾아보기**에서 원하는 폴더를 지정합니다. 첫 설치의 기본 위치는 `%LOCALAPPDATA%\Programs\FingerprintLab`입니다.
 2. 시작 메뉴에서 **Fingerprint Lab**을 열고 **단일 DLL 성능 평가 시작**을 누릅니다.
-3. **DB 폴더 선택**에서 설치 폴더의 `samples\FVC2004_DB1_B`를, **알고리즘 DLL 선택…**에서 `IndustryAlgorithm.dll`을 선택합니다.
+3. **DB 폴더 선택**을 누르면 설치 폴더의 `data\fvc`에서 시작합니다. 샘플 비교에는 `FVC2004_DB1_B`를 선택하고, **알고리즘 DLL 선택…**에서 `IndustryAlgorithm.dll`을 선택합니다.
 4. **비교·실행 설정 → 비교 목록 불러오기**에서 `samples\sample-pairs.csv`를 열고 **비교 목록 확인 → 비교 실행**을 누릅니다.
 5. 기본 임계값 0.850에서 아래 두 점수를 확인하고 **보고서 구성 → 보고서 저장**에서 HTML 또는 RTF를 선택합니다.
 
@@ -21,7 +21,7 @@ Windows 10/11 x64용 설치 파일에는 GUI, 인식 DLL과 런타임, 오프라
 | `101_1.tif` ↔ `101_2.tif` | 본인 | 0.922 | 수락 |
 | `101_1.tif` ↔ `102_1.tif` | 타인 | 0.712 | 거부 |
 
-배포 GUI는 `69392b9`에서 빌드했습니다. **내 DLL 순위 비교**에서는 같은 쌍으로 채점한 DLL의 EER 순위를 확인하고, **대회 사이트에서 등록**에서는 기본값으로 로컬 제출 데모를 엽니다. v1.1.0 설치 파일에서 꺼낸 GUI로 위 두 점수와 HTML·RTF 보고서를 확인했습니다. [지정 GUI 커밋](https://github.com/hajaemingood/Fingerprint_Recognition/commit/69392b9c89875df78313e134b6c1e37363e57bee) · [패키지 파일별 해시](reports/windows-installer/payload-v1.1.0.csv)
+배포 GUI는 `69392b9`에서 빌드했습니다. **내 DLL 순위 비교**에서는 같은 쌍으로 채점한 DLL의 EER 순위를 확인하고, **대회 사이트에서 등록**에서는 기본값으로 로컬 제출 데모를 엽니다. v1.1.1 설치 파일에서 추출한 GUI로 위 두 점수와 HTML·RTF 보고서를 확인했습니다. [지정 GUI 커밋](https://github.com/hajaemingood/Fingerprint_Recognition/commit/69392b9c89875df78313e134b6c1e37363e57bee)
 
 <a id="fvc-데이터"></a>
 
@@ -63,7 +63,7 @@ DeepPrint가 지문 한 장에서 질감과 특징점 벡터를 각각 256차원
 | 오류 감지와 안정성 | DLL을 별도 프로세스에서 호출하고 시간 초과, 실패, 중지 상태를 기록합니다. [실행 환경](docs/evaluation.md#보고서와-실행-환경) |
 | 성능 보고서 | HTML·RTF에서 인식률, 처리 성능, 오류 쌍과 그래프를 확인합니다. [샘플 검증 결과](reports/windows-installer/verification.csv) |
 | 객체지향 설계 | 현재 C++ 소스에서 `EvaluationSession`이 실행·중지와 결과 수집을 관리하고 HTML·RTF 작성기가 `ReportWriter` 인터페이스를 구현합니다. [설계와 회귀 테스트](docs/repository.md#평가-gui의-객체지향-설계) |
-| 설치·배포 | v1.1.0의 파일 20개를 원본과 대조하고 한글·공백 경로 지정과 패키지의 GUI를 검증했습니다. [파일별 검증](reports/windows-installer/payload-v1.1.0.csv) |
+| 설치·배포 | v1.1.1에 포함된 FVC 원본 240장의 해시를 대조하고, 설치본에서 추출한 GUI로 샘플 비교와 보고서 저장을 검증했습니다. |
 
 ## 빌드 및 검증
 
