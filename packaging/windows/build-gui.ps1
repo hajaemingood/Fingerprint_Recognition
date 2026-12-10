@@ -23,5 +23,6 @@ if ($LASTEXITCODE) { throw 'GUI build failed' }
 
 New-Item -ItemType Directory -Force -Path $dist | Out-Null
 Copy-Item -LiteralPath "$source\app\fonts" -Destination $dist -Recurse -Force
-Copy-Item -LiteralPath "$source\app\fvc2026-submission.html","$binary\fingerprint_compare.exe" -Destination $dist -Force
-Get-FileHash -LiteralPath "$dist\fingerprint_compare.exe","$dist\fvc2026-submission.html"
+Copy-Item -LiteralPath "$source\app\fvc2026-submission.html" -Destination $dist -Force
+Copy-Item -LiteralPath "$binary\fingerprint_compare.exe" -Destination "$dist\FingerprintEvaluator.exe" -Force
+Get-FileHash -LiteralPath "$dist\FingerprintEvaluator.exe","$dist\fvc2026-submission.html"
